@@ -1,7 +1,7 @@
 ---
 title: 'Global Trade for Vintage Industrial Collectibles: Shipping, Finance and Sale'
 description: 'A practical guide to exporting vintage industrial collectibles — weight, documentation, customs, payment and the route to sale, from origin to a qualified buyer.'
-pubDate: 2027-01-10
+pubDate: 2026-11-28
 category: 'Trade & Logistics'
 keywords: ['export vintage collectibles', 'industrial antique shipping', 'certificate of origin', 'Payoneer for Libya sellers', 'international sale of collectibles']
 readingTime: 16
@@ -9,6 +9,15 @@ featured: false
 draft: false
 articleType: 'long'
 answer: 'Exporting vintage industrial collectibles is a logistics and documentation exercise: light goods ship by air, the paperwork is a commercial invoice, packing list and certificate of origin, payment is handled through Payoneer or bank transfer, and the sale itself is usually brokered rather than posted publicly.'
+heroImage: '/images/blog/global-trade-vintage-industrial/hero.jpg'
+heroAlt: 'Stacks of shipping containers at the Port of Rotterdam'
+images:
+  - src: '/images/blog/global-trade-vintage-industrial/hero.jpg'
+    alt: 'Stacks of shipping containers at the Port of Rotterdam'
+    caption: 'Container stacks at the Port of Rotterdam.'
+    credit: 'AgainErick, Wikimedia Commons, CC BY-SA 4.0'
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Shipping_container_stacks_-_Port_of_Rotterdam_-_2014_-_1.jpg'
+
 ---
 
 This is the definitive guide to moving vintage industrial collectibles from origin to a qualified buyer. It applies to any bulk lot of old tools, instruments or technical equipment — including the Faber-Castell Thermochrom 2815 lot documented elsewhere on this site.

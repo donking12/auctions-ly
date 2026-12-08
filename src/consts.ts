@@ -39,6 +39,7 @@ export const LEGAL_NAV = [
   { label: 'Privacy policy', href: '/privacy/' },
   { label: 'Terms of use', href: '/terms/' },
   { label: 'Disclaimer', href: '/disclaimer/' },
+  { label: 'Image credits', href: '/credits/' },
 ] as const;
 
 /**

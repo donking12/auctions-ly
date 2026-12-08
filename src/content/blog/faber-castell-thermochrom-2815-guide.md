@@ -1,7 +1,7 @@
 ---
 title: 'Faber-Castell Thermochrom 2815 (1950s): The Complete Guide to the Chromatic Thermometer Crayon'
 description: 'What the Faber-Castell Thermochrom 2815 chromatic thermometer crayon is, how the 1950s German bulk lot is structured, and why collectors and museums care.'
-pubDate: 2026-12-15
+pubDate: 2026-11-08
 category: 'Collectibles'
 keywords: ['Faber-Castell Thermochrom 2815', 'chromatic thermometer crayon', 'vintage bulk lot', '1950s industrial collectible']
 readingTime: 5
@@ -9,6 +9,15 @@ featured: false
 draft: false
 articleType: 'short'
 answer: 'The Faber-Castell Thermochrom 2815 is a surface temperature-indicating crayon (a chromatic thermometer pencil) made in Germany in the 1950s; a bulk lot of 50+ boxes is a rare industrial collectible.'
+heroImage: '/images/blog/faber-castell-thermochrom-2815-guide/hero.jpg'
+heroAlt: 'Vintage boxed coloured pencils from 1979'
+images:
+  - src: '/images/blog/faber-castell-thermochrom-2815-guide/hero.jpg'
+    alt: 'Vintage boxed coloured pencils from 1979'
+    caption: 'Illustrative image: vintage coloured pencils, not the actual lot.'
+    credit: 'Till Niermann, Wikimedia Commons, CC BY-SA 3.0'
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Colored_pencils_(1),_USSR_1979.jpg'
+
 ---
 
 The Faber-Castell Thermochrom 2815 is one of the more unusual objects to come out of mid-century German industrial manufacturing. It looks like a set of coloured pencils. It is not. It is a measuring instrument.

@@ -141,7 +141,13 @@ const jsonLd = [
         />
         {post.data.images[0]?.credit && (
           <figcaption class="shell py-2 text-right text-[11px] uppercase tracking-[0.1em] text-muted">
-            Photo: {post.data.images[0].credit} / Pexels
+            {post.data.images[0].creditUrl ? (
+              <a href={post.data.images[0].creditUrl} rel="noopener nofollow" class="hover:text-ink">
+                Photo: {post.data.images[0].credit}
+              </a>
+            ) : (
+              <>Photo: {post.data.images[0].credit}</>
+            )}
           </figcaption>
         )}
       </figure>
@@ -187,8 +193,8 @@ const jsonLd = [
           and we will tell you what we would check first.
         </p>
         <div class="mt-5 flex flex-wrap gap-4">
-          <a href="/request-an-lot/" class="btn-gold">Send a brief</a>
-          <a href="/sell-your-lot/" class="btn-outline">I own a lot</a>
+          <a href="/request-a-lot/" class="btn-gold">Send a brief</a>
+          <a href="/consign-a-lot/" class="btn-outline">I own a lot</a>
         </div>
       </div>
 

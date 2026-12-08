@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const credits = [
+  {
+    where: 'Home page background',
+    title: 'Surplus vintage machinery, Ogden Arsenal locomotive repair shop',
+    author: 'Historic American Engineering Record (HAER)',
+    license: 'Public domain',
+    url: 'https://commons.wikimedia.org/wiki/File:SURPLUS_(VINTAGE)_MACHINERY._-_Ogden_Arsenal,_Locomotive_Repair_Shop,_6233_Aspen_Avenue,_Layton,_Davis_County,_UT_HAER_UTAH,6-LAY.V,1AO-9.tif',
+  },
+  {
+    where: 'Lots index background',
+    title: '1970s feeler gauge, Moore and Wright, Sheffield',
+    author: 'R. Henrik Nilsson',
+    license: 'CC BY 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:1970s_feeler_gauge_0_05_1_mm_model_389M_by_Moore_and_Wright_Sheffield_England.jpg',
+  },
+  {
+    where: 'Article: the Thermochrom 2815 guide',
+    title: 'Colored pencils, USSR 1979',
+    author: 'Till Niermann',
+    license: 'CC BY-SA 3.0',
+    url: 'https://commons.wikimedia.org/wiki/File:Colored_pencils_(1),_USSR_1979.jpg',
+  },
+  {
+    where: 'Article: the global market',
+    title: 'Early twentieth-century feeler gauge, James Chesterman and Co.',
+    author: 'R. Henrik Nilsson',
+    license: 'CC BY 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:Early_to_mid_20th_century_feeler_gauge_1769_7_by_James_Chesterman_and_Co_Ltd_Sheffield_England_advertising_Beldam_Packing_and_Rubber_Company_London_view_1.jpg',
+  },
+  {
+    where: 'Article: global trade and shipping',
+    title: 'Shipping container stacks, Port of Rotterdam, 2014',
+    author: 'AgainErick',
+    license: 'CC BY-SA 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:Shipping_container_stacks_-_Port_of_Rotterdam_-_2014_-_1.jpg',
+  },
+];
+---
+
+<BaseLayout
+  title="Image credits"
+  description="Sources, authors and licences for the photography used on AUCTIONS.LY."
+>
+  <section class="border-b border-line bg-navy py-16 text-ivory">
+    <div class="shell max-w-[900px]">
+      <nav class="text-[12px] uppercase tracking-[0.14em] text-ivory/50" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ivory">Home</a> <span class="mx-2">/</span>
+        <span class="text-ivory/80">Image credits</span>
+      </nav>
+      <h1 class="mt-6 font-display text-[32px] leading-tight sm:text-[42px]">Image credits</h1>
+      <p class="mt-5 max-w-2xl text-[16px] leading-relaxed text-ivory/80">
+        Photography on this site comes from Wikimedia Commons and is used under the licence
+        stated beside each image. Photographs of the actual lots are supplied by their owners
+        and are shown on request.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="shell max-w-[900px]">
+      <ul class="divide-y divide-line border-y border-line">
+        {
+          credits.map((item) => (
+            <li class="grid gap-2 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.14em] text-muted">{item.where}</p>
+                <p class="mt-1 font-medium text-ink">{item.title}</p>
+                <p class="mt-1 text-[13px] text-muted">
+                  {item.author} · {item.license}
+                </p>
+              </div>
+              <a
+                href={item.url}
+                rel="noopener nofollow"
+                class="text-[13px] text-navy underline decoration-line underline-offset-4 hover:text-gold"
+              >
+                Source
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-8 text-[13px] leading-relaxed text-muted">
+        If you believe an image is credited incorrectly, write to
+        <a href={`mailto:${SITE.email}`} class="underline decoration-line underline-offset-4">{SITE.email}</a>
+        and it will be corrected or removed.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
