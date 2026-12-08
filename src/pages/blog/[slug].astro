@@ -1,0 +1,226 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { getLivePosts, isLive, formatDate } from '../../lib/posts';
+import { SITE } from '../../consts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('blog');
+  return posts
+    .filter((post) => isLive(post))
+    .map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const all = await getLivePosts();
+const related = all
+  .filter((other) => other.id !== post.id)
+  .sort((a, b) => {
+    const sameA = a.data.category === post.data.category ? 0 : 1;
+    const sameB = b.data.category === post.data.category ? 0 : 1;
+    if (sameA !== sameB) return sameA - sameB;
+    return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  })
+  .slice(0, 3);
+
+const toc = headings.filter((heading) => heading.depth === 2);
+const published = formatDate(post.data.pubDate);
+const heroImage = post.data.heroImage;
+
+/**
+ * Pull the questions and answers out of the article's FAQ section so they can be published
+ * as FAQPage structured data — that is what makes a page eligible for Google's question
+ * rich results.
+ */
+function extractFaqs(body: string) {
+  const section = body.split(/^##\s+Frequently asked questions\s*$/im)[1];
+  if (!section) return [];
+  const clean = section.split(/^---\s*$/m)[0];
+  const faqs: { question: string; answer: string }[] = [];
+
+  for (const block of clean.split(/^###\s+/m).slice(1)) {
+    const [rawQuestion, ...rest] = block.split('\n');
+    const question = rawQuestion.trim();
+    const answer = rest
+      .join(' ')
+      .replace(/<figure[\s\S]*?<\/figure>/g, ' ')
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/[*_`]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (question && answer.length > 40) {
+      faqs.push({ question, answer: answer.slice(0, 700) });
+    }
+  }
+  return faqs;
+}
+
+const faqs = extractFaqs(post.body ?? '');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.pubDate.toISOString(),
+    dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+    author: { '@id': `${SITE.url}/#organization` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+    mainEntityOfPage: `${SITE.url}/blog/${post.id}/`,
+    articleSection: post.data.category,
+    keywords: post.data.keywords.join(', '),
+    inLanguage: 'en',
+    wordCount: (post.body ?? '').split(/\s+/).filter(Boolean).length,
+    ...(heroImage ? { image: [new URL(heroImage, SITE.url).href] } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE.url}/blog/` },
+      { '@type': 'ListItem', position: 3, name: post.data.title, item: `${SITE.url}/blog/${post.id}/` },
+    ],
+  },
+  ...(faqs.length >= 2
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        },
+      ]
+    : []),
+];
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  path={`/blog/${post.id}/`}
+  image={heroImage}
+  jsonLd={jsonLd}
+>
+  <section class="border-b border-line bg-navy py-14 text-ivory">
+    <div class="shell max-w-[820px]">
+      <nav class="text-[12px] uppercase tracking-[0.14em] text-ivory/50" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ivory">Home</a> <span class="mx-2">/</span>
+        <a href="/blog/" class="hover:text-ivory">Journal</a> <span class="mx-2">/</span>
+        <span class="text-ivory/80">{post.data.category}</span>
+      </nav>
+      <h1 class="mt-6 font-display text-[32px] leading-tight sm:text-[42px]">{post.data.title}</h1>
+      <p class="mt-5 text-[16px] leading-relaxed text-ivory/80">{post.data.description}</p>
+      <p class="mt-7 text-[12px] uppercase tracking-[0.12em] text-ivory/55">
+        {published} · {post.data.readingTime} min read
+        {post.data.articleType === 'long' ? ' · In-depth guide' : ''}
+      </p>
+    </div>
+  </section>
+
+  {
+    heroImage && (
+      <figure class="border-b border-line bg-white">
+        <img
+          src={heroImage}
+          alt={post.data.heroAlt ?? ''}
+          class="mx-auto max-h-[560px] w-full object-cover"
+          width="1600"
+          height="900"
+          loading="eager"
+          decoding="async"
+        />
+        {post.data.images[0]?.credit && (
+          <figcaption class="shell py-2 text-right text-[11px] uppercase tracking-[0.1em] text-muted">
+            Photo: {post.data.images[0].credit} / Pexels
+          </figcaption>
+        )}
+      </figure>
+    )
+  }
+
+  <div class="shell grid gap-14 py-14 lg:grid-cols-[820px_1fr]">
+    <article>
+      {
+        post.data.answer && (
+          <div class="mb-10 border-l-2 border-gold bg-white p-6">
+            <p class="eyebrow">Short answer</p>
+            <p class="mt-3 text-[16px] leading-relaxed text-ink">{post.data.answer}</p>
+          </div>
+        )
+      }
+
+      {
+        toc.length > 2 && (
+          <nav class="mb-10 border border-line bg-white p-6" aria-label="On this page">
+            <h2 class="eyebrow">On this page</h2>
+            <ol class="mt-4 flex flex-col gap-2 text-[14px]">
+              {toc.map((heading) => (
+                <li>
+                  <a class="text-muted hover:text-navy" href={`#${heading.slug}`}>
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <div class="article-body">
+        <Content />
+      </div>
+
+      <div class="mt-12 border border-line bg-white p-6">
+        <h2 class="font-display text-[20px] text-navy">Talk to us before you commit</h2>
+        <p class="mt-3 text-[15px] leading-relaxed text-muted">
+          Reading is cheap; a mistake on a lot purchase is not. Tell us what you are considering
+          and we will tell you what we would check first.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-4">
+          <a href="/request-an-lot/" class="btn-gold">Send a brief</a>
+          <a href="/sell-your-lot/" class="btn-outline">I own a lot</a>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-2">
+        {post.data.keywords.map((keyword) => (
+          <span class="border border-line bg-white px-3 py-1.5 text-[12px] text-muted">{keyword}</span>
+        ))}
+      </div>
+    </article>
+
+    <aside class="lg:sticky lg:top-24 lg:self-start">
+      <h2 class="eyebrow">More in the Journal</h2>
+      <ul class="mt-5 flex flex-col divide-y divide-line border-y border-line">
+        {
+          related.map((other) => (
+            <li class="py-4">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-gold-dark">{other.data.category}</p>
+              <a href={`/blog/${other.id}/`} class="mt-1 block font-display text-[18px] leading-snug text-navy hover:text-navy-600">
+                {other.data.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/blog/" class="btn-outline mt-6 w-full">All articles</a>
+    </aside>
+  </div>
+
+  <LeadForm
+    kind="contact"
+    title="Question about this article?"
+    intro="Ask it directly — we answer genuine questions even when there is no lot to sell you."
+    submitLabel="Ask a question"
+  />
+</BaseLayout>

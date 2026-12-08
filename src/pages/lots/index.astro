@@ -1,0 +1,194 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LotCard from '../../components/LotCard.astro';
+import { DEMO_MODE, DEMO_NOTICE, SITE } from '../../consts';
+
+const lots = (await getCollection('lots'))
+  .filter((lot) => ['available', 'under-offer'].includes(lot.data.status))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const countries = [...new Set(lots.map((i) => i.data.country))].sort();
+const regions = [...new Set(lots.map((i) => i.data.region))].sort();
+
+
+---
+
+<BaseLayout
+  title="Lots for sale worldwide"
+  description="Browse vintage and antique industrial lots for sale. Filter by region, then speak to a broker."
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Lots for sale',
+      numberOfItems: lots.length,
+      itemListElement: lots.map((lot, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: `${SITE.url}/lots/${lot.id}/`,
+        name: lot.data.title,
+      })),
+    },
+  ]}
+>
+  <section class="relative isolate overflow-hidden border-b border-line bg-navy py-16 text-ivory">
+    <img src="/images/site/lots.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-r from-navy/88 via-navy/65 to-navy/25"></div>
+    <div class="shell">
+      <nav class="text-[12px] uppercase tracking-[0.14em] text-ivory/50" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ivory">Home</a> <span class="mx-2">/</span> <span class="text-ivory/80">Lots for sale</span>
+      </nav>
+      <h1 class="mt-6 max-w-3xl font-display text-[34px] leading-tight sm:text-[46px]">
+        Lots for sale
+      </h1>
+      <p class="mt-5 max-w-2xl text-[16px] leading-relaxed text-ivory/80">
+        Every lot below is presented with the facts a buyer actually needs: ownership structure,
+        access, size and development status. Where an owner requires discretion, the exact location
+        is shared only after a first conversation.
+      </p>
+    </div>
+  </section>
+
+  {
+    DEMO_MODE && (
+      <div class="border-b border-gold-dark/25 bg-gold/[0.08]">
+        <p class="shell py-3 text-[13px] leading-relaxed text-navy">
+          <strong class="font-medium">Demonstration notice.</strong> {DEMO_NOTICE}
+        </p>
+      </div>
+    )
+  }
+
+  <section class="shell py-14" data-lot-browser>
+    <form class="grid gap-4 border border-line bg-white p-5 sm:grid-cols-2 lg:grid-cols-4" data-filters>
+      <div>
+        <label class="label" for="f-type">Listing</label>
+        <select class="field" id="f-type" data-filter="type">
+          <option value="all">Sale and auction</option>
+          <option value="sale">For sale</option>
+          <option value="auction">At auction</option>
+        </select>
+      </div>
+      <div>
+        <label class="label" for="f-region">Region</label>
+        <select class="field" id="f-region" data-filter="region">
+          <option value="all">All regions</option>
+          {regions.map((region) => <option value={region}>{region}</option>)}
+        </select>
+      </div>
+      <div>
+        <label class="label" for="f-country">Country</label>
+        <select class="field" id="f-country" data-filter="country">
+          <option value="all">All countries</option>
+          {countries.map((country) => <option value={country}>{country}</option>)}
+        </select>
+      </div>
+      <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center gap-4">
+        <button type="reset" class="btn-outline" data-reset>Reset filters</button>
+        <p class="text-[13px] text-muted" data-result-count>
+          {lots.length} {lots.length === 1 ? 'lot' : 'lots'}
+        </p>
+      </div>
+    </form>
+
+    {
+      lots.length > 0 ? (
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-grid>
+          {lots.map((lot) => (
+            <div
+              data-item
+              data-type={lot.data.listingType}
+              data-region={lot.data.region}
+              data-country={lot.data.country}
+            >
+              <LotCard lot={lot} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="mt-8 border border-line bg-white p-10 text-center">
+          <p class="font-display text-[22px] text-navy">No lots published yet.</p>
+          <p class="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
+            We are onboarding the first owners. Send us a brief and we will contact you as soon as
+            something matches — or list your own lot today.
+          </p>
+          <div class="mt-6 flex flex-wrap justify-center gap-4">
+            <a href="/request-a-lot/" class="btn-gold">Send a brief</a>
+            <a href="/consign-a-lot/" class="btn-outline">List your lot</a>
+          </div>
+        </div>
+      )
+    }
+
+    <p class="mt-8 hidden border border-gold-dark/30 bg-gold/[0.07] p-4 text-[14px] text-navy" data-empty-state>
+      No lot matches these filters. Widen the search, or send us a brief — many of the lots we
+      place are never published publicly.
+    </p>
+  </section>
+
+  <section class="border-t border-line bg-white py-16">
+    <div class="shell grid gap-8 md:grid-cols-3">
+      <div>
+        <h2 class="font-display text-[21px] text-navy">Prices are not published</h2>
+        <p class="mt-3 text-[14px] leading-relaxed text-muted">
+          Lot transactions are private and each one is negotiated on its own facts. We discuss
+          figures directly with qualified buyers once ownership, access and title have been
+          established, rather than publishing a number that would mislead both sides.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-[21px] text-navy">Not everything is published</h2>
+        <p class="mt-3 text-[14px] leading-relaxed text-muted">
+          A large share of lot transactions are confidential. If you do not see what you want,
+          describe it — that is often how the right lot is found.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-[21px] text-navy">We are intermediaries</h2>
+        <p class="mt-3 text-[14px] leading-relaxed text-muted">
+          AUCTIONS.LY does not own the lots listed and does not give legal, tax or investment
+          advice. Independent local advice is part of every serious purchase.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const browser = document.querySelector<HTMLElement>('[data-lot-browser]');
+  if (browser) {
+    const filters = browser.querySelectorAll<HTMLSelectElement>('select[data-filter]');
+    const items = Array.from(browser.querySelectorAll<HTMLElement>('[data-item]'));
+    const count = browser.querySelector<HTMLElement>('[data-result-count]');
+    const empty = browser.querySelector<HTMLElement>('[data-empty-state]');
+
+    const apply = () => {
+      const values: Record<string, string> = {};
+      filters.forEach((select) => {
+        values[select.dataset.filter!] = select.value;
+      });
+
+      let visible = 0;
+      items.forEach((item) => {
+        const matchType =
+          values.type === 'all' ||
+          item.dataset.type === values.type ||
+          item.dataset.type === 'both';
+        const matchRegion = values.region === 'all' || item.dataset.region === values.region;
+        const matchCountry = values.country === 'all' || item.dataset.country === values.country;
+        const show = matchType && matchRegion && matchCountry;
+        item.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      });
+
+      if (count) count.textContent = `${visible} ${visible === 1 ? 'lot' : 'lots'}`;
+      empty?.classList.toggle('hidden', visible > 0);
+    };
+
+    filters.forEach((select) => select.addEventListener('change', apply));
+    browser.querySelector('[data-reset]')?.addEventListener('click', () => {
+      setTimeout(apply, 0);
+    });
+  }
+</script>

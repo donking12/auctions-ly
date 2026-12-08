@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { SITE } from '../consts';
+
+const steps = [
+  {
+    title: 'You send the basics',
+    body: 'Country, size, ownership structure, access, buildings, and your price expectation. Anything you do not know yet can follow.',
+  },
+  {
+    title: 'We agree the approach in writing',
+    body: 'Open market, discreet, or fully off-market. Who may be contacted. What may be published, and what never leaves your file.',
+  },
+  {
+    title: 'We prepare the file',
+    body: 'A written presentation with the facts a serious buyer asks for first — because a buyer who has to ask five times loses interest.',
+  },
+  {
+    title: 'We approach qualified parties only',
+    body: 'Named brokers, family offices, existing owners and buyers we already hold briefs for. Every approach is logged and reported to you.',
+  },
+  {
+    title: 'Due diligence and completion',
+    body: 'We coordinate with both sides, their lawyers and the local authorities until the transfer is registered.',
+  },
+];
+
+const deliverables = [
+  'A written valuation opinion based on comparable lot transactions, not mainland property',
+  'A confidentiality position you control — anonymous listing, NDA-gated access, or full publication',
+  'Qualification of every interested party before your identity or exact location is released',
+  'A monthly written report of who was approached and what they said',
+  'Coordination with your local lawyer, surveyor and notary through completion',
+];
+
+const faqs = [
+  {
+    q: 'What does it cost to list a lot?',
+    a: 'Listing is free. Our fee is a success-based commission agreed in writing before any marketing begins, so you pay nothing until the lot is sold. We do not ask for an upfront marketing fee.',
+  },
+  {
+    q: 'Will my lot be published publicly?',
+    a: 'Only if you approve it in writing. Many owners prefer an anonymous entry — region and size visible, name, exact location and photographs released only to qualified parties under confidentiality.',
+  },
+  {
+    q: 'How long does a lot sale take?',
+    a: 'Longer than most owners expect. Lots are bought by a small number of people worldwide, and the legal work is heavier than mainland property: title, access rights, water, environmental obligations and permitted use all have to be verified. Owners who price realistically from the start complete sooner.',
+  },
+  {
+    q: 'Will you tell me if my price is unrealistic?',
+    a: 'Yes. That is the most useful thing a broker does. A lot marketed for two years at the wrong price is worse than one never listed at all — it becomes visibly stale and buyers assume something is wrong with it.',
+  },
+  {
+    q: 'What documents should I gather?',
+    a: 'Title or lease documents, a recent survey or plan, any environmental or planning reports, details of access and easements, utility arrangements, staff contracts, and a list of what is included in the sale. We will tell you what is missing after the first conversation.',
+  },
+  {
+    q: 'Do you buy lots yourself?',
+    a: 'No. We act as an intermediary only, which keeps our advice independent of any inventory position.',
+  },
+];
+---
+
+<BaseLayout
+  title="Sell or let your lot"
+  description="List your lot with a brokerage that approaches qualified buyers directly instead of leaving it on a portal. Free to list, success-based fee, confidentiality controlled by you."
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+  ]}
+>
+  <section class="border-b border-line bg-navy py-16 text-ivory">
+    <div class="shell grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <nav class="text-[12px] uppercase tracking-[0.14em] text-ivory/50" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-ivory">Home</a> <span class="mx-2">/</span>
+          <span class="text-ivory/80">Sell your lot</span>
+        </nav>
+        <h1 class="mt-6 font-display text-[34px] leading-tight sm:text-[46px]">
+          Selling a lot is a private process, not an advertisement.
+        </h1>
+        <p class="mt-6 max-w-2xl text-[16px] leading-relaxed text-ivory/85">
+          There may be only a handful of people on earth who can buy your lot. We identify them,
+          approach them properly, and keep your identity and exact location confidential until you
+          decide otherwise. Listing with AUCTIONS.LY costs nothing unless the lot is sold.
+        </p>
+        <ul class="mt-8 flex flex-col gap-3 text-[15px] text-ivory/85">
+          {deliverables.map((item) => (
+            <li class="flex gap-3"><span class="text-gold">—</span> {item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="border border-ivory/15 p-8">
+        <h2 class="font-display text-[22px]">Send the first details</h2>
+        <p class="mt-3 text-[14px] leading-relaxed text-ivory/70">
+          Even a rough version is enough for a first conversation. Nothing is published without your
+          written approval.
+        </p>
+        <a href="#list-your-lot" class="btn-gold mt-6 w-full">Go to the form</a>
+        <p class="mt-5 text-[13px] leading-relaxed text-ivory/60">
+          Prefer email? Write to{' '}
+          <a class="underline underline-offset-2" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          and we will reply within two business days.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell py-16">
+    <span class="eyebrow">The process</span>
+    <h2 class="mt-3 font-display text-[30px] leading-tight text-navy">What happens after you contact us</h2>
+    <ol class="mt-10 grid gap-px bg-line md:grid-cols-5">
+      {
+        steps.map((step, index) => (
+          <li class="bg-ivory p-6">
+            <span class="font-display text-[26px] text-gold">{String(index + 1).padStart(2, '0')}</span>
+            <h3 class="mt-3 font-display text-[18px] leading-snug text-navy">{step.title}</h3>
+            <p class="mt-2 text-[14px] leading-relaxed text-muted">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="border-y border-line bg-white py-16">
+    <div class="shell grid gap-12 lg:grid-cols-2">
+      <div>
+        <h2 class="font-display text-[26px] text-navy">Why lots fail to sell</h2>
+        <ul class="mt-5 flex flex-col gap-4 text-[15px] leading-relaxed text-muted">
+          <li><strong class="text-ink">The price was set from emotion.</strong> Owners anchor on what they paid or what they were once offered. Buyers compare with what else their money can buy today.</li>
+          <li><strong class="text-ink">Access was never solved.</strong> A lot without reliable access is a liability, not a trophy — and buyers price it that way.</li>
+          <li><strong class="text-ink">The paperwork was not ready.</strong> Unclear title, missing surveys and unregistered access rights end negotiations late, after everyone has spent money.</li>
+          <li><strong class="text-ink">It was shown to the world instead of the right five people.</strong> Discretion usually produces a better price than exposure.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-[26px] text-navy">What we will not do</h2>
+        <ul class="mt-5 flex flex-col gap-4 text-[15px] leading-relaxed text-muted">
+          <li>We will not advertise your lot to unqualified traffic to look busy.</li>
+          <li>We will not release your name, photographs or coordinates without written approval.</li>
+          <li>We will not promise a sale date we cannot support.</li>
+          <li>We will not present your lot as something it is not — the buyer's lawyer will find out anyway.</li>
+        </ul>
+        <p class="mt-6 border-l-2 border-gold pl-4 text-[14px] italic leading-relaxed text-muted">
+          If your lot is better sold quietly through your own network, we will say so. A failed
+          mandate costs you more than it costs us.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell py-16">
+    <h2 class="font-display text-[30px] text-navy">Questions owners ask</h2>
+    <div class="mt-8 grid gap-px bg-line md:grid-cols-2">
+      {
+        faqs.map((faq) => (
+          <div class="bg-ivory p-6">
+            <h3 class="font-display text-[19px] leading-snug text-navy">{faq.q}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-muted">{faq.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <div id="list-your-lot">
+    <LeadForm
+      kind="offer"
+      title="List your lot"
+      intro="Send what you have. We will reply with an honest view of the market, what your lot needs before it is shown, and how we would approach it."
+      submitLabel="Submit lot"
+    />
+  </div>
+</BaseLayout>

@@ -1,0 +1,182 @@
+---
+/**
+ * Floating WhatsApp launcher.
+ *
+ * Compact and in the site's own palette (navy + gold, not WhatsApp green). Clicking it opens a
+ * small panel of ready-made opening messages — selling, buying, renting, or a question about a
+ * listing — plus a free-text option. The visitor picks one, WhatsApp opens with the message
+ * already written, and they can edit it before sending.
+ */
+import { SITE } from '../consts';
+
+interface Props {
+  label?: string;
+}
+
+const { label = 'Chat on WhatsApp' } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+
+const options = [
+  {
+    id: 'sell',
+    title: 'I own a lot and want to sell it',
+    hint: 'Sale or letting',
+    message: 'Hello AUCTIONS.LY, I own a lot and would like to discuss selling or letting it. Country and size: ',
+  },
+  {
+    id: 'buy',
+    title: 'I am looking to buy a lot',
+    hint: 'Buyer enquiry',
+    message: 'Hello AUCTIONS.LY, I am looking for a lot to buy. Region and budget: ',
+  },
+  {
+    id: 'rent',
+    title: 'I want to rent a lot',
+    hint: 'Exclusive use',
+    message: 'Hello AUCTIONS.LY, I am interested in renting a lot for exclusive use. Dates and group size: ',
+  },
+  {
+    id: 'listing',
+    title: 'I have a question about a listing',
+    hint: 'Quote the reference',
+    message: 'Hello AUCTIONS.LY, I would like to ask about one of your lots. The reference is: ',
+  },
+];
+
+const waBase = `https://wa.me/${SITE.whatsapp}`;
+---
+
+<div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-7 sm:right-7" data-wa-root>
+  <div
+    id={`wa-panel-${uid}`}
+    data-wa-panel
+    hidden
+    class="w-[19rem] max-w-[calc(100vw-2.5rem)] border border-line bg-white shadow-[0_24px_60px_-24px_rgba(11,27,43,0.45)]"
+    role="dialog"
+    aria-label={label}
+  >
+    <div class="flex items-start justify-between gap-3 bg-navy px-4 py-3 text-ivory">
+      <div>
+        <p class="text-[13px] font-medium tracking-[0.04em]">{label}</p>
+        <p class="mt-0.5 text-[11px] leading-snug text-ivory/60">
+          Pick a message — you can edit it before sending
+        </p>
+      </div>
+      <button
+        type="button"
+        data-wa-close
+        aria-label="Close"
+        class="-mr-1 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center text-ivory/70 transition-colors hover:text-ivory"
+      >
+        <svg class="h-3 w-3" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M1 1l12 12M13 1L1 13" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <ul class="divide-y divide-line">
+      {
+        options.map((option) => (
+          <li>
+            <a
+              href={`${waBase}?text=${encodeURIComponent(option.message)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-option
+              class="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-ivory"
+            >
+              <span class="mt-[5px] h-1.5 w-1.5 shrink-0 bg-gold" aria-hidden="true" />
+              <span>
+                <span class="block text-[13.5px] leading-snug text-navy">{option.title}</span>
+                <span class="mt-0.5 block text-[11px] uppercase tracking-[0.08em] text-muted">
+                  {option.hint}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="border-t border-line bg-ivory px-4 py-3">
+      <label class="label" for={`wa-custom-${uid}`}>Or write your own message</label>
+      <textarea
+        id={`wa-custom-${uid}`}
+        data-wa-custom
+        rows="2"
+        placeholder="Type here, then open WhatsApp…"
+        class="w-full border border-line bg-white px-3 py-2 text-[13px] text-ink placeholder:text-muted/60 focus:border-navy-500 focus:outline-none"></textarea>
+      <button type="button" data-wa-send class="btn-gold mt-2 w-full !py-2.5 !text-[12px]">
+        Open WhatsApp
+      </button>
+      <p class="mt-2 text-[11px] leading-relaxed text-muted">
+        Nothing is stored on this website — the message opens in your own WhatsApp.
+      </p>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    data-wa-toggle
+    aria-expanded="false"
+    aria-controls={`wa-panel-${uid}`}
+    aria-label={label}
+    class="flex h-12 w-12 items-center justify-center rounded-full border border-gold/45 bg-navy text-gold shadow-[0_10px_28px_-12px_rgba(11,27,43,0.6)] transition-colors duration-200 hover:bg-navy-600 hover:text-ivory focus-visible:outline-offset-4"
+  >
+    <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.115-.198.057-.371-.058-.52-.115-.148-.66-1.59-.904-2.177-.237-.571-.478-.494-.658-.503-.17-.008-.365-.01-.56-.01a1.08 1.08 0 0 0-.783.363c-.27.297-1.03 1.006-1.03 2.452 0 1.446 1.054 2.843 1.2 3.04.148.198 2.075 3.169 5.028 4.44.702.303 1.25.484 1.678.62.844.268 1.612.23 2.219.14.676-.1 2.078-.849 2.372-1.668.297-.818.297-1.52.208-1.667-.09-.148-.33-.238-.627-.386z"
+      ></path>
+      <path
+        d="M20.52 3.449A11.87 11.87 0 0 0 12.05 0C5.495 0 .16 5.334.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.652a11.9 11.9 0 0 0 5.71 1.454h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.423-8.46zM12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.437-9.884 9.889-9.884a9.82 9.82 0 0 1 6.988 2.898 9.83 9.83 0 0 1 2.892 6.994c-.003 5.45-4.438 9.885-9.886 9.885z"
+      ></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-wa-root]');
+  const toggle = root?.querySelector<HTMLButtonElement>('[data-wa-toggle]');
+  const panel = root?.querySelector<HTMLElement>('[data-wa-panel]');
+  const closeButton = root?.querySelector<HTMLButtonElement>('[data-wa-close]');
+  const custom = root?.querySelector<HTMLTextAreaElement>('[data-wa-custom]');
+  const send = root?.querySelector<HTMLButtonElement>('[data-wa-send]');
+
+  // Same number as the preset links, reused for the free-text option.
+  const presets = root ? [...root.querySelectorAll<HTMLAnchorElement>('[data-wa-option]')] : [];
+  const number = presets[0]?.href.split('?')[0] ?? '';
+
+  if (root && toggle && panel) {
+
+    const setOpen = (open: boolean) => {
+      if (!panel || !toggle) return;
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) custom?.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(Boolean(panel.hidden)));
+    closeButton?.addEventListener('click', () => setOpen(false));
+
+    presets.forEach((preset) => preset.addEventListener('click', () => setOpen(false)));
+
+    send?.addEventListener('click', () => {
+      const text = (custom?.value ?? '').trim();
+      if (!text || !number) {
+        custom?.focus();
+        return;
+      }
+      window.open(`${number}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (panel.hidden) return;
+      if (!root.contains(event.target as Node)) setOpen(false);
+    });
+  }
+</script>

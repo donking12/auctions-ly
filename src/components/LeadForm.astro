@@ -1,0 +1,314 @@
+---
+import { SITE } from '../consts';
+
+interface Props {
+  /** offer = an owner listing a lot, request = a buyer/buyer brief, contact = general message */
+  kind: 'offer' | 'request' | 'contact';
+  title: string;
+  intro?: string;
+  /** Pre-fills the reference when the form is embedded in a lot page. */
+  lotRef?: string;
+  lotName?: string;
+  compact?: boolean;
+  submitLabel?: string;
+}
+
+const {
+  kind,
+  title,
+  intro,
+  lotRef = '',
+  lotName = '',
+  compact = false,
+  submitLabel = kind === 'offer' ? 'Submit lot' : kind === 'request' ? 'Send my brief' : 'Send message',
+} = Astro.props;
+
+// On a static host (GitHub Pages) the /api functions do not exist. Unless a third-party form
+// endpoint is configured, skip the doomed request and send the visitor straight to WhatsApp.
+const directWhatsapp =
+  import.meta.env.PUBLIC_STATIC_HOST === 'true' && !import.meta.env.PUBLIC_FORM_ENDPOINT;
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || `/api/${kind === 'offer' ? 'offers' : kind === 'request' ? 'requests' : 'contact'}`;
+const uid = Math.random().toString(36).slice(2, 8);
+---
+
+<section class:list={['bg-white', compact ? 'border border-line p-6' : 'border-y border-line py-16']}>
+  <div class:list={[compact ? '' : 'shell']}>
+    <span class="eyebrow">{kind === 'offer' ? 'For owners' : kind === 'request' ? 'For buyers & buyers' : 'Contact'}</span>
+    <h2 class="mt-3 font-display text-[26px] leading-tight text-navy sm:text-[32px]">{title}</h2>
+    {intro && <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{intro}</p>}
+
+    <form
+      class="mt-8 grid gap-5 md:grid-cols-2"
+      data-lead-form
+      data-kind={kind}
+      data-endpoint={endpoint}
+      data-whatsapp={SITE.whatsapp}
+      data-direct-whatsapp={directWhatsapp ? 'true' : 'false'}
+      novalidate
+    >
+      {lotRef && <input type="hidden" name="lotRef" value={lotRef} />}
+      {lotName && <input type="hidden" name="lotName" value={lotName} />}
+
+      <!-- Spam trap: real people never see or fill this -->
+      <div class="hidden" aria-hidden="true">
+        <label for={`website-${uid}`}>Website</label>
+        <input id={`website-${uid}`} type="text" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      {
+        kind === 'offer' && (
+          <>
+            <div class="md:col-span-1">
+              <label class="label" for={`lot-${uid}`}>Lot name or reference *</label>
+              <input class="field" id={`lot-${uid}`} name="lotName" required placeholder="e.g. Exuma cay, Bahamas" />
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`country-${uid}`}>Country *</label>
+              <input class="field" id={`country-${uid}`} name="country" required />
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`lt-${uid}`}>You are offering it for *</label>
+              <select class="field" id={`lt-${uid}`} name="listingType" required>
+                <option value="">Select…</option>
+                <option value="sale">Sale</option>
+                <option value="rent">Rent / exclusive use</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`price-${uid}`}>Asking price (USD) — kept private, never published</label>
+              <input class="field" id={`price-${uid}`} name="askingPrice" inputmode="numeric" placeholder="Leave empty for 'price on request'" />
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`size-${uid}`}>Lot size</label>
+              <input class="field" id={`size-${uid}`} name="size" placeholder="e.g. 42 acres / 17 ha" />
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`owner-${uid}`}>Title / ownership type</label>
+              <input class="field" id={`owner-${uid}`} name="ownership" placeholder="Freehold, leasehold, concession…" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="label" for={`about-${uid}`}>Describe the lot *</label>
+              <textarea class="field min-h-[130px]" id={`about-${uid}`} name="description" required placeholder="Location and access, buildings, water and power, dock, beach, vegetation, any restrictions, why you are selling or renting."></textarea>
+            </div>
+          </>
+        )
+      }
+
+      {
+        kind === 'request' && (
+          <>
+            <div class="md:col-span-1">
+              <label class="label" for={`req-type-${uid}`}>I am looking to *</label>
+              <select class="field" id={`req-type-${uid}`} name="intent" required>
+                <option value="">Select…</option>
+                <option value="buy">Buy</option>
+                <option value="rent">Rent / exclusive use</option>
+                <option value="both">Either</option>
+              </select>
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`budget-${uid}`}>Budget / budget range</label>
+              <input class="field" id={`budget-${uid}`} name="budget" placeholder="e.g. USD 1–5M, or per night for rentals" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="label" for={`regions-${uid}`}>Preferred regions or countries *</label>
+              <input class="field" id={`regions-${uid}`} name="regions" required placeholder="e.g. Caribbean, Bahamas, Mediterranean, South-East Asia" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="label" for={`req-about-${uid}`}>What matters to you *</label>
+              <textarea class="field min-h-[130px]" id={`req-about-${uid}`} name="requirements" required placeholder="Private beach, airstrip, deep-water access, existing villa, staff, off-grid capability, timeline, how you intend to use the lot."></textarea>
+            </div>
+          </>
+        )
+      }
+
+      {
+        kind === 'contact' && (
+          <>
+            <div class="md:col-span-2">
+              <label class="label" for={`subject-${uid}`}>Subject *</label>
+              <input class="field" id={`subject-${uid}`} name="subject" required placeholder="e.g. Availability of a specific lot, partnership, press" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="label" for={`message-${uid}`}>Message *</label>
+              <textarea class="field min-h-[150px]" id={`message-${uid}`} name="message" required></textarea>
+            </div>
+          </>
+        )
+      }
+
+      <div class="md:col-span-1">
+        <label class="label" for={`name-${uid}`}>{kind === 'offer' ? 'Owner / representative name *' : 'Full name *'}</label>
+        <input class="field" id={`name-${uid}`} name="name" required autocomplete="name" />
+      </div>
+      <div class="md:col-span-1">
+        <label class="label" for={`email-${uid}`}>Email *</label>
+        <input class="field" id={`email-${uid}`} name="email" type="email" required autocomplete="email" />
+      </div>
+      <div class="md:col-span-1">
+        <label class="label" for={`phone-${uid}`}>Phone / WhatsApp (with country code)</label>
+        <input class="field" id={`phone-${uid}`} name="phone" autocomplete="tel" placeholder="+1 555 000 0000" />
+      </div>
+      <div class="md:col-span-1">
+        <label class="label" for={`timeline-${uid}`}>Timeline</label>
+        <input class="field" id={`timeline-${uid}`} name="timeline" placeholder="e.g. within 3 months" />
+      </div>
+
+      <div class="md:col-span-2 flex items-start gap-3">
+        <input id={`consent-${uid}`} name="consent" type="checkbox" required class="mt-1 h-4 w-4 shrink-0 border border-line" />
+        <label for={`consent-${uid}`} class="text-[13px] leading-relaxed text-muted">
+          I agree that AUCTIONS.LY may store and use these details to respond to my enquiry, as
+          described in the <a class="underline underline-offset-2" href="/privacy/">privacy policy</a>. *
+        </label>
+      </div>
+
+      <div class="md:col-span-2 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <button type="submit" class="btn-gold w-full sm:w-auto">{submitLabel}</button>
+        <p class="text-[12px] leading-relaxed text-muted">
+          We reply to every serious enquiry. Nothing is published without your written approval.
+        </p>
+      </div>
+
+      <div class="md:col-span-2 hidden" data-form-status role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<script>
+  type LeadForm = HTMLFormElement & { dataset: DOMStringMap };
+
+  const failureEmail = 'lot@inbox.com.ly';
+
+  function buildSummary(form: LeadForm): string {
+    const lines: string[] = [];
+    new FormData(form).forEach((value, key) => {
+      if (key === 'website' || key === 'consent') return;
+      if (typeof value === 'string' && value.trim()) lines.push(`${key}: ${value}`);
+    });
+    return lines.join('\n');
+  }
+
+  function showPanel(form: LeadForm, ok: boolean, message: string, summary: string, kind: string) {
+    const box = form.querySelector<HTMLElement>('[data-form-status]');
+    if (!box) return;
+    box.classList.remove('hidden');
+
+    if (ok) {
+      box.className = 'md:col-span-2 border border-navy-600/30 bg-navy/[0.04] p-5';
+      box.innerHTML = `<p class="font-display text-[20px] text-navy">Received — thank you.</p>
+        <p class="mt-2 text-[14px] leading-relaxed text-muted">${message}</p>`;
+      form.querySelectorAll('input, select, textarea, button').forEach((el) => {
+        (el as HTMLInputElement).disabled = true;
+      });
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const subject = encodeURIComponent(`AUCTIONS.LY — ${kind} enquiry`);
+    const body = encodeURIComponent(summary);
+    const whatsapp = (form.dataset.whatsapp || '').replace(/[^0-9]/g, '');
+    const whatsappHref = whatsapp
+      ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(summary.slice(0, 1200))}`
+      : '';
+    box.className = 'md:col-span-2 border border-gold-dark/40 bg-gold/[0.07] p-5';
+    box.innerHTML = `<p class="font-display text-[20px] text-navy">Your message was not sent automatically.</p>
+      <p class="mt-2 text-[14px] leading-relaxed text-muted">${message} Send it directly — your details are below and will not be lost. WhatsApp is usually the fastest way to reach us.</p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        ${whatsappHref ? `<a class="btn-gold" target="_blank" rel="noopener noreferrer" href="${whatsappHref}">Send on WhatsApp</a>` : ''}
+        <a class="btn-outline" href="mailto:${failureEmail}?subject=${subject}&body=${body}">Send by email instead</a>
+        <button type="button" class="btn-outline" data-copy-summary>Copy my details</button>
+      </div>
+      <pre class="mt-4 max-h-56 overflow-auto border border-line bg-white p-3 text-[12px] leading-relaxed text-muted" data-summary-preview></pre>`;
+    const pre = box.querySelector('[data-summary-preview]');
+    if (pre) pre.textContent = summary;
+    box.querySelector('[data-copy-summary]')?.addEventListener('click', async (event) => {
+      const button = event.currentTarget as HTMLButtonElement;
+      try {
+        await navigator.clipboard.writeText(summary);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Select the text below to copy';
+      }
+    });
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  document.querySelectorAll<LeadForm>('form[data-lead-form]').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const kind = form.dataset.kind || 'enquiry';
+      const endpoint = form.dataset.endpoint || '/api/contact';
+      const payload: Record<string, string> = {};
+      new FormData(form).forEach((value, key) => {
+        if (typeof value === 'string') payload[key] = value;
+      });
+      payload.kind = kind;
+      payload.pageUrl = window.location.href;
+      payload.submittedAt = new Date().toISOString();
+
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const original = button?.textContent ?? '';
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Sending…';
+      }
+
+      const summary = buildSummary(form);
+
+      if (form.dataset.directWhatsapp === 'true') {
+        showPanel(
+          form,
+          false,
+          'This site sends enquiries straight to WhatsApp or email rather than storing them online.',
+          summary,
+          kind,
+        );
+        return;
+      }
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json().catch(() => ({}));
+        // Works with our own /api endpoints and with third-party form services
+        // (FormSubmit and similar answer with { success: true }).
+        const accepted =
+          response.ok && (result?.ok === true || result?.success === true || result?.success === 'true');
+        if (accepted) {
+          showPanel(
+            form,
+            true,
+            result.message ||
+              'We have your details in our inbox and will come back to you within two business days.',
+            summary,
+            kind,
+          );
+          return;
+        }
+        showPanel(
+          form,
+          false,
+          result?.error
+            ? String(result.error)
+            : `The submission service replied with an error (${response.status}).`,
+          summary,
+          kind,
+        );
+      } catch {
+        showPanel(form, false, 'The submission service is not reachable right now.', summary, kind);
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.textContent = original;
+        }
+      }
+    });
+  });
+</script>

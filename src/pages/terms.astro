@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const lastUpdated = 'February 2026';
+---
+
+<BaseLayout
+  title="Terms of use"
+  description="The terms on which AUCTIONS.LY provides this website and its brokerage introductions, including the limits of the information published here."
+>
+  <section class="border-b border-line bg-navy py-14 text-ivory">
+    <div class="shell max-w-[820px]">
+      <h1 class="font-display text-[32px] leading-tight sm:text-[42px]">Terms of use</h1>
+      <p class="mt-4 text-[13px] uppercase tracking-[0.12em] text-ivory/60">Last updated: {lastUpdated}</p>
+    </div>
+  </section>
+
+  <section class="shell max-w-[820px] py-14">
+    <div class="article-body">
+      <p>
+        By using this website you accept these terms. If you do not accept them, please do not use the
+        site.
+      </p>
+
+      <h2>Who we are</h2>
+      <p>
+        AUCTIONS.LY is a lot brokerage acting as an intermediary between owners, buyers and
+        buyers. We are not a law firm, accountancy practice, tax adviser, surveyor, investment
+        adviser or estate agent licensed in every jurisdiction in which a lot may be located.
+      </p>
+
+      <h2>Information on this website</h2>
+      <ul>
+        <li>Listing information is supplied by owners or their representatives and is published in good faith. It is <strong>not verified by us</strong> unless a listing states otherwise.</li>
+        <li>Prices, availability, sizes, ownership structures and permitted uses may change without notice and are indicative only. They do not constitute an offer capable of acceptance.</li>
+        <li>Illustrative artwork and sample entries are clearly labelled and do not represent a real property or a real offer.</li>
+        <li>Journal articles are general information, not advice for your specific circumstances.</li>
+      </ul>
+
+      <h2>No professional advice</h2>
+      <p>
+        Nothing on this website is legal, tax, financial, investment, planning or valuation advice.
+        Before committing to any transaction you should obtain independent advice from qualified
+        professionals in the relevant jurisdiction, including advice on title, ownership
+        restrictions for foreign nationals, planning and environmental rules, and taxation.
+      </p>
+
+      <h2>Your responsibilities</h2>
+      <ul>
+        <li>Provide accurate information about yourself, your authority to act for an owner, and any lot you submit.</li>
+        <li>Do not submit content you do not have the right to share, or that is misleading, unlawful or infringes another party's rights.</li>
+        <li>Do not attempt to disrupt the site, scrape it at scale, or use it to send unsolicited commercial messages.</li>
+      </ul>
+
+      <h2>Our role and remuneration</h2>
+      <p>
+        Where we act, we act as intermediary only. We do not own the lots listed. Our commission or
+        fee is agreed in writing with the instructing party before any marketing or introduction
+        begins, and becomes payable on the terms stated in that agreement. Buyers who
+        engage us to search are not charged by us.
+      </p>
+
+      <h2>Intellectual property</h2>
+      <p>
+        The design, text and original artwork of this website belong to us or are used with
+        permission. Photographs and documents relating to a lot remain the property of their
+        owners and may not be copied or redistributed. You may not republish substantial parts of this
+        site without written permission.
+      </p>
+
+      <h2>Limitation of liability</h2>
+      <p>
+        To the extent permitted by law, we are not liable for indirect or consequential loss, for loss
+        of profit or opportunity, or for decisions taken in reliance on information published on this
+        website. We do not warrant that the site will be uninterrupted or error-free. Nothing in these
+        terms excludes liability that cannot lawfully be excluded.
+      </p>
+
+      <h2>Third-party content and links</h2>
+      <p>
+        Where we link to another website, we do not control it and we are not responsible for its
+        content or its privacy practices.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        We may update these terms. The version published on this page at the time of your use applies.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+
+      <hr />
+      <p>
+        These terms are a working document and should be reviewed by a qualified adviser before being
+        relied upon commercially.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

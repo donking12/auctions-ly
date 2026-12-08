@@ -1,0 +1,257 @@
+{
+  "kind": "long",
+  "topics": [
+    {
+      "slug": "island-governance-and-community-relations",
+      "type": "long",
+      "primary": "island community relations",
+      "secondary": ["working with a local island council", "neighbour disputes on small islands", "community consultation for island development"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "How island owners actually work with councils, neighbours and informal local hierarchies, and what good faith engagement looks like before a dispute starts."
+    },
+    {
+      "slug": "marine-concessions-and-seabed-rights",
+      "type": "long",
+      "primary": "seabed rights and marine concessions",
+      "secondary": ["who owns the seabed around an island", "marine lease terms for island owners", "foreshore and seabed rights explained"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "A plain-English map of the layers of marine rights, covering seabed, water column, fisheries and mooring rights, and where each usually sits relative to a land title."
+    },
+    {
+      "slug": "beach-and-foreshore-ownership",
+      "type": "long",
+      "primary": "beach and foreshore ownership",
+      "secondary": ["is the beach in front of a property private", "public access below the high water mark", "foreshore rights for island owners"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Explains the high water mark and similar dividing lines, why beaches are often held by the state, and what that means for privacy, access and building near the shore."
+    },
+    {
+      "slug": "island-boundary-disputes-and-surveys",
+      "type": "long",
+      "primary": "island boundary dispute",
+      "secondary": ["how island land boundaries are surveyed", "resolving boundary disputes with a neighbour", "boundary markers and adverse claims"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "How boundary evidence is assembled on islands where fences are rare and old plans are ambiguous, and the practical routes from survey through to settlement."
+    },
+    {
+      "slug": "easements-and-rights-of-way-over-water",
+      "type": "long",
+      "primary": "rights of way over water",
+      "secondary": ["easement across a neighbouring island", "access easement to a landlocked island", "prescriptive rights of way over water"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Covers how access rights across water, mudflats and neighbouring land are granted, recorded and lost, and how to test an access claim before buying."
+    },
+    {
+      "slug": "native-and-customary-title-claims",
+      "type": "long",
+      "primary": "customary land title claims",
+      "secondary": ["native title and island land ownership", "customary land leases for island property", "community consent for island development"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Sets out how customary and native title can sit alongside or override registered title, and how buyers verify consent rather than treating it as paperwork."
+    },
+    {
+      "slug": "island-property-held-in-a-trust",
+      "type": "long",
+      "primary": "holding island property in a trust",
+      "secondary": ["trust versus company for island ownership", "asset protection for island owners", "trustees and island property decisions"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Compares trusts, companies and direct ownership for island assets in practical terms of control, cost, transparency and what happens when owners disagree."
+    },
+    {
+      "slug": "adverse-possession-on-remote-island-land",
+      "type": "long",
+      "primary": "adverse possession on remote land",
+      "secondary": ["squatters rights on island property", "long use claims to remote land", "preventing adverse possession claims"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Explains how prolonged occupation of neglected remote land can ripen into ownership in some legal systems, and the monitoring habits that stop a claim from maturing."
+    },
+    {
+      "slug": "island-lease-extension-and-renewal",
+      "type": "long",
+      "primary": "island lease extension",
+      "secondary": ["renewing a long lease on island land", "lease renewal negotiation", "lease extension premium"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "A timeline-driven guide to extending or renewing an island lease, including when to start, what a landlord can reasonably charge and what happens to buildings at the end of the term."
+    },
+    {
+      "slug": "work-permits-and-immigration-for-island-staff",
+      "type": "long",
+      "primary": "work permits for island staff",
+      "secondary": ["hiring foreign staff for a private island", "immigration rules for domestic staff", "sponsoring seasonal island workers"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Explains how owners typically sponsor, rotate and document staff across borders, and where informal arrangements create real legal exposure."
+    },
+    {
+      "slug": "hurricane-and-cyclone-insurance-markets",
+      "type": "long",
+      "primary": "hurricane insurance for island property",
+      "secondary": ["cyclone cover for private islands", "windstorm deductibles explained", "catastrophe cover availability"],
+      "category": "Costs & Finance",
+      "intent": "informational",
+      "angle": "Looks at how catastrophe cover is priced, restricted and sometimes withdrawn, why deductibles and exclusions matter more than headline limits, and how owners plan for years when the market tightens."
+    },
+    {
+      "slug": "importing-building-materials-and-duty",
+      "type": "long",
+      "primary": "importing building materials to an island",
+      "secondary": ["import duty on construction materials", "shipping containers to a remote island", "customs clearance for building supplies"],
+      "category": "Costs & Finance",
+      "intent": "informational",
+      "angle": "How duty, freight, storage and breakage turn a materials list into a landed cost, and how to sequence shipments around weather, storage limits and site readiness."
+    },
+    {
+      "slug": "fuel-storage-and-delivery-logistics",
+      "type": "long",
+      "primary": "fuel storage on a private island",
+      "secondary": ["diesel delivery to a remote island", "fuel tank rules for island property", "generator fuel logistics"],
+      "category": "Costs & Finance",
+      "intent": "informational",
+      "angle": "Covers tank sizing, bunding, safe handling and resupply intervals so fuel becomes a managed operating cost rather than a seasonal crisis."
+    },
+    {
+      "slug": "sewage-treatment-and-waste-planning",
+      "type": "long",
+      "primary": "sewage treatment and waste planning for islands",
+      "secondary": ["onsite wastewater treatment options", "greywater and composting systems", "exporting waste from an island"],
+      "category": "Costs & Finance",
+      "intent": "informational",
+      "angle": "Compares septic, package plant and composting approaches against the reality of island servicing, and explains how waste leaves an island when it leaves at all."
+    },
+    {
+      "slug": "solar-wind-and-hybrid-power-systems",
+      "type": "long",
+      "primary": "hybrid solar and wind power for islands",
+      "secondary": ["off grid power system sizing", "battery bank and inverter selection", "diesel backup generator integration"],
+      "category": "Costs & Finance",
+      "intent": "informational",
+      "angle": "A depth guide to designing a hybrid system around real load profiles, seasonal sun and wind, storage degradation and a generator that stays dependable for the days it is needed."
+    },
+    {
+      "slug": "desalination-plant-selection",
+      "type": "long",
+      "primary": "desalination plant for an island",
+      "secondary": ["reverse osmosis system selection", "solar powered desalination", "desalination maintenance and running costs"],
+      "category": "Costs & Finance",
+      "intent": "commercial",
+      "angle": "Explains the trade-offs between capacity, energy demand, membrane care and brine disposal so a plant is chosen for the island's actual water demand rather than its peak day."
+    },
+    {
+      "slug": "satellite-internet-and-island-telecoms",
+      "type": "long",
+      "primary": "satellite internet on a private island",
+      "secondary": ["low earth orbit internet for remote islands", "mobile coverage and repeaters", "redundant connectivity planning"],
+      "category": "Costs & Finance",
+      "intent": "commercial",
+      "angle": "A planning guide to connectivity that treats latency, data allowances, power draw and backup links as design decisions rather than shopping specifications."
+    },
+    {
+      "slug": "cyclone-and-seismic-risk-assessment",
+      "type": "long",
+      "primary": "cyclone and seismic risk assessment",
+      "secondary": ["earthquake risk for island property", "storm surge exposure assessment", "natural hazard modelling for islands"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Walks through the hazard questions that shape siting, structure and insurance before a purchase, and how to read a hazard report critically instead of trusting its summary page."
+    },
+    {
+      "slug": "building-codes-in-island-jurisdictions",
+      "type": "long",
+      "primary": "building codes on islands",
+      "secondary": ["building permit process for island property", "coastal construction standards", "inspection and compliance for island builds"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "How small-jurisdiction codes, wind loading rules and limited inspection capacity shape what can be built, how long approvals realistically take and where corners must not be cut."
+    },
+    {
+      "slug": "medical-access-and-evacuation-planning",
+      "type": "long",
+      "primary": "medical access on a private island",
+      "secondary": ["emergency evacuation plan for an island", "nearest hospital and air ambulance", "first aid and medical staffing"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Sets out how to plan for the realistic worst case, covering response times, evacuation triggers, medical supplies, trained staff and who makes the call when weather closes in."
+    },
+    {
+      "slug": "buying-an-island-at-auction",
+      "type": "long",
+      "primary": "buying an island at auction",
+      "secondary": ["distressed island property sales", "auction bidding and deposit rules", "buying a repossessed island property"],
+      "category": "Buying Guide",
+      "intent": "transactional",
+      "angle": "Explains how auction and distressed sales differ from negotiated purchases, why condition and title risk land on the buyer, and how to set a walk-away number before the room starts bidding."
+    },
+    {
+      "slug": "moorings-jetties-and-dredging",
+      "type": "long",
+      "primary": "jetty and mooring construction",
+      "secondary": ["dredging a channel to an island", "marine works permits", "floating dock versus fixed pier"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Covers the marine works that make an island usable, from seabed consent and seasonal weather windows to the quiet maintenance burden a jetty imposes over decades."
+    },
+    {
+      "slug": "private-airstrip-and-seaplane-approvals",
+      "type": "long",
+      "primary": "private airstrip and seaplane approvals",
+      "secondary": ["licensing a private airstrip", "seaplane landing permissions", "aviation authority approvals for islands"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Explains the regulatory path for air access, the difference between a licensed strip and a private one, and how conditions attached to approval constrain who can fly in and when."
+    },
+    {
+      "slug": "operating-an-island-as-a-private-retreat",
+      "type": "long",
+      "primary": "running an island as a private retreat",
+      "secondary": ["private island retreat business model", "hosting paying guests on an island", "retreat staffing and guest experience"],
+      "category": "Rentals",
+      "intent": "commercial",
+      "angle": "A candid look at the operating model behind a small retreat, covering occupancy reality, service ratios, logistics load and the experience guests are actually paying for."
+    },
+    {
+      "slug": "island-rental-guest-safety-and-liability",
+      "type": "long",
+      "primary": "island rental liability and guest safety",
+      "secondary": ["waivers and liability cover for island rentals", "safety briefings for remote rentals", "insurance for hosted island stays"],
+      "category": "Rentals",
+      "intent": "informational",
+      "angle": "Focuses on the risks that hosting creates, including water, weather, transfers and isolation, and how briefings, documentation and insurance cover should line up."
+    },
+    {
+      "slug": "selling-an-island-as-a-going-concern",
+      "type": "long",
+      "primary": "selling an island as a going concern",
+      "secondary": ["sale of island staff and operations", "transferring bookings and goodwill", "asset versus share sale for island property"],
+      "category": "Selling",
+      "intent": "commercial",
+      "angle": "Explains what actually transfers when an island is sold with staff, plant and bookings, and how asset and share structures change buyer risk and the price they will pay."
+    },
+    {
+      "slug": "island-property-and-residency-by-investment",
+      "type": "long",
+      "primary": "island property and residency by investment",
+      "secondary": ["residency permits linked to island property", "citizenship by investment property routes", "due diligence in investment migration programmes"],
+      "category": "Destinations",
+      "intent": "informational",
+      "angle": "Describes how investor residency and citizenship routes interact with island purchases, what property-linked options typically require, and why programme terms change and deserve fresh verification."
+    },
+    {
+      "slug": "private-island-buyer-profiles",
+      "type": "long",
+      "primary": "who buys a private island",
+      "secondary": ["private island buyer motivations", "owner types for island property", "family versus investor buyers"],
+      "category": "Market",
+      "intent": "informational",
+      "angle": "Profiles the motivations and ownership styles behind island purchases, and how matching a property to the right buyer type changes how it should be presented and priced."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+---
+import { SITE, NAV, LEGAL_NAV, SHOW_TELEGRAM_BOT } from '../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 bg-navy text-ivory/80">
+  <div class="shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-2 lg:pr-12">
+      <div class="flex items-center gap-3">
+        <svg class="h-9 w-9" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="38.5" height="38.5" stroke="#f7f5f0" stroke-opacity="0.3" />
+          <path d="M6 26.5L15 13l6.5 9L26 15l8 11.5" stroke="#c5a059" stroke-width="1.6" fill="none" />
+          <path d="M4 31.5h32" stroke="#c5a059" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="font-display text-[19px] tracking-[0.14em] text-ivory">AUCTIONS.LY</span>
+      </div>
+      <p class="mt-5 max-w-md text-[14px] leading-relaxed">
+        A lot brokerage working with owners, buyers worldwide. We represent
+        lots for sale and for rent, and we keep owner identities confidential where required.
+      </p>
+      <p class="mt-5 text-[13px] leading-relaxed text-ivory/60">
+        Enquiries: <a class="underline decoration-gold/60 underline-offset-4 hover:text-ivory" href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+        WhatsApp: <a class="underline decoration-gold/60 underline-offset-4 hover:text-ivory" href={`https://wa.me/${SITE.whatsapp}`} rel="noopener noreferrer" target="_blank">{SITE.whatsappDisplay}</a>
+        {SHOW_TELEGRAM_BOT && (
+          <>
+            <br />
+            Telegram: <a class="underline decoration-gold/60 underline-offset-4 hover:text-ivory" href={`https://t.me/${SITE.telegramBotUsername}`} rel="noopener noreferrer" target="_blank">@{SITE.telegramBotUsername}</a>
+          </>
+        )}
+      </p>
+    </div>
+
+    <div>
+      <h2 class="eyebrow text-gold">The platform</h2>
+      <ul class="mt-5 flex flex-col gap-3 text-[14px]">
+        {NAV.map((item) => <li><a class="hover:text-ivory" href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="eyebrow text-gold">Company</h2>
+      <ul class="mt-5 flex flex-col gap-3 text-[14px]">
+        {LEGAL_NAV.map((item) => <li><a class="hover:text-ivory" href={item.href}>{item.label}</a></li>)}
+        <li><a class="hover:text-ivory" href="/feedback/">Send feedback</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-ivory/12">
+    <div class="shell flex flex-col gap-3 py-6 text-[12px] text-ivory/55 md:flex-row md:items-center md:justify-between">
+      <p>© {year} {SITE.name}. All rights reserved.</p>
+      <p>
+        AUCTIONS.LY acts as an intermediary. We do not own the lots listed and we do not provide
+        legal, tax or investment advice.
+      </p>
+    </div>
+  </div>
+</footer>

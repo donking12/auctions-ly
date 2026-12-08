@@ -1,0 +1,354 @@
+---
+/**
+ * AUCTIONS.LY — enquiry inbox (internal tool).
+ *
+ * This page is static HTML with no data in it. It calls /api/admin/leads at runtime, which
+ * refuses every request unless it is either (a) behind a Cloudflare Access policy, or
+ * (b) accompanied by the ADMIN_TOKEN secret as a bearer token.
+ *
+ * Recommended: protect /admin and /api/admin with Cloudflare Access, then the token is not needed.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const statuses = ['new', 'in-review', 'approved', 'rejected', 'archived'];
+const kinds = [
+  { value: 'offer', label: 'Lot submissions' },
+  { value: 'request', label: 'Buyer / buyer briefs' },
+  { value: 'contact', label: 'Messages' },
+];
+---
+
+<BaseLayout
+  title="Enquiry inbox"
+  description="Internal enquiry inbox."
+  noindex={true}
+  noWhatsApp={true}
+>
+  <section class="border-b border-line bg-navy py-10 text-ivory">
+    <div class="shell flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow text-gold">Internal tool — not indexed</p>
+        <h1 class="mt-3 font-display text-[30px] leading-tight">Enquiry inbox</h1>
+        <p class="mt-3 max-w-2xl text-[14px] leading-relaxed text-ivory/75">
+          Every lot submission, buyer brief and message arrives here. Nothing is published to the
+          website without your approval in this list.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" class="btn-outline-light" data-refresh>Refresh</button>
+        <button type="button" class="btn-outline-light" data-signout hidden>Sign out</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Token gate (only shown when the page is not already protected by Cloudflare Access) -->
+  <section class="shell py-8" data-gate>
+    <div class="border border-line bg-white p-6">
+      <h2 class="font-display text-[20px] text-navy">Access token required</h2>
+      <p class="mt-2 max-w-3xl text-[14px] leading-relaxed text-muted">
+        This inbox is protected. If you have set up Cloudflare Access for <code>/admin</code> and
+        <code>/api/admin</code>, you will not see this prompt. Otherwise paste the
+        <code>ADMIN_TOKEN</code> secret you configured for the Pages project. It is kept in this
+        browser tab only and never sent anywhere except this site's own API.
+      </p>
+      <form class="mt-5 flex flex-wrap gap-3" data-token-form>
+        <input class="field max-w-md" type="password" name="token" placeholder="ADMIN_TOKEN" autocomplete="off" />
+        <button class="btn-gold" type="submit">Open inbox</button>
+      </form>
+      <p class="mt-3 hidden text-[13px] text-gold-dark" data-token-error></p>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="shell py-8" data-toolbar hidden>
+    <form class="grid gap-4 border border-line bg-white p-5 sm:grid-cols-2 lg:grid-cols-4" data-filters>
+      <div>
+        <label class="label" for="f-kind">Type</label>
+        <select class="field" id="f-kind" data-filter="kind">
+          <option value="">Everything</option>
+          {kinds.map((kind) => <option value={kind.value}>{kind.label}</option>)}
+        </select>
+      </div>
+      <div>
+        <label class="label" for="f-status">Status</label>
+        <select class="field" id="f-status" data-filter="status">
+          <option value="">Any status</option>
+          {statuses.map((status) => <option value={status}>{status}</option>)}
+        </select>
+      </div>
+      <div>
+        <label class="label" for="f-q">Search</label>
+        <input class="field" id="f-q" data-filter="q" placeholder="Name, email, lot, reference…" />
+      </div>
+      <div class="flex items-end gap-3">
+        <button class="btn-primary" type="submit">Apply</button>
+        <button class="btn-outline" type="reset">Reset</button>
+      </div>
+    </form>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+      <div>
+        <p class="text-[13px] text-muted" data-summary>Loading…</p>
+        <div class="mt-3 overflow-x-auto border border-line bg-white">
+          <table class="w-full text-left text-[13px]">
+            <thead class="bg-ivory text-[11px] uppercase tracking-[0.08em] text-muted">
+              <tr>
+                <th class="px-4 py-3">Received</th>
+                <th class="px-4 py-3">Type</th>
+                <th class="px-4 py-3">From</th>
+                <th class="px-4 py-3">Subject</th>
+                <th class="px-4 py-3">Status</th>
+              </tr>
+            </thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+        <p class="mt-4 hidden border border-gold-dark/30 bg-gold/[0.07] p-4 text-[13px] text-navy" data-notice></p>
+      </div>
+
+      <aside class="lg:sticky lg:top-6 lg:self-start">
+        <div class="border border-line bg-white p-5" data-detail>
+          <p class="text-[14px] text-muted">Select an enquiry to see its full contents.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const API = '/api/admin/leads';
+    const STATUSES = ['new', 'in-review', 'approved', 'rejected', 'archived'];
+
+    const gate = document.querySelector<HTMLElement>('[data-gate]');
+    const toolbar = document.querySelector<HTMLElement>('[data-toolbar]');
+    const errorBox = document.querySelector<HTMLElement>('[data-token-error]');
+    const signOut = document.querySelector<HTMLButtonElement>('[data-signout]');
+    const rowsBody = document.querySelector<HTMLElement>('[data-rows]');
+    const detail = document.querySelector<HTMLElement>('[data-detail]');
+    const summary = document.querySelector<HTMLElement>('[data-summary]');
+    const notice = document.querySelector<HTMLElement>('[data-notice]');
+
+    let leads: any[] = [];
+
+    const token = () => sessionStorage.getItem('lot_admin_token') || '';
+    const authHeaders = (): Record<string, string> => {
+      const value = token();
+      return value ? { authorization: `Bearer ${value}` } : {};
+    };
+
+    function escapeHtml(input: unknown) {
+      return String(input ?? '').replace(/[&<>"']/g, (character) => {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character] as string;
+      });
+    }
+
+    function openInbox() {
+      gate?.setAttribute('hidden', '');
+      toolbar?.removeAttribute('hidden');
+      signOut?.removeAttribute('hidden');
+    }
+
+    function showGate(message?: string) {
+      toolbar?.setAttribute('hidden', '');
+      signOut?.setAttribute('hidden', '');
+      gate?.removeAttribute('hidden');
+      if (message && errorBox) {
+        errorBox.textContent = message;
+        errorBox.classList.remove('hidden');
+      }
+    }
+
+    function filters() {
+      return {
+        kind: (document.querySelector<HTMLSelectElement>('[data-filter="kind"]')?.value ?? '').trim(),
+        status: (document.querySelector<HTMLSelectElement>('[data-filter="status"]')?.value ?? '').trim(),
+        q: (document.querySelector<HTMLInputElement>('[data-filter="q"]')?.value ?? '').trim(),
+      };
+    }
+
+    async function load() {
+      const params = new URLSearchParams();
+      const current = filters();
+      Object.entries(current).forEach(([key, value]) => {
+        if (value) params.set(key, value);
+      });
+      params.set('limit', '200');
+
+      if (summary) summary.textContent = 'Loading…';
+      notice?.classList.add('hidden');
+
+      try {
+        const response = await fetch(`${API}?${params.toString()}`, { headers: authHeaders() });
+        const payload = await response.json().catch(() => ({}));
+
+        if (response.status === 401) {
+          showGate('That token was not accepted.');
+          return;
+        }
+        if (!response.ok || !payload.ok) {
+          openInbox();
+          if (notice) {
+            notice.textContent =
+              response.status === 404
+                ? 'This host does not run the inbox API (404). The dashboard works on Cloudflare Pages, where the /api functions are deployed; on GitHub Pages they are not.'
+                : payload.error || `The inbox service replied with ${response.status}.`;
+            notice.classList.remove('hidden');
+          }
+          if (summary) summary.textContent = 'No data.';
+          return;
+        }
+
+        openInbox();
+        leads = Array.isArray(payload.leads) ? payload.leads : [];
+        render();
+      } catch {
+        openInbox();
+        if (notice) {
+          notice.textContent = 'The inbox service is not reachable. On GitHub Pages the functions do not run — deploy on Cloudflare Pages to use this page.';
+          notice.classList.remove('hidden');
+        }
+        if (summary) summary.textContent = 'No data.';
+      }
+    }
+
+    function render() {
+      if (!rowsBody) return;
+      if (!leads.length) {
+        rowsBody.innerHTML = '<tr><td class="px-4 py-6 text-muted" colspan="5">No enquiries match these filters.</td></tr>';
+      } else {
+        rowsBody.innerHTML = leads
+          .map((lead) => {
+            const date = new Date(lead.created_at).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
+            const badge =
+              lead.status === 'new'
+                ? 'bg-gold/20 text-navy'
+                : lead.status === 'approved'
+                  ? 'bg-navy/10 text-navy'
+                  : 'bg-ivory text-muted';
+            return `<tr class="cursor-pointer border-t border-line hover:bg-ivory/60" data-id="${lead.id}">
+              <td class="whitespace-nowrap px-4 py-3 text-muted">${escapeHtml(date)}</td>
+              <td class="px-4 py-3"><span class="border border-line px-2 py-0.5 text-[11px] uppercase tracking-[0.08em] text-muted">${escapeHtml(lead.kind)}</span></td>
+              <td class="px-4 py-3">${escapeHtml(lead.name)}<br><span class="text-muted">${escapeHtml(lead.email)}</span></td>
+              <td class="px-4 py-3">${escapeHtml(lead.subject || lead.reference || '—')}</td>
+              <td class="px-4 py-3"><span class="${badge} px-2 py-0.5 text-[11px] uppercase tracking-[0.08em]">${escapeHtml(lead.status)}</span></td>
+            </tr>`;
+          })
+          .join('');
+      }
+
+      rowsBody.querySelectorAll<HTMLTableRowElement>('tr[data-id]').forEach((row) => {
+        row.addEventListener('click', () => {
+          const lead = leads.find((entry) => String(entry.id) === row.dataset.id);
+          if (lead) showDetail(lead);
+        });
+      });
+
+      if (summary) summary.textContent = `${leads.length} enquir${leads.length === 1 ? 'y' : 'ies'} shown.`;
+    }
+
+    function showDetail(lead: any) {
+      if (!detail) return;
+      let payload: Record<string, string> = {};
+      try {
+        payload = JSON.parse(lead.payload || '{}');
+      } catch {
+        payload = {};
+      }
+      delete payload.website;
+      delete payload.userAgent;
+
+      const fields = Object.entries(payload)
+        .map(
+          ([key, value]) =>
+            `<div class="flex justify-between gap-4 border-b border-line py-2"><dt class="text-[12px] uppercase tracking-[0.06em] text-muted">${escapeHtml(key)}</dt><dd class="max-w-[60%] text-right text-[13px] text-ink">${escapeHtml(value)}</dd></div>`,
+        )
+        .join('');
+
+      const replyTo = lead.email ? `mailto:${encodeURIComponent(lead.email)}?subject=${encodeURIComponent('Your enquiry to AUCTIONS.LY')}` : '';
+      const whatsapp = lead.phone
+        ? `https://wa.me/${String(lead.phone).replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello, thank you for contacting AUCTIONS.LY about ${lead.subject || 'your enquiry'}.`)}`
+        : '';
+
+      detail.innerHTML = `
+        <p class="eyebrow">Enquiry #${lead.id}</p>
+        <h2 class="mt-2 font-display text-[20px] text-navy">${escapeHtml(lead.name || 'Unnamed')}</h2>
+        <p class="mt-1 text-[13px] text-muted">${escapeHtml(lead.email)}${lead.phone ? ` · ${escapeHtml(lead.phone)}` : ''}</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          ${replyTo ? `<a class="btn-outline" href="${replyTo}">Reply by email</a>` : ''}
+          ${whatsapp ? `<a class="btn-outline" target="_blank" rel="noopener noreferrer" href="${whatsapp}">WhatsApp</a>` : ''}
+          <button type="button" class="btn-outline" data-copy-email>Copy email</button>
+        </div>
+        <dl class="mt-5 max-h-72 overflow-auto">${fields}</dl>
+        <div class="mt-5">
+          <label class="label" for="lead-status">Status</label>
+          <select class="field" id="lead-status">
+            ${STATUSES.map((status) => `<option value="${status}"${status === lead.status ? ' selected' : ''}>${status}</option>`).join('')}
+          </select>
+        </div>
+        <div class="mt-4">
+          <label class="label" for="lead-notes">Internal notes</label>
+          <textarea class="field min-h-[90px]" id="lead-notes" placeholder="Quoted, awaiting proof of funds, introduced to owner…">${escapeHtml(lead.notes || '')}</textarea>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button type="button" class="btn-gold" data-save>Save changes</button>
+          <span class="self-center text-[13px] text-muted" data-save-result></span>
+        </div>`;
+
+      detail.querySelector('[data-copy-email]')?.addEventListener('click', async (event) => {
+        const button = event.currentTarget as HTMLButtonElement;
+        try {
+          await navigator.clipboard.writeText(String(lead.email || ''));
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Copy failed';
+        }
+      });
+
+      detail.querySelector('[data-save]')?.addEventListener('click', async () => {
+        const status = detail.querySelector<HTMLSelectElement>('#lead-status')?.value;
+        const notes = detail.querySelector<HTMLTextAreaElement>('#lead-notes')?.value ?? '';
+        const result = detail.querySelector<HTMLElement>('[data-save-result]');
+        if (result) result.textContent = 'Saving…';
+        try {
+          const response = await fetch(API, {
+            method: 'PATCH',
+            headers: { 'content-type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({ id: lead.id, status, notes }),
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (response.ok && payload.ok) {
+            if (result) result.textContent = 'Saved.';
+            lead.status = status;
+            lead.notes = notes;
+            render();
+          } else if (result) {
+            result.textContent = payload.error || 'Could not save.';
+          }
+        } catch {
+          if (result) result.textContent = 'Could not reach the service.';
+        }
+      });
+    }
+
+    document.querySelector('[data-token-form]')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = (new FormData(event.currentTarget as HTMLFormElement).get('token') as string || '').trim();
+      if (!value) return;
+      sessionStorage.setItem('lot_admin_token', value);
+      load();
+    });
+
+    document.querySelector('[data-filters]')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      load();
+    });
+    document.querySelector('[data-filters]')?.addEventListener('reset', () => setTimeout(load, 0));
+    document.querySelector('[data-refresh]')?.addEventListener('click', () => load());
+    signOut?.addEventListener('click', () => {
+      sessionStorage.removeItem('lot_admin_token');
+      showGate('Signed out.');
+    });
+
+    if (token()) load();
+    else load(); // Cloudflare Access may already be providing identity
+  </script>
+</BaseLayout>

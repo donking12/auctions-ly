@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const principles = [
+  {
+    title: 'We are intermediaries, and we say so',
+    body: 'AUCTIONS.LY does not own the lots on this site and does not act as a lawyer, tax adviser or investment adviser. We introduce, we qualify, we coordinate — and we tell you when a question belongs to a professional in that country.',
+  },
+  {
+    title: 'Discretion is a service, not a marketing line',
+    body: 'Most lot owners do not want their name, photographs or coordinates floating around the internet. Off-market mandates are the normal case for us, not the exception.',
+  },
+  {
+    title: 'No inflated numbers',
+    body: 'We will not quote a valuation we cannot support, a timeline we cannot defend, or a "record price" story. Lot transactions are infrequent and partly private, and anyone presenting precise market statistics with confidence is guessing.',
+  },
+  {
+    title: 'The buyer is qualified before the owner is exposed',
+    body: 'Proof of funds, decision authority and intent are established before an owner is asked to open their file. This protects owners and saves buyers from wasting their own time.',
+  },
+];
+
+const honesty = [
+  'We do not publish a listing as "verified" unless we have seen supporting documents.',
+  'We do not republish other brokers\' photographs or listings as if they were ours.',
+  'We do not charge owners an upfront marketing fee.',
+  'We do not sell or share enquiry data with third parties.',
+];
+---
+
+<BaseLayout
+  title="About AUCTIONS.LY"
+  description="AUCTIONS.LY is a lot brokerage working with owners, buyers worldwide. What we do, what we refuse to do, and how we are paid."
+>
+  <section class="border-b border-line bg-navy py-16 text-ivory">
+    <div class="shell max-w-[860px]">
+      <nav class="text-[12px] uppercase tracking-[0.14em] text-ivory/50" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ivory">Home</a> <span class="mx-2">/</span>
+        <span class="text-ivory/80">About</span>
+      </nav>
+      <h1 class="mt-6 font-display text-[34px] leading-tight sm:text-[46px]">
+        A small brokerage for a very small market
+      </h1>
+      <p class="mt-6 text-[16px] leading-relaxed text-ivory/85">
+        Lots change hands rarely, and the number of people able to buy one in any given
+        year is tiny. That is not a market where volume advertising works. It is a market where the
+        right conversation, with the right twenty people, decides everything.
+      </p>
+    </div>
+  </section>
+
+  <section class="shell py-16">
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <span class="eyebrow">What we do</span>
+        <h2 class="mt-3 font-display text-[30px] leading-tight text-navy">
+          Three services, and nothing else
+        </h2>
+        <div class="mt-8 flex flex-col gap-8">
+          <div>
+            <h3 class="font-display text-[22px] text-navy">1. Represent owners</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">
+              Prepare the lot properly, position it honestly, approach qualified parties directly,
+              and report every contact back to the owner. Success-based remuneration.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-display text-[22px] text-navy">2. Represent buyers</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">
+              Take a written brief, search the open market and the confidential mandates, filter hard,
+              and present only lots that survive scrutiny.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-display text-[22px] text-navy">3. Arrange exclusive-use rentals</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">
+              Whole-lot stays with staff, boats and provisioning agreed in advance — and a frank
+              answer about what the lot is really like in your chosen month.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-14">
+          <span class="eyebrow">How we are paid</span>
+          <h2 class="mt-3 font-display text-[26px] text-navy">Nothing upfront</h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-muted">
+            Owners pay nothing to list. Our remuneration is a success-based commission agreed in
+            writing before any marketing begins, and it becomes payable on completion of a sale or a
+            signed rental. Buyers who come to us with a brief pay us nothing. If a
+            transaction involves another brokerage, we agree the split in writing with them in
+            advance and it does not change what the owner pays.
+          </p>
+        </div>
+      </div>
+
+      <aside class="lg:sticky lg:top-24 lg:self-start">
+        <div class="border border-line bg-white p-7">
+          <h2 class="font-display text-[20px] text-navy">Our principles</h2>
+          <div class="mt-5 flex flex-col gap-6">
+            {
+              principles.map((item) => (
+                <div>
+                  <h3 class="text-[15px] font-semibold text-ink">{item.title}</h3>
+                  <p class="mt-1.5 text-[14px] leading-relaxed text-muted">{item.body}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="mt-6 border border-line bg-white p-7">
+          <h2 class="font-display text-[20px] text-navy">What we will not do</h2>
+          <ul class="mt-4 flex flex-col gap-3">
+            {honesty.map((item) => (
+              <li class="flex gap-3 text-[14px] leading-relaxed text-muted"><span class="text-gold">—</span> {item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-6 border border-line bg-white p-7">
+          <h2 class="font-display text-[20px] text-navy">Talk to us</h2>
+          <p class="mt-3 text-[14px] leading-relaxed text-muted">
+            Email <a class="underline underline-offset-2" href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+            WhatsApp <a class="underline underline-offset-2" href={`https://wa.me/${SITE.whatsapp}`} rel="noopener noreferrer" target="_blank">{SITE.whatsappDisplay}</a>
+          </p>
+          <a href="/contact/" class="btn-outline mt-5 w-full">Contact page</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-white py-16">
+    <div class="shell max-w-[860px]">
+      <h2 class="font-display text-[26px] text-navy">A note on figures, sources and photographs</h2>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">
+        Lot sales are private and infrequent, so public price data is thin and often unreliable.
+        Where we discuss values we do so as an opinion based on comparable transactions and the
+        owner's own position — never as a certified valuation. Photographs of real lots appear
+        only with the owner's permission. Illustrative artwork used elsewhere on the site is clearly
+        our own and is not presented as a photograph of a specific property.
+      </p>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">
+        Everything published here is general information. It is not legal, tax, financial or
+        investment advice, and it does not replace advice from a qualified professional in the
+        relevant jurisdiction.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

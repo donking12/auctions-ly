@@ -1,0 +1,365 @@
+{
+  "kind": "short",
+  "topics": [
+    {
+      "slug": "private-island-vs-waterfront-villa",
+      "type": "short",
+      "primary": "private island vs waterfront villa",
+      "secondary": ["island or beachfront house", "which is better a private island or a villa", "waterfront property comparison"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Conclude that a villa wins on convenience and resale liquidity while a private island wins on exclusivity and control, and state which buyer profile each one actually suits."
+    },
+    {
+      "slug": "island-resort-vs-private-island-rental",
+      "type": "short",
+      "primary": "island resort vs private island rental",
+      "secondary": ["private island rental or resort stay", "resort versus whole island rental", "which is better resort or private island"],
+      "category": "Comparisons",
+      "intent": "commercial",
+      "angle": "Conclude that resorts suit low-effort short trips and island rentals suit groups wanting privacy and full-service control, with the deciding factors being group size, budget spread and staffing expectations."
+    },
+    {
+      "slug": "buying-vs-leasing-a-private-island",
+      "type": "short",
+      "primary": "buying vs leasing a private island",
+      "secondary": ["should you lease or buy an island", "island lease versus island purchase", "long term island lease pros and cons"],
+      "category": "Comparisons",
+      "intent": "commercial",
+      "angle": "Conclude that leasing lowers entry cost and political risk while buying builds transferable equity, and identify the holding horizon at which each route makes sense."
+    },
+    {
+      "slug": "developed-vs-undeveloped-private-island",
+      "type": "short",
+      "primary": "developed vs undeveloped private island",
+      "secondary": ["raw island or developed island", "should you buy a bare island", "undeveloped island pros and cons"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Conclude that developed islands cost more up front but convert faster to use, while undeveloped islands trade lower price for construction, permitting and logistics risk."
+    },
+    {
+      "slug": "caribbean-vs-mediterranean-island-ownership",
+      "type": "short",
+      "primary": "Caribbean vs Mediterranean island ownership",
+      "secondary": ["buying an island in the Caribbean or Mediterranean", "Mediterranean island ownership pros and cons", "which region is better for island ownership"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Conclude that the Caribbean favours freehold-style acquisition and year-round use while the Mediterranean favours shorter seasons, tighter planning rules and stronger resale depth, then map each to a buyer type."
+    },
+    {
+      "slug": "seaplane-vs-boat-island-access",
+      "type": "short",
+      "primary": "seaplane vs boat access to a private island",
+      "secondary": ["how to reach a private island", "boat or seaplane island transfer", "island access options compared"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Conclude that boats are cheaper and higher capacity while seaplanes cut travel time and depend on weather and suitable water, and recommend pairing both for redundancy."
+    },
+    {
+      "slug": "solar-vs-generator-island-power",
+      "type": "short",
+      "primary": "solar vs generator power on a private island",
+      "secondary": ["island power options compared", "off grid solar or diesel generator", "how to power a private island"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Conclude that a solar-plus-storage system with generator backup is the practical default, and compare fuel logistics, maintenance, noise and load capacity honestly."
+    },
+    {
+      "slug": "private-island-vs-luxury-yacht",
+      "type": "short",
+      "primary": "private island vs luxury yacht",
+      "secondary": ["should I buy an island or a yacht", "yacht ownership versus island ownership", "island or superyacht which is better"],
+      "category": "Comparisons",
+      "intent": "commercial",
+      "angle": "Conclude that yachts buy mobility and islands buy permanence and legacy, comparing running costs, crew needs, asset depreciation and lifestyle fit."
+    },
+    {
+      "slug": "island-with-house-vs-bare-island",
+      "type": "short",
+      "primary": "island with a house vs bare island",
+      "secondary": ["turnkey island or empty island", "buying a bare island to build on", "island with existing buildings pros and cons"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Conclude that a built island saves years of permitting and logistics at a premium price, while a bare island gives design freedom only if the buyer can absorb build risk."
+    },
+    {
+      "slug": "whole-island-vs-fractional-ownership",
+      "type": "short",
+      "primary": "whole island ownership vs fractional ownership",
+      "secondary": ["fractional island ownership explained", "shared ownership of a private island", "is fractional island ownership worth it"],
+      "category": "Comparisons",
+      "intent": "commercial",
+      "angle": "Conclude that fractional ownership reduces cost and management burden but limits control and resale flexibility, and state when each structure is the better fit."
+    },
+    {
+      "slug": "lake-island-vs-ocean-island",
+      "type": "short",
+      "primary": "lake island vs ocean island",
+      "secondary": ["buying a lake island or a sea island", "freshwater island pros and cons", "which island type is easier to own"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Conclude that lake islands are simpler, cheaper and easier to service while ocean islands offer scale and prestige with harder logistics and exposure."
+    },
+    {
+      "slug": "helicopter-vs-boat-island-transfer",
+      "type": "short",
+      "primary": "helicopter vs boat transfer to an island",
+      "secondary": ["how do owners get to a private island", "helipad or dock for an island", "island transfer costs compared"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Conclude that boats move people and supplies at low cost while helicopters save time and need infrastructure and clearances, and recommend the combination most owners settle on."
+    },
+    {
+      "slug": "private-island-vs-gated-estate",
+      "type": "short",
+      "primary": "private island vs gated estate",
+      "secondary": ["island living or gated community", "privacy of an island versus a gated estate", "gated estate or private island which is better"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Conclude that gated estates offer services, neighbours and liquidity while islands offer true seclusion and self-reliance, and identify which privacy the buyer actually needs."
+    },
+    {
+      "slug": "turnkey-island-vs-renovation-project",
+      "type": "short",
+      "primary": "turnkey island vs renovation project",
+      "secondary": ["buying a finished island or a fixer island", "island renovation risks", "renovating an island property"],
+      "category": "Comparisons",
+      "intent": "commercial",
+      "angle": "Conclude that turnkey purchases cost more but price in certainty, while renovation projects only pay off when the buyer has local contractors, time and contingency budget."
+    },
+    {
+      "slug": "is-buying-a-private-island-legal",
+      "type": "short",
+      "primary": "is it legal to buy a private island",
+      "secondary": ["can you legally own an island", "legality of private island ownership", "is private island ownership allowed"],
+      "category": "FAQ",
+      "intent": "informational",
+      "angle": "Answer directly that buying an island is legal in many jurisdictions but is governed by local land, coastal and foreign-ownership rules, and explain what determines the answer."
+    },
+    {
+      "slug": "can-foreigners-buy-a-private-island",
+      "type": "short",
+      "primary": "can foreigners buy a private island",
+      "secondary": ["foreign ownership of islands", "can non residents buy island property", "buying an island as a foreign national"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Answer that it depends on the country, with freehold, leasehold, permit and local-partner structures all in use, and explain how a buyer verifies eligibility before making an offer."
+    },
+    {
+      "slug": "passport-required-to-own-an-island",
+      "type": "short",
+      "primary": "do you need a passport to own a private island",
+      "secondary": ["do you need citizenship to buy an island", "can you own an island without residency", "island ownership and residency requirements"],
+      "category": "FAQ",
+      "intent": "informational",
+      "angle": "Answer that ownership generally requires identity and eligibility documents rather than citizenship, and clarify how residency, visas and title registration differ."
+    },
+    {
+      "slug": "can-you-build-on-a-private-island",
+      "type": "short",
+      "primary": "can you build on a private island",
+      "secondary": ["building rules on a private island", "can you construct on island land", "island planning permission"],
+      "category": "FAQ",
+      "intent": "informational",
+      "angle": "Answer that building is usually possible but constrained by zoning, coastal setbacks, environmental review and logistics, and list the checks to run before buying."
+    },
+    {
+      "slug": "does-an-island-include-the-sea",
+      "type": "short",
+      "primary": "does a private island come with the sea around it",
+      "secondary": ["do you own the water around an island", "island seabed rights explained", "how far does island ownership extend"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Answer that land title rarely includes the sea itself, and explain foreshore, seabed, fishing and mooring rights and how they are granted or leased."
+    },
+    {
+      "slug": "how-long-to-buy-a-private-island",
+      "type": "short",
+      "primary": "how long does it take to buy a private island",
+      "secondary": ["private island purchase timeline", "island buying process duration", "how long is island due diligence"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Explain the realistic sequence from viewing to completion, why island deals take longer than mainland property, and which steps the buyer can compress."
+    },
+    {
+      "slug": "what-if-you-cannot-access-your-island",
+      "type": "short",
+      "primary": "what happens if you cannot access your private island",
+      "secondary": ["island access problems", "no legal access to an island", "island easement and right of way"],
+      "category": "FAQ",
+      "intent": "informational",
+      "angle": "Answer that access must be legally secured, not assumed, and explain easements, landing rights, weather interruptions and what remedies exist when access fails."
+    },
+    {
+      "slug": "mortgage-for-a-private-island",
+      "type": "short",
+      "primary": "can you get a mortgage on a private island",
+      "secondary": ["island financing options", "private island loans", "borrowing to buy an island"],
+      "category": "Costs & Finance",
+      "intent": "commercial",
+      "angle": "Answer that island mortgages exist but are narrower than residential lending, and explain collateral, lender appetite, deposit levels and alternatives such as seller financing."
+    },
+    {
+      "slug": "staffing-a-private-island",
+      "type": "short",
+      "primary": "do you need staff on a private island",
+      "secondary": ["running a private island with staff", "island caretaker and maintenance team", "how many staff for an island"],
+      "category": "FAQ",
+      "intent": "informational",
+      "angle": "Answer that most owned islands need at least caretaking and boat support, then outline team size by usage level, season and whether the island is rented out."
+    },
+    {
+      "slug": "is-a-private-island-a-good-investment",
+      "type": "short",
+      "primary": "is a private island a good investment",
+      "secondary": ["private island investment returns", "do private islands appreciate", "island as an investment asset"],
+      "category": "Market",
+      "intent": "informational",
+      "angle": "Answer that islands are lifestyle assets with thin, negotiated markets rather than reliable yield plays, and describe the conditions under which they do hold or grow value."
+    },
+    {
+      "slug": "living-on-a-private-island-full-time",
+      "type": "short",
+      "primary": "can you live on a private island full time",
+      "secondary": ["full time island living", "moving to a private island permanently", "is island life practical year round"],
+      "category": "FAQ",
+      "intent": "informational",
+      "angle": "Answer that full-time living is practical with reliable power, water, connectivity, medical access and residency permission, and flag the constraints that end the experiment for most owners."
+    },
+    {
+      "slug": "do-islands-include-mineral-rights",
+      "type": "short",
+      "primary": "do private islands include mineral rights",
+      "secondary": ["who owns island mineral rights", "are subsurface rights included with island land", "island resource rights explained"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Answer that surface and subsurface rights are frequently separated, and explain how to confirm what a specific title actually conveys before purchase."
+    },
+    {
+      "slug": "are-private-islands-safe-from-storms",
+      "type": "short",
+      "primary": "are private islands safe from storms",
+      "secondary": ["hurricane risk on a private island", "island storm exposure and insurance", "how to protect an island property"],
+      "category": "FAQ",
+      "intent": "informational",
+      "angle": "Answer that exposure depends on location, elevation and construction, and set out the preparedness, insurance and design measures that materially reduce risk."
+    },
+    {
+      "slug": "renting-an-island-before-buying",
+      "type": "short",
+      "primary": "can you rent a private island before buying",
+      "secondary": ["try before you buy a private island", "renting an island as a test", "should you rent an island first"],
+      "category": "Rentals",
+      "intent": "commercial",
+      "angle": "Answer that a rental stay is a sensible trial of access, logistics and comfort, and explain what a short stay can and cannot tell a prospective buyer."
+    },
+    {
+      "slug": "do-private-islands-have-internet",
+      "type": "short",
+      "primary": "do private islands have internet",
+      "secondary": ["island connectivity options", "getting utilities to a private island", "internet and power on an island"],
+      "category": "FAQ",
+      "intent": "informational",
+      "angle": "Answer that connectivity is achievable through satellite, microwave or subsea links, and compare reliability, latency and cost implications for remote work."
+    },
+    {
+      "slug": "can-a-government-seize-an-island",
+      "type": "short",
+      "primary": "can a government seize a private island",
+      "secondary": ["expropriation risk for island owners", "compulsory purchase of island land", "political risk in island ownership"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Answer that expropriation and compulsory acquisition are possible in principle, and describe the legal protections, structures and jurisdiction checks that manage the risk."
+    },
+    {
+      "slug": "how-to-value-a-private-island",
+      "type": "short",
+      "primary": "how to value a private island",
+      "secondary": ["private island valuation methods", "what determines an island price", "island appraisal factors"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Explain the drivers of island value such as location, size, title quality, access, buildability and improvements, and how to build a defensible price view."
+    },
+    {
+      "slug": "how-to-inspect-an-island-before-buying",
+      "type": "short",
+      "primary": "how to inspect an island before buying",
+      "secondary": ["private island due diligence checklist", "island site visit checklist", "what to check on an island viewing"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Give a practical inspection routine covering shoreline, elevation, structures, water, power, access, easements and environmental constraints, plus which specialists to bring."
+    },
+    {
+      "slug": "how-to-arrange-private-island-insurance",
+      "type": "short",
+      "primary": "how to arrange private island insurance",
+      "secondary": ["insuring a private island property", "island property insurance options", "storm and liability cover for an island"],
+      "category": "Costs & Finance",
+      "intent": "commercial",
+      "angle": "Explain how island cover is assembled from property, liability, marine and business lines, and what underwriters require before quoting."
+    },
+    {
+      "slug": "how-to-register-private-island-title",
+      "type": "short",
+      "primary": "how to register title to a private island",
+      "secondary": ["island land registration process", "transferring island ownership", "registering island property title"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Walk through verifying title, completing local registration or notarisation, recording the transfer and keeping the documentation that keeps ownership enforceable."
+    },
+    {
+      "slug": "how-to-finance-a-private-island-purchase",
+      "type": "short",
+      "primary": "how to finance a private island purchase",
+      "secondary": ["paying for a private island", "island purchase funding structures", "financing options for island buyers"],
+      "category": "Costs & Finance",
+      "intent": "commercial",
+      "angle": "Compare cash, secured lending, seller financing and structured ownership, and explain how to present a credible funding case to a lender or vendor."
+    },
+    {
+      "slug": "how-to-set-up-island-utilities",
+      "type": "short",
+      "primary": "how to set up utilities on a private island",
+      "secondary": ["power and water on a private island", "island utility infrastructure", "off grid island systems"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Explain how power, water, waste and communications are designed for an island, including sizing, storage, servicing and the cost drivers involved."
+    },
+    {
+      "slug": "how-to-rent-out-a-private-island",
+      "type": "short",
+      "primary": "how to rent out a private island",
+      "secondary": ["turning an island into a rental", "island rental income strategy", "letting a private island property"],
+      "category": "Rentals",
+      "intent": "commercial",
+      "angle": "Explain what makes an island rentable, how to price and market it, and how licensing, staffing and guest logistics shape net income."
+    },
+    {
+      "slug": "how-to-prepare-an-island-for-sale",
+      "type": "short",
+      "primary": "how to prepare a private island for sale",
+      "secondary": ["getting an island ready to sell", "island listing preparation", "selling an island property checklist"],
+      "category": "Selling",
+      "intent": "commercial",
+      "angle": "Explain the documentation, condition, access and presentation work that shortens an island sale and supports the asking price."
+    },
+    {
+      "slug": "how-to-check-island-ownership-laws",
+      "type": "short",
+      "primary": "how to check island ownership laws",
+      "secondary": ["researching island property law", "island ownership due diligence", "understanding island land rules"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Explain which sources and professionals to consult, which questions to ask about foreign ownership, coastal zone rules and title, and how to document the answers."
+    },
+    {
+      "slug": "how-to-plan-an-island-viewing-trip",
+      "type": "short",
+      "primary": "how to plan a private island viewing trip",
+      "secondary": ["visiting a private island before buying", "island viewing trip planning", "what to bring on an island inspection"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Explain how to time the visit, arrange transfers and permissions, and observe access, weather and service realities that photographs hide."
+    }
+  ]
+}

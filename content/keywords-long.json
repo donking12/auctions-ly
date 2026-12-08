@@ -1,0 +1,239 @@
+{
+  "kind": "long",
+  "topics": [
+    {
+      "slug": "due-diligence-when-buying-an-island",
+      "type": "long",
+      "primary": "due diligence when buying an island",
+      "secondary": ["island purchase due diligence steps", "what to verify before buying an island", "island legal and survey checks"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Sets out the order in which legal, survey, environmental and access diligence should run, so a buyer knows which findings can end a deal before spending on the rest."
+    },
+    {
+      "slug": "negotiating-a-private-island-purchase",
+      "type": "long",
+      "primary": "negotiating a private island purchase",
+      "secondary": ["how to make an offer on an island", "island purchase negotiation points", "island sale terms and conditions"],
+      "category": "Buying Guide",
+      "intent": "transactional",
+      "angle": "Explains what is genuinely negotiable on an island deal, from price and inclusions to access rights and completion timelines, and how thin comparables move leverage to whichever side holds better information."
+    },
+    {
+      "slug": "island-access-and-logistics-planning",
+      "type": "long",
+      "primary": "private island access and logistics",
+      "secondary": ["how to get to a private island", "island dock and airstrip requirements", "supplying a remote island"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Treats access as the first feasibility question, comparing boat, seaplane, helicopter and airstrip options by capacity, weather dependence and the infrastructure each one demands on the island itself."
+    },
+    {
+      "slug": "building-on-a-private-island",
+      "type": "long",
+      "primary": "building on a private island",
+      "secondary": ["constructing a house on an island", "island building logistics", "developing an undeveloped island"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Walks through island construction from survey and approval to the first build season, concentrating on the transport, labour and weather problems that stretch timelines rather than on design."
+    },
+    {
+      "slug": "off-grid-systems-for-private-islands",
+      "type": "long",
+      "primary": "off grid living on a private island",
+      "secondary": ["island power and water systems", "self sufficient island infrastructure", "solar and rainwater systems for islands"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Shows how power, water, waste and connectivity are sized and maintained for island life, and is honest about the point at which genuine off-grid independence stops being practical."
+    },
+    {
+      "slug": "foreign-ownership-restrictions-on-islands",
+      "type": "long",
+      "primary": "foreign ownership restrictions on private islands",
+      "secondary": ["island ownership rules for non residents", "buying island property as a foreigner", "restricted land ownership by nationality"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Explains how nationality, residency and local land law interact, so a foreign buyer can establish which ownership or lease structure is actually available before an offer is made."
+    },
+    {
+      "slug": "environmental-permits-for-island-development",
+      "type": "long",
+      "primary": "environmental permits for island development",
+      "secondary": ["coastal construction approvals", "environmental impact assessment for islands", "building near protected marine areas"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Maps the environmental and coastal approvals that gate island development, and argues that permit risk belongs in the offer price rather than in a surprise after completion."
+    },
+    {
+      "slug": "private-island-tax-considerations",
+      "type": "long",
+      "primary": "private island tax considerations",
+      "secondary": ["taxes on owning an island abroad", "property taxes for non residents", "island purchase duties and levies"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Frames taxation as a set of questions to put to a local adviser, covering acquisition duties, annual property charges, letting income and exit, instead of rules a reader could safely rely on."
+    },
+    {
+      "slug": "title-deeds-and-island-land-registries",
+      "type": "long",
+      "primary": "private island title and deeds",
+      "secondary": ["island land registry search", "who legally owns an island", "verifying island ownership documents"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Explains how island ownership is recorded and held, from registered title to concessions, companies and trusts, and how a buyer confirms that the seller is able to convey what is being sold."
+    },
+    {
+      "slug": "how-much-does-a-private-island-cost",
+      "type": "long",
+      "primary": "how much does a private island cost",
+      "secondary": ["private island price range", "cost of buying an island", "island purchase costs"],
+      "category": "Costs & Finance",
+      "intent": "informational",
+      "angle": "Separates the headline purchase price from the variables that actually move it, such as location, buildable land, title quality and access, and declines to quote an average where none honestly exists."
+    },
+    {
+      "slug": "private-island-financing-options",
+      "type": "long",
+      "primary": "private island financing options",
+      "secondary": ["island mortgage availability", "loans secured on island property", "seller financing for an island"],
+      "category": "Costs & Finance",
+      "intent": "commercial",
+      "angle": "Describes how island lending is structured, why lender appetite is narrower than for mainland property, and which funding routes buyers realistically combine for a large, hard-to-value asset."
+    },
+    {
+      "slug": "what-private-island-insurance-covers",
+      "type": "long",
+      "primary": "what does private island insurance cover",
+      "secondary": ["island property insurance scope", "storm and liability cover for islands", "insuring remote island buildings"],
+      "category": "Costs & Finance",
+      "intent": "commercial",
+      "angle": "Sets out which risks island policies typically address and which they exclude, and explains how underwriting conditions end up shaping what an owner can build and keep."
+    },
+    {
+      "slug": "private-island-management-and-staffing",
+      "type": "long",
+      "primary": "private island management and staffing",
+      "secondary": ["private island caretaker and staff", "running a remote island estate", "island maintenance and operations"],
+      "category": "Costs & Finance",
+      "intent": "informational",
+      "angle": "Covers the operating reality of a staffed island, including recruitment, seasonality, local employment rules and management structures, as a long-term commitment rather than a cost line."
+    },
+    {
+      "slug": "buying-an-island-in-the-caribbean",
+      "type": "long",
+      "primary": "buying an island in the caribbean",
+      "secondary": ["caribbean private island ownership", "caribbean island property law", "caribbean island buying process"],
+      "category": "Destinations",
+      "intent": "commercial",
+      "angle": "Compares Caribbean jurisdictions by legal structure, storm exposure and usable season, and explains how those three factors decide which islands suit which kind of owner."
+    },
+    {
+      "slug": "buying-an-island-in-the-mediterranean",
+      "type": "long",
+      "primary": "buying an island in the mediterranean",
+      "secondary": ["mediterranean island ownership rules", "buying coastal land in southern europe", "mediterranean island planning restrictions"],
+      "category": "Destinations",
+      "intent": "commercial",
+      "angle": "Explains why Mediterranean islands are dominated by concessions, coastal protection designations and national planning rules, so a buyer understands what can be owned and what can only be leased."
+    },
+    {
+      "slug": "buying-an-island-in-the-pacific",
+      "type": "long",
+      "primary": "buying an island in the pacific",
+      "secondary": ["pacific island land tenure", "customary land ownership in the pacific", "leasehold island purchases in the pacific"],
+      "category": "Destinations",
+      "intent": "commercial",
+      "angle": "Centres on customary land tenure and long leaseholds, the single biggest practical difference for buyers from outside the region, and what it means for security of use."
+    },
+    {
+      "slug": "buying-an-island-in-the-nordics",
+      "type": "long",
+      "primary": "buying an island in the nordics",
+      "secondary": ["buying an island in scandinavia", "baltic island property ownership", "nordic shoreline building rules"],
+      "category": "Destinations",
+      "intent": "commercial",
+      "angle": "Covers Nordic and Baltic island buying, where shoreline protection, public access rights, ice and seasonality matter more than resort amenities or year-round service."
+    },
+    {
+      "slug": "buying-an-island-in-southeast-asia",
+      "type": "long",
+      "primary": "buying an island in southeast asia",
+      "secondary": ["southeast asia island property rules", "foreign land ownership in asia", "leasehold island structures in asia"],
+      "category": "Destinations",
+      "intent": "commercial",
+      "angle": "Explains the lease, concession and local-partner structures common across the region and the legal exposure an outside buyer accepts by relying on them."
+    },
+    {
+      "slug": "buying-an-island-in-central-america",
+      "type": "long",
+      "primary": "buying an island in central america",
+      "secondary": ["central america island ownership", "coastal restricted zone rules", "buying property in belize and panama"],
+      "category": "Destinations",
+      "intent": "commercial",
+      "angle": "Covers restricted coastal zones, uneven title quality and the decisive role local counsel plays in a Central American island purchase."
+    },
+    {
+      "slug": "buying-an-island-in-the-indian-ocean",
+      "type": "long",
+      "primary": "buying an island in the indian ocean",
+      "secondary": ["indian ocean island ownership", "island property in mauritius and seychelles", "structured island ownership schemes"],
+      "category": "Destinations",
+      "intent": "commercial",
+      "angle": "Explains why Indian Ocean ownership is usually scheme-based and structured through long leases rather than outright title, and what that means for control and resale."
+    },
+    {
+      "slug": "buying-an-island-in-north-america",
+      "type": "long",
+      "primary": "buying an island in north america",
+      "secondary": ["private islands in canada", "island property rules in the united states", "coastal island ownership north america"],
+      "category": "Destinations",
+      "intent": "commercial",
+      "angle": "Shows how North American island buying splits between straightforward domestic title and slower cross-border, zoning and indigenous-land questions that determine access and buildability."
+    },
+    {
+      "slug": "private-island-rental-yield-potential",
+      "type": "long",
+      "primary": "private island rental income potential",
+      "secondary": ["can a private island make money", "island letting returns", "renting an island as a business"],
+      "category": "Rentals",
+      "intent": "commercial",
+      "angle": "Assesses whether letting can carry ownership costs, focusing on occupancy reality, staffing drag and the operational gap between a private estate and a hospitality business."
+    },
+    {
+      "slug": "exit-strategies-for-private-island-owners",
+      "type": "long",
+      "primary": "exit strategies for private island owners",
+      "secondary": ["how to exit an island investment", "selling an island to a developer", "island succession and inheritance planning"],
+      "category": "Selling",
+      "intent": "informational",
+      "angle": "Sets out the realistic exits, including private sale, developer deal, long lease and succession, with the timing and structure trade-offs each route carries."
+    },
+    {
+      "slug": "private-island-valuation-methods",
+      "type": "long",
+      "primary": "private island valuation methods",
+      "secondary": ["how to value an island property", "island appraisal approaches", "what determines island value"],
+      "category": "Market",
+      "intent": "informational",
+      "angle": "Explains why island valuation rests on thin comparables, replacement cost and income potential rather than tidy per-acre figures, and how to build a defensible number."
+    },
+    {
+      "slug": "how-the-private-island-market-works",
+      "type": "long",
+      "primary": "how the private island market works",
+      "secondary": ["who buys and sells private islands", "private island listing channels", "island market liquidity"],
+      "category": "Market",
+      "intent": "informational",
+      "angle": "Describes who actually trades islands, how offerings are circulated among brokers and private networks, and why asking prices and completed transactions diverge so widely."
+    },
+    {
+      "slug": "off-market-private-island-sales",
+      "type": "long",
+      "primary": "off market private island sales",
+      "secondary": ["confidential island sale process", "private island pocket listings", "discreet island acquisition"],
+      "category": "Market",
+      "intent": "transactional",
+      "angle": "Explains how confidential island transactions work in practice, from broker networks and non-disclosure agreements to staged disclosure, and the risks of proceeding without a public listing."
+    }
+  ]
+}

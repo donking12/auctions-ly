@@ -1,0 +1,256 @@
+@import 'tailwindcss';
+
+/* ── ISLAND.LY design tokens ─────────────────────────────────────────────── */
+@theme {
+  --color-navy: #0b1b2b;
+  --color-navy-800: #0f2436;
+  --color-navy-700: #12304a;
+  --color-navy-600: #1a4162;
+  --color-navy-500: #23577f;
+  --color-ivory: #f7f5f0;
+  --color-sand: #ece4d6;
+  --color-sand-dark: #ded3bf;
+  --color-gold: #c5a059;
+  --color-gold-dark: #a27c33;
+  --color-ink: #16202a;
+  --color-muted: #5a6b7a;
+  --color-line: #e2ddd2;
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-dark);
+  outline-offset: 3px;
+}
+
+/* ── Reusable components ─────────────────────────────────────────────────── */
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.18em] text-gold-dark;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-gold,
+  .btn-outline,
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-navy text-ivory hover:bg-navy-600;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-navy hover:bg-gold-dark hover:text-ivory;
+  }
+
+  .btn-outline {
+    @apply border border-navy/25 text-navy hover:border-navy hover:bg-navy hover:text-ivory;
+  }
+
+  .btn-outline-light {
+    @apply border border-ivory/35 text-ivory hover:border-ivory hover:bg-ivory hover:text-navy;
+  }
+
+  .field {
+    @apply w-full border border-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-muted/60 focus:border-navy-500 focus:outline-none;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[12px] font-medium uppercase tracking-[0.08em] text-muted;
+  }
+
+  .card {
+    @apply border border-line bg-white transition-shadow duration-200 hover:shadow-[0_18px_40px_-24px_rgba(11,27,43,0.35)];
+  }
+
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+}
+
+/* ── Island artwork: CSS-only seascapes (no stock photos required) ───────── */
+.seascape {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sun glow */
+.seascape::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 55% at 72% 6%, rgba(255, 247, 225, 0.5) 0%, rgba(255, 247, 225, 0) 62%);
+}
+
+/* Horizon line + water streaks */
+.seascape::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42%;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.28) 0 1px, rgba(255, 255, 255, 0) 1px),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 0 1px, rgba(255, 255, 255, 0) 1px 12px);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.12));
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.12));
+}
+
+.tone-lagoon {
+  background: linear-gradient(175deg, #7fd3d8 0%, #3aa8b8 34%, #176d86 66%, #0d3f56 100%);
+}
+.tone-reef {
+  background: linear-gradient(175deg, #a8e6cf 0%, #46b8a0 32%, #17756f 64%, #0b3b40 100%);
+}
+.tone-deep {
+  background: linear-gradient(175deg, #2b6f9e 0%, #17456d 38%, #0d2b45 72%, #071a2c 100%);
+}
+.tone-dusk {
+  background: linear-gradient(175deg, #f3b98a 0%, #c9776a 30%, #6b4a6b 62%, #1d2340 100%);
+}
+.tone-mist {
+  background: linear-gradient(175deg, #dfe8ea 0%, #a9c0c8 36%, #6d8b98 68%, #344b58 100%);
+}
+.tone-sand {
+  background: linear-gradient(175deg, #f6ecd7 0%, #e2cf9f 32%, #b99a63 66%, #6d5533 100%);
+}
+
+/* ── Article typography ─────────────────────────────────────────────────── */
+.article-body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #223040;
+}
+.article-body > * + * {
+  margin-top: 1.15em;
+}
+.article-body h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--color-navy);
+  margin-top: 2.4em;
+  margin-bottom: 0.6em;
+}
+.article-body h3 {
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--color-navy);
+  margin-top: 1.8em;
+  margin-bottom: 0.4em;
+}
+.article-body p,
+.article-body li {
+  color: #33465a;
+}
+.article-body ul,
+.article-body ol {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.article-body ul {
+  list-style: disc;
+}
+.article-body ol {
+  list-style: decimal;
+}
+.article-body a {
+  color: var(--color-navy-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-body strong {
+  color: var(--color-navy);
+  font-weight: 600;
+}
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+.article-body th,
+.article-body td {
+  border: 1px solid var(--color-line);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.article-body th {
+  background: #f2efe7;
+  color: var(--color-navy);
+  font-weight: 600;
+}
+.article-body blockquote {
+  border-left: 3px solid var(--color-gold);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--color-muted);
+}
+.article-body hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 2.5em 0 1em;
+}
+.article-body hr + p {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* ── In-article photography ─────────────────────────────────────────────── */
+.article-figure {
+  margin: 2.2em 0;
+}
+.article-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--color-sand);
+}
+.article-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+.article-credit {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  opacity: 0.85;
+}

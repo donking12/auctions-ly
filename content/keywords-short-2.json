@@ -1,0 +1,239 @@
+{
+  "kind": "short",
+  "topics": [
+    {
+      "slug": "can-you-get-a-mortgage-on-a-private-island",
+      "type": "short",
+      "primary": "can you get a mortgage on a private island",
+      "secondary": ["island mortgage options", "financing a private island purchase", "island property lending"],
+      "category": "FAQ",
+      "intent": "informational",
+      "angle": "Give the straight answer that island mortgages exist but are rare and specialist, explaining which lenders and structures actually work and why most island deals end up cash or private-credit financed."
+    },
+    {
+      "slug": "can-a-private-island-be-a-business",
+      "type": "short",
+      "primary": "can a private island be used as a business",
+      "secondary": ["commercial use of a private island", "running a business from an island", "island business opportunities"],
+      "category": "FAQ",
+      "intent": "informational",
+      "angle": "Answer yes, with the caveat that commercial use depends on zoning, concessions and local licensing, and outline which island business models are realistically viable."
+    },
+    {
+      "slug": "how-long-to-buy-a-private-island",
+      "type": "short",
+      "primary": "how long does it take to buy a private island",
+      "secondary": ["private island purchase timeline", "island buying process duration", "how long island conveyancing takes"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Set out a realistic month-by-month timeline from first enquiry to completion, showing where due diligence, surveys and government consents add the most time."
+    },
+    {
+      "slug": "buying-an-island-with-a-partner",
+      "type": "short",
+      "primary": "can you buy a private island with a partner or syndicate",
+      "secondary": ["joint island purchase structures", "island buying syndicate", "co-owning a private island"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Explain that shared and syndicate ownership is common and describe the practical structures, exit terms and governance an island co-ownership agreement must cover."
+    },
+    {
+      "slug": "inspecting-an-island-before-buying",
+      "type": "short",
+      "primary": "how do you inspect a private island before buying",
+      "secondary": ["private island survey process", "island site inspection checklist", "surveying an island property"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Give a concrete inspection method covering what to check on land, in the water and below the surface, and which specialist surveys an island purchase actually requires."
+    },
+    {
+      "slug": "building-on-an-island-without-roads",
+      "type": "short",
+      "primary": "can you build on an island with no road",
+      "secondary": ["building on a roadless island", "island construction logistics", "getting materials to a remote island"],
+      "category": "Buying Guide",
+      "intent": "informational",
+      "angle": "Show how roadless island construction is done through barges, landing craft and helicopters, and explain how logistics shape cost, build sequence and design choices."
+    },
+    {
+      "slug": "planning-permission-for-a-private-island",
+      "type": "short",
+      "primary": "do you need planning permission for a private island",
+      "secondary": ["island building permits", "private island planning rules", "island development consent"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Make clear that island owners still need planning consent and permits, and explain how coastal, environmental and marine protections change what can be built."
+    },
+    {
+      "slug": "hurricane-damage-on-a-private-island",
+      "type": "short",
+      "primary": "what happens if a hurricane damages your private island",
+      "secondary": ["island storm damage recovery", "hurricane risk on a private island", "rebuilding after island storm damage"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Walk through what actually happens after a storm, from insurance claims and emergency repairs to rebuilding approvals, and how siting and construction reduce the damage in the first place."
+    },
+    {
+      "slug": "who-maintains-an-island-when-away",
+      "type": "short",
+      "primary": "who maintains a private island when you are away",
+      "secondary": ["island caretaker duties", "maintaining an island property remotely", "empty island upkeep"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Describe the caretaker and management arrangements that keep an unoccupied island secure and functional, and what happens when nobody is looking after it."
+    },
+    {
+      "slug": "getting-staff-to-a-remote-island",
+      "type": "short",
+      "primary": "how do you get staff to a remote island",
+      "secondary": ["hiring island staff", "island crew logistics", "staffing a private island"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Explain how island owners recruit, rotate and accommodate staff, including travel, visas, housing and the on-off rotation patterns that make remote staffing workable."
+    },
+    {
+      "slug": "island-access-by-sea-only",
+      "type": "short",
+      "primary": "what happens if the only access to an island is by sea",
+      "secondary": ["sea-only island access", "island with no airstrip", "boat access only island"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Lay out the real consequences of sea-only access for weather risk, guest arrivals, deliveries and insurance, and what owners do to make it reliable."
+    },
+    {
+      "slug": "do-islands-include-the-seabed",
+      "type": "short",
+      "primary": "do islands come with the seabed and the water around them",
+      "secondary": ["island water rights", "seabed ownership around an island", "does an island include the surrounding sea"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Clarify that land title and marine rights are separate, and explain how foreshore, seabed and water rights are granted or reserved depending on the jurisdiction."
+    },
+    {
+      "slug": "do-foreign-buyers-need-local-partners",
+      "type": "short",
+      "primary": "do foreign buyers need a local partner to buy an island",
+      "secondary": ["foreign island ownership rules", "buying an island as a non-resident", "local partner requirement island purchase"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Explain when a local partner, local company or residency status is genuinely required versus merely useful, and how structuring changes control and exit."
+    },
+    {
+      "slug": "island-waste-and-sewage-systems",
+      "type": "short",
+      "primary": "how do you handle waste and sewage on a private island",
+      "secondary": ["island sewage treatment", "waste management on an island", "off-grid island sanitation"],
+      "category": "Ownership & Law",
+      "intent": "informational",
+      "angle": "Describe the workable sanitation and waste options for an island, from septic and treatment plants to pack-out and barge removal, and what regulators expect."
+    },
+    {
+      "slug": "taxes-on-private-island-property",
+      "type": "short",
+      "primary": "what taxes apply to private island property",
+      "secondary": ["island property tax", "taxes on owning an island abroad", "private island purchase taxes"],
+      "category": "Costs & Finance",
+      "intent": "informational",
+      "angle": "Break down the main tax categories an island owner faces, including transfer taxes, annual property taxes, withholding on sale and how residency changes the picture."
+    },
+    {
+      "slug": "insuring-a-private-island",
+      "type": "short",
+      "primary": "how do you insure a private island",
+      "secondary": ["private island insurance", "insuring an island property", "island storm and liability cover"],
+      "category": "Costs & Finance",
+      "intent": "informational",
+      "angle": "Explain what island insurance can and cannot cover, the specialist underwriting issues around remoteness and storms, and how owners structure cover across buildings, liability and marine assets."
+    },
+    {
+      "slug": "island-manager-cost",
+      "type": "short",
+      "primary": "what does an island manager cost",
+      "secondary": ["island management fees", "private island manager salary", "cost of island caretaking"],
+      "category": "Costs & Finance",
+      "intent": "commercial",
+      "angle": "Describe how island management is priced, what drives the cost up or down, and what a realistic annual management budget covers beyond the manager's own fee."
+    },
+    {
+      "slug": "internet-on-a-remote-island",
+      "type": "short",
+      "primary": "how do you get internet on a remote island",
+      "secondary": ["satellite internet for islands", "island connectivity options", "remote island broadband"],
+      "category": "Costs & Finance",
+      "intent": "informational",
+      "angle": "Compare the realistic connectivity routes for an island, from satellite constellations to microwave links and subsea cable, and explain what each costs in setup, latency and reliability."
+    },
+    {
+      "slug": "renting-out-your-private-island",
+      "type": "short",
+      "primary": "can you rent out your private island when you are not using it",
+      "secondary": ["island rental income", "letting a private island", "short-term rental of an island"],
+      "category": "Rentals",
+      "intent": "commercial",
+      "angle": "Answer yes, and set out what letting your island requires in licensing, staffing, insurance and wear-and-tear, plus how rental use offsets ownership costs."
+    },
+    {
+      "slug": "reselling-a-private-island-quickly",
+      "type": "short",
+      "primary": "can you resell a private island quickly",
+      "secondary": ["selling an island fast", "private island resale timeline", "island exit strategy"],
+      "category": "Selling",
+      "intent": "informational",
+      "angle": "Give a candid answer on island liquidity, explaining why resales are slow and what an owner can do to shorten the time on market and widen the buyer pool."
+    },
+    {
+      "slug": "is-a-private-island-a-good-investment",
+      "type": "short",
+      "primary": "is a private island a good investment",
+      "secondary": ["private island investment returns", "island as an investment asset", "buying an island for investment"],
+      "category": "Market",
+      "intent": "commercial",
+      "angle": "Frame islands honestly as lifestyle-first, scarcity-backed assets, and explain the conditions under which they outperform, match or lag other prime property."
+    },
+    {
+      "slug": "how-to-value-a-private-island",
+      "type": "short",
+      "primary": "how do you value a private island",
+      "secondary": ["private island valuation methods", "appraising an island property", "what determines island value"],
+      "category": "Market",
+      "intent": "commercial",
+      "angle": "Explain how island valuations are actually built from land, improvements, access, rights and comparable evidence, and why standard appraisal methods need adjusting."
+    },
+    {
+      "slug": "seaplane-vs-helicopter-vs-boat",
+      "type": "short",
+      "primary": "seaplane vs helicopter vs boat access for a private island",
+      "secondary": ["island transfer options", "getting to a private island", "seaplane or helicopter island access"],
+      "category": "Comparisons",
+      "intent": "commercial",
+      "angle": "Compare the three main island access modes on range, weather limits, passenger capacity, infrastructure needs and running cost so a buyer can judge which fits their island."
+    },
+    {
+      "slug": "diesel-vs-solar-island-power",
+      "type": "short",
+      "primary": "diesel vs solar power on a private island",
+      "secondary": ["island power generation options", "off-grid island electricity", "solar versus generator for an island"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Compare diesel generation and solar-plus-storage on fuel logistics, reliability, maintenance and lifetime cost, and show the hybrid setup most islands end up with."
+    },
+    {
+      "slug": "well-vs-rainwater-vs-desalination",
+      "type": "short",
+      "primary": "well vs rainwater vs desalination for an island water supply",
+      "secondary": ["island fresh water supply", "off-grid island water options", "desalination for a private island"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Compare wells, rainwater harvesting and desalination on yield, quality, power demand and upkeep, and explain how to size a supply for year-round occupancy."
+    },
+    {
+      "slug": "concession-vs-freehold-island-ownership",
+      "type": "short",
+      "primary": "what is an island concession and how is it different from freehold",
+      "secondary": ["island concession agreement", "concession versus freehold island", "lease and concession island tenure"],
+      "category": "Comparisons",
+      "intent": "informational",
+      "angle": "Explain what a concession actually grants, how it differs from freehold in term, transferability and control, and what a buyer should check before accepting one."
+    }
+  ]
+}

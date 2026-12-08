@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const lastUpdated = 'February 2026';
+---
+
+<BaseLayout
+  title="Disclaimer"
+  description="AUCTIONS.LY acts as an intermediary only. Listings come from owners, prices are never published, and nothing here is legal, tax or investment advice."
+>
+  <section class="border-b border-line bg-navy py-14 text-ivory">
+    <div class="shell max-w-[820px]">
+      <h1 class="font-display text-[32px] leading-tight sm:text-[42px]">Disclaimer</h1>
+      <p class="mt-4 text-[13px] uppercase tracking-[0.12em] text-ivory/60">Last updated: {lastUpdated}</p>
+    </div>
+  </section>
+
+  <section class="shell max-w-[820px] py-14">
+    <div class="article-body">
+      <h2>We are an intermediary</h2>
+      <p>
+        AUCTIONS.LY introduces owners, buyers of lots. We do not own, occupy or
+        control the lots presented on this website, and we are not a party to the sale or lease
+        contract between the parties.
+      </p>
+
+      <h2>Listing information</h2>
+      <p>
+        Descriptions, sizes, coordinates, ownership structures, availability and photographs are
+        provided by owners or their representatives. They are published in good faith but are not
+        independently verified by AUCTIONS.LY unless a listing explicitly states that verification was
+        carried out. Nothing on this website constitutes an offer, an invitation to treat capable of
+        acceptance, or a representation as to title.
+      </p>
+      <p>
+        <strong>Prices are never published.</strong> Lot transactions are private and negotiated
+        case by case, so any figure is discussed directly with a qualified buyer once ownership,
+        access and title have been established. A published number would mislead both sides: it
+        anchors a negotiation that has not begun and exposes owners who never authorised it.
+      </p>
+
+      <h2>Sample and illustrative content</h2>
+      <p>
+        While the site is being populated, entries marked as <strong>sample</strong> are illustrative
+        only. They do not describe a real lot, a real price or a real offer, and they must not be
+        relied upon in any way. Artwork used for sample entries is original graphical work, not
+        photography of a specific property.
+      </p>
+
+      <h2>No professional advice</h2>
+      <p>
+        Nothing on this website is legal, tax, financial, investment, planning, valuation or
+        insurance advice. Lot ownership involves jurisdiction-specific questions — permitted
+        foreign ownership, title registration, foreshore and seabed rights, access easements,
+        environmental restrictions and taxation — that only a qualified local professional can answer.
+        Always instruct your own lawyer and surveyor before committing to a transaction.
+      </p>
+
+      <h2>Prices and availability</h2>
+      <p>
+        Prices change, owners withdraw, and lots are sometimes sold without notice. Any figure
+        shown is indicative and must be confirmed in writing before you incur cost.
+      </p>
+
+      <h2>Third parties</h2>
+      <p>
+        Some lots are offered jointly with other brokerages or representatives. Where that is the
+        case we will tell you. We are not responsible for the accuracy of information supplied by a
+        third-party brokerage.
+      </p>
+
+      <h2>Reports and articles</h2>
+      <p>
+        Articles in our Journal are general commentary based on professional experience. They are not
+        market research, and they are not a substitute for advice on your own circumstances.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        If you believe any content on this site is inaccurate or infringes your rights, write to{' '}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will review it promptly.
+      </p>
+
+      <hr />
+      <p>
+        This disclaimer is a working document and should be reviewed by a qualified adviser before
+        being relied upon commercially.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

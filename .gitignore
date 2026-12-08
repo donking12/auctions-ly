@@ -1,0 +1,20 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+.npm-cache/
+
+# Verification screenshots (local only)
+_shots/
+
+# Environment
+.env
+.env.local
+.dev.vars
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

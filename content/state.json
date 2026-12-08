@@ -1,0 +1,757 @@
+{
+  "version": 1,
+  "lastRun": "2026-11-27T16:44:13.597Z",
+  "lastType": "long",
+  "published": [
+    {
+      "slug": "due-diligence-when-buying-an-island",
+      "type": "long",
+      "date": "2026-09-27",
+      "title": "Due Diligence When Buying an Island: A Complete Guide",
+      "words": 2023,
+      "images": 4,
+      "category": "Buying Guide",
+      "generatedAt": "2026-09-28T21:47:39.929Z"
+    },
+    {
+      "slug": "private-island-vs-waterfront-villa",
+      "type": "short",
+      "date": "2026-09-27",
+      "title": "Private Island vs Waterfront Villa: Convenience, Liquidity and Exclusivity Compared",
+      "words": 1145,
+      "images": 2,
+      "category": "Comparisons",
+      "generatedAt": "2026-09-28T21:49:00.816Z"
+    },
+    {
+      "slug": "negotiating-a-private-island-purchase",
+      "type": "long",
+      "date": "2026-09-28",
+      "title": "Negotiating a Private Island Purchase: A Definitive Guide",
+      "words": 1664,
+      "images": 4,
+      "category": "Buying Guide",
+      "generatedAt": "2026-09-28T21:50:57.346Z"
+    },
+    {
+      "slug": "island-resort-vs-private-island-rental",
+      "type": "short",
+      "date": "2026-09-28",
+      "title": "Island resort vs private island rental: which fits your getaway",
+      "words": 838,
+      "images": 2,
+      "category": "Comparisons",
+      "generatedAt": "2026-09-28T21:52:17.443Z"
+    },
+    {
+      "slug": "island-access-and-logistics-planning",
+      "type": "long",
+      "date": "2026-09-29",
+      "title": "Private Island Access and Logistics: A Definitive Planning Guide",
+      "words": 1743,
+      "images": 4,
+      "category": "Buying Guide",
+      "generatedAt": "2026-09-28T21:53:42.286Z"
+    },
+    {
+      "slug": "buying-vs-leasing-a-private-island",
+      "type": "short",
+      "date": "2026-09-29",
+      "title": "Buying vs Leasing a Private Island: Which Path Fits Your Goals",
+      "words": 1002,
+      "images": 2,
+      "category": "Comparisons",
+      "generatedAt": "2026-09-28T21:58:32.947Z"
+    },
+    {
+      "slug": "island-governance-and-community-relations",
+      "type": "long",
+      "date": "2026-09-29",
+      "title": "Island Community Relations: Working with Councils, Neighbours and Local Hierarchies",
+      "words": 1985,
+      "images": 4,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-09-29T18:58:00.711Z"
+    },
+    {
+      "slug": "can-you-get-a-mortgage-on-a-private-island",
+      "type": "short",
+      "date": "2026-09-29",
+      "title": "Can You Get a Mortgage on a Private Island? The Practical Reality",
+      "words": 867,
+      "images": 2,
+      "category": "FAQ",
+      "generatedAt": "2026-09-29T19:39:53.002Z"
+    },
+    {
+      "slug": "marine-concessions-and-seabed-rights",
+      "type": "long",
+      "date": "2026-09-29",
+      "title": "Seabed Rights and Marine Concessions: A Plain‑English Guide for Island Owners",
+      "words": 2016,
+      "images": 4,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-09-29T19:41:10.063Z"
+    },
+    {
+      "slug": "can-a-private-island-be-a-business",
+      "type": "short",
+      "date": "2026-09-30",
+      "title": "Can a Private Island Be Used as a Business? Key Considerations",
+      "words": 946,
+      "images": 2,
+      "category": "FAQ",
+      "generatedAt": "2026-09-29T20:27:20.738Z"
+    },
+    {
+      "slug": "beach-and-foreshore-ownership",
+      "type": "long",
+      "date": "2026-10-01",
+      "title": "Understanding Beach and Foreshore Ownership for Island Properties",
+      "words": 1961,
+      "images": 4,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-09-29T20:28:54.101Z"
+    },
+    {
+      "slug": "how-long-to-buy-a-private-island",
+      "type": "short",
+      "date": "2026-09-30",
+      "title": "How Long Does It Take to Buy a Private Island – A Month‑by‑Month Timeline",
+      "words": 882,
+      "images": 2,
+      "category": "Buying Guide",
+      "generatedAt": "2026-09-30T00:36:34.908Z"
+    },
+    {
+      "slug": "island-boundary-disputes-and-surveys",
+      "type": "long",
+      "date": "2026-10-01",
+      "title": "Island Boundary Dispute: Survey, Evidence and Practical Resolution",
+      "words": 2018,
+      "images": 4,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-09-30T00:38:05.009Z"
+    },
+    {
+      "slug": "buying-an-island-with-a-partner",
+      "type": "short",
+      "date": "2026-10-02",
+      "title": "Can You Buy a Private Island with a Partner or Syndicate?",
+      "words": 1079,
+      "images": 2,
+      "category": "Buying Guide",
+      "generatedAt": "2026-09-30T01:01:44.276Z"
+    },
+    {
+      "slug": "easements-and-rights-of-way-over-water",
+      "type": "long",
+      "date": "2026-10-03",
+      "title": "Understanding Rights of Way Over Water and How They Affect Island Ownership",
+      "words": 1839,
+      "images": 4,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-09-30T01:03:40.762Z"
+    },
+    {
+      "slug": "inspecting-an-island-before-buying",
+      "type": "short",
+      "date": "2026-10-02",
+      "title": "How to Inspect a Private Island Before Buying – A Practical Checklist",
+      "words": 860,
+      "images": 0,
+      "category": "Buying Guide",
+      "generatedAt": "2026-10-02T12:39:45.341Z"
+    },
+    {
+      "slug": "native-and-customary-title-claims",
+      "type": "long",
+      "date": "2026-10-03",
+      "title": "Customary Land Title Claims and Native Title on Island Property",
+      "words": 1922,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-03T11:43:25.762Z"
+    },
+    {
+      "slug": "building-on-an-island-without-roads",
+      "type": "short",
+      "date": "2026-10-04",
+      "title": "How to Build on an Island with No Road Access",
+      "words": 1077,
+      "images": 0,
+      "category": "Buying Guide",
+      "generatedAt": "2026-10-04T12:25:03.445Z"
+    },
+    {
+      "slug": "island-property-held-in-a-trust",
+      "type": "long",
+      "date": "2026-10-04",
+      "title": "Holding Island Property in a Trust: A Definitive Guide",
+      "words": 2007,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-04T21:52:39.905Z"
+    },
+    {
+      "slug": "planning-permission-for-a-private-island",
+      "type": "short",
+      "date": "2026-10-05",
+      "title": "Do You Need Planning Permission for a Private Island? A Practical Overview",
+      "words": 963,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-05T14:45:05.722Z"
+    },
+    {
+      "slug": "adverse-possession-on-remote-island-land",
+      "type": "long",
+      "date": "2026-10-06",
+      "title": "Understanding Adverse Possession on Remote Island Land",
+      "words": 2088,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-06T13:22:01.183Z"
+    },
+    {
+      "slug": "hurricane-damage-on-a-private-island",
+      "type": "short",
+      "date": "2026-10-07",
+      "title": "What Happens If a Hurricane Damages Your Private Island?",
+      "words": 924,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-07T13:28:36.525Z"
+    },
+    {
+      "slug": "island-lease-extension-and-renewal",
+      "type": "long",
+      "date": "2026-10-08",
+      "title": "Island Lease Extension: A Timeline‑Driven Guide to Renewing Your Island Lease",
+      "words": 2051,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-08T13:34:57.936Z"
+    },
+    {
+      "slug": "who-maintains-an-island-when-away",
+      "type": "short",
+      "date": "2026-10-09",
+      "title": "Who Maintains a Private Island When You Are Away – Caretaker Options Explained",
+      "words": 810,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-09T13:21:22.834Z"
+    },
+    {
+      "slug": "work-permits-and-immigration-for-island-staff",
+      "type": "long",
+      "date": "2026-10-10",
+      "title": "Work Permits for Island Staff: A Complete Ownership & Law Guide",
+      "words": 1863,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-10T12:36:29.370Z"
+    },
+    {
+      "slug": "getting-staff-to-a-remote-island",
+      "type": "short",
+      "date": "2026-10-11",
+      "title": "How to Get Staff to a Remote Island: Recruitment, Travel and On‑Site Logistics",
+      "words": 872,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-11T12:54:09.804Z"
+    },
+    {
+      "slug": "hurricane-and-cyclone-insurance-markets",
+      "type": "long",
+      "date": "2026-10-11",
+      "title": "How Hurricane Insurance for Island Property Works and Why Cyclone Cover Can Vanish",
+      "words": 2043,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-11T21:34:25.034Z"
+    },
+    {
+      "slug": "island-access-by-sea-only",
+      "type": "short",
+      "date": "2026-10-12",
+      "title": "What Happens If the Only Access to an Island Is By Sea",
+      "words": 924,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-12T15:30:55.291Z"
+    },
+    {
+      "slug": "importing-building-materials-and-duty",
+      "type": "long",
+      "date": "2026-10-13",
+      "title": "How to Calculate the Landed Cost of Importing Building Materials to an Island",
+      "words": 1985,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-13T14:16:00.289Z"
+    },
+    {
+      "slug": "do-islands-include-the-seabed",
+      "type": "short",
+      "date": "2026-10-14",
+      "title": "Do islands come with the seabed and the water around them? A legal overview",
+      "words": 906,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-14T11:57:04.216Z"
+    },
+    {
+      "slug": "fuel-storage-and-delivery-logistics",
+      "type": "long",
+      "date": "2026-10-15",
+      "title": "Fuel storage on a private island: a complete guide to costs and logistics",
+      "words": 2023,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-15T11:34:42.101Z"
+    },
+    {
+      "slug": "do-foreign-buyers-need-local-partners",
+      "type": "short",
+      "date": "2026-10-16",
+      "title": "Do foreign buyers need a local partner to buy an island?",
+      "words": 1186,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-16T11:29:05.031Z"
+    },
+    {
+      "slug": "sewage-treatment-and-waste-planning",
+      "type": "long",
+      "date": "2026-10-16",
+      "title": "Sewage Treatment and Waste Planning for Islands: A Comprehensive Guide",
+      "words": 1993,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-16T19:07:49.594Z"
+    },
+    {
+      "slug": "island-waste-and-sewage-systems",
+      "type": "short",
+      "date": "2026-10-17",
+      "title": "How to Handle Waste and Sewage on a Private Island",
+      "words": 1033,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-10-17T10:48:00.406Z"
+    },
+    {
+      "slug": "solar-wind-and-hybrid-power-systems",
+      "type": "long",
+      "date": "2026-10-18",
+      "title": "Hybrid solar and wind power for islands: a complete design guide",
+      "words": 1938,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-18T11:10:40.634Z"
+    },
+    {
+      "slug": "taxes-on-private-island-property",
+      "type": "short",
+      "date": "2026-10-19",
+      "title": "Understanding What Taxes Apply to Private Island Property",
+      "words": 1118,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-19T13:21:39.556Z"
+    },
+    {
+      "slug": "desalination-plant-selection",
+      "type": "long",
+      "date": "2026-10-20",
+      "title": "Choosing the Right Desalination Plant for an Island – A Practical Costs & Finance Guide",
+      "words": 2092,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-20T11:42:17.143Z"
+    },
+    {
+      "slug": "insuring-a-private-island",
+      "type": "short",
+      "date": "2026-10-21",
+      "title": "How Do You Insure a Private Island – A Practical Guide",
+      "words": 1068,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-21T11:53:32.697Z"
+    },
+    {
+      "slug": "satellite-internet-and-island-telecoms",
+      "type": "long",
+      "date": "2026-10-22",
+      "title": "Satellite Internet on a Private Island: A Complete Planning Guide",
+      "words": 2051,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-22T11:56:57.769Z"
+    },
+    {
+      "slug": "island-manager-cost",
+      "type": "short",
+      "date": "2026-10-23",
+      "title": "Understanding What an Island Manager Costs and What You Pay For",
+      "words": 995,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-23T11:42:55.963Z"
+    },
+    {
+      "slug": "cyclone-and-seismic-risk-assessment",
+      "type": "long",
+      "date": "2026-10-24",
+      "title": "Cyclone and Seismic Risk Assessment – A Definitive Buying Guide",
+      "words": 1798,
+      "images": 0,
+      "category": "Buying Guide",
+      "generatedAt": "2026-10-24T11:06:20.765Z"
+    },
+    {
+      "slug": "internet-on-a-remote-island",
+      "type": "short",
+      "date": "2026-10-25",
+      "title": "How to Get Internet on a Remote Island: Options, Costs and Reliability",
+      "words": 935,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-10-25T11:35:06.596Z"
+    },
+    {
+      "slug": "building-codes-in-island-jurisdictions",
+      "type": "long",
+      "date": "2026-10-26",
+      "title": "Building Codes on Islands: A Definitive Guide for Buyers and Developers",
+      "words": 1790,
+      "images": 0,
+      "category": "Buying Guide",
+      "generatedAt": "2026-10-26T13:08:57.519Z"
+    },
+    {
+      "slug": "renting-out-your-private-island",
+      "type": "short",
+      "date": "2026-10-27",
+      "title": "Can You Rent Out Your Private Island When Not Using It?",
+      "words": 951,
+      "images": 0,
+      "category": "Rentals",
+      "generatedAt": "2026-10-27T12:16:23.019Z"
+    },
+    {
+      "slug": "medical-access-and-evacuation-planning",
+      "type": "long",
+      "date": "2026-10-28",
+      "title": "Medical Access and Emergency Evacuation Planning for Private Island Owners",
+      "words": 2108,
+      "images": 0,
+      "category": "Buying Guide",
+      "generatedAt": "2026-10-28T12:59:33.984Z"
+    },
+    {
+      "slug": "reselling-a-private-island-quickly",
+      "type": "short",
+      "date": "2026-10-29",
+      "title": "Can You Resell a Private Island Quickly? A Realistic Guide",
+      "words": 1139,
+      "images": 0,
+      "category": "Selling",
+      "generatedAt": "2026-10-29T13:06:08.863Z"
+    },
+    {
+      "slug": "buying-an-island-at-auction",
+      "type": "long",
+      "date": "2026-10-30",
+      "title": "Buying an Island at Auction: A Definitive Guide",
+      "words": 1881,
+      "images": 0,
+      "category": "Buying Guide",
+      "generatedAt": "2026-10-30T13:00:14.405Z"
+    },
+    {
+      "slug": "is-a-private-island-a-good-investment",
+      "type": "short",
+      "date": "2026-10-31",
+      "title": "Is a Private Island a Good Investment? A Realistic Look at Returns and Risks",
+      "words": 1325,
+      "images": 0,
+      "category": "Market",
+      "generatedAt": "2026-10-31T12:36:39.897Z"
+    },
+    {
+      "slug": "moorings-jetties-and-dredging",
+      "type": "long",
+      "date": "2026-11-01",
+      "title": "Jetty and Mooring Construction: A Complete Guide for Island Buyers",
+      "words": 2249,
+      "images": 0,
+      "category": "Buying Guide",
+      "generatedAt": "2026-11-01T13:29:24.226Z"
+    },
+    {
+      "slug": "how-to-value-a-private-island",
+      "type": "short",
+      "date": "2026-11-02",
+      "title": "How to Value a Private Island: Methods, Drivers and Adjustments",
+      "words": 937,
+      "images": 0,
+      "category": "Market",
+      "generatedAt": "2026-11-02T15:59:39.482Z"
+    },
+    {
+      "slug": "private-airstrip-and-seaplane-approvals",
+      "type": "long",
+      "date": "2026-11-03",
+      "title": "Private Airstrip and Seaplane Approvals: A Definitive Guide for Island Buyers",
+      "words": 2044,
+      "images": 0,
+      "category": "Buying Guide",
+      "generatedAt": "2026-11-03T14:20:49.154Z"
+    },
+    {
+      "slug": "seaplane-vs-helicopter-vs-boat",
+      "type": "short",
+      "date": "2026-11-04",
+      "title": "Seaplane vs Helicopter vs Boat Access for a Private Island: Which Works Best?",
+      "words": 1231,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-04T14:36:49.887Z"
+    },
+    {
+      "slug": "operating-an-island-as-a-private-retreat",
+      "type": "long",
+      "date": "2026-11-05",
+      "title": "Running an Island as a Private Retreat: A Complete Operational Guide",
+      "words": 2016,
+      "images": 0,
+      "category": "Rentals",
+      "generatedAt": "2026-11-05T14:43:03.913Z"
+    },
+    {
+      "slug": "diesel-vs-solar-island-power",
+      "type": "short",
+      "date": "2026-11-06",
+      "title": "Diesel vs Solar Power on a Private Island – Which Is Right for You?",
+      "words": 1166,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-06T14:20:08.243Z"
+    },
+    {
+      "slug": "island-rental-guest-safety-and-liability",
+      "type": "long",
+      "date": "2026-11-07",
+      "title": "Island Rental Liability and Guest Safety: A Definitive Guide",
+      "words": 2141,
+      "images": 0,
+      "category": "Rentals",
+      "generatedAt": "2026-11-07T13:07:29.443Z"
+    },
+    {
+      "slug": "well-vs-rainwater-vs-desalination",
+      "type": "short",
+      "date": "2026-11-08",
+      "title": "Well vs Rainwater vs Desalination for an Island Water Supply",
+      "words": 977,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-08T13:28:22.663Z"
+    },
+    {
+      "slug": "selling-an-island-as-a-going-concern",
+      "type": "long",
+      "date": "2026-11-09",
+      "title": "Selling an Island as a Going Concern: What Really Transfers",
+      "words": 1921,
+      "images": 0,
+      "category": "Selling",
+      "generatedAt": "2026-11-09T16:25:57.946Z"
+    },
+    {
+      "slug": "concession-vs-freehold-island-ownership",
+      "type": "short",
+      "date": "2026-11-10",
+      "title": "What Is an Island Concession and How Does It Differ from Freehold?",
+      "words": 963,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-10T14:56:13.001Z"
+    },
+    {
+      "slug": "island-property-and-residency-by-investment",
+      "type": "long",
+      "date": "2026-11-11",
+      "title": "Island Property and Residency by Investment: A Definitive Guide",
+      "words": 2011,
+      "images": 0,
+      "category": "Destinations",
+      "generatedAt": "2026-11-11T14:28:15.153Z"
+    },
+    {
+      "slug": "developed-vs-undeveloped-private-island",
+      "type": "short",
+      "date": "2026-11-12",
+      "title": "Developed vs Undeveloped Private Island: Which Is Right for You?",
+      "words": 952,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-12T15:19:15.488Z"
+    },
+    {
+      "slug": "private-island-buyer-profiles",
+      "type": "long",
+      "date": "2026-11-13",
+      "title": "Who Buys a Private Island – Buyer Profiles, Motivations and How to Match Property",
+      "words": 2002,
+      "images": 0,
+      "category": "Market",
+      "generatedAt": "2026-11-13T14:38:21.913Z"
+    },
+    {
+      "slug": "caribbean-vs-mediterranean-island-ownership",
+      "type": "short",
+      "date": "2026-11-14",
+      "title": "Caribbean vs Mediterranean Island Ownership: Which Suits Your Lifestyle?",
+      "words": 1092,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-14T13:35:14.090Z"
+    },
+    {
+      "slug": "building-on-a-private-island",
+      "type": "long",
+      "date": "2026-11-15",
+      "title": "Building on a Private Island: A Complete Guide to Construction Logistics",
+      "words": 1890,
+      "images": 0,
+      "category": "Buying Guide",
+      "generatedAt": "2026-11-15T13:58:12.400Z"
+    },
+    {
+      "slug": "seaplane-vs-boat-island-access",
+      "type": "short",
+      "date": "2026-11-16",
+      "title": "Seaplane vs Boat Access to a Private Island: Which Is Right for You?",
+      "words": 1009,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-16T15:51:43.900Z"
+    },
+    {
+      "slug": "off-grid-systems-for-private-islands",
+      "type": "long",
+      "date": "2026-11-17",
+      "title": "Off‑grid living on a private island: a definitive guide to power, water, waste and connectivity",
+      "words": 1980,
+      "images": 0,
+      "category": "Buying Guide",
+      "generatedAt": "2026-11-17T16:04:42.689Z"
+    },
+    {
+      "slug": "solar-vs-generator-island-power",
+      "type": "short",
+      "date": "2026-11-18",
+      "title": "Solar vs Generator Power on a Private Island – Which Works Best?",
+      "words": 928,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-18T15:42:29.033Z"
+    },
+    {
+      "slug": "foreign-ownership-restrictions-on-islands",
+      "type": "long",
+      "date": "2026-11-19",
+      "title": "Understanding Foreign Ownership Restrictions on Private Islands",
+      "words": 1941,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-11-19T15:47:51.328Z"
+    },
+    {
+      "slug": "private-island-vs-luxury-yacht",
+      "type": "short",
+      "date": "2026-11-20",
+      "title": "Private island vs luxury yacht: which offers the better long‑term lifestyle?",
+      "words": 1031,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-20T15:29:53.871Z"
+    },
+    {
+      "slug": "environmental-permits-for-island-development",
+      "type": "long",
+      "date": "2026-11-21",
+      "title": "Understanding Environmental Permits for Island Development",
+      "words": 2056,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-11-21T14:43:01.816Z"
+    },
+    {
+      "slug": "island-with-house-vs-bare-island",
+      "type": "short",
+      "date": "2026-11-22",
+      "title": "Island with a House vs Bare Island: Which Fits Your Vision and Budget?",
+      "words": 1106,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-22T14:37:56.038Z"
+    },
+    {
+      "slug": "private-island-tax-considerations",
+      "type": "long",
+      "date": "2026-11-23",
+      "title": "Private Island Tax Considerations: Questions to Ask Your Local Adviser",
+      "words": 1902,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-11-23T18:15:04.788Z"
+    },
+    {
+      "slug": "whole-island-vs-fractional-ownership",
+      "type": "short",
+      "date": "2026-11-24",
+      "title": "Whole Island Ownership vs Fractional Ownership: Which Suits Your Goals?",
+      "words": 907,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-24T17:49:44.993Z"
+    },
+    {
+      "slug": "title-deeds-and-island-land-registries",
+      "type": "long",
+      "date": "2026-11-25",
+      "title": "Understanding Private Island Title and Deeds: A Complete Ownership Guide",
+      "words": 1902,
+      "images": 0,
+      "category": "Ownership & Law",
+      "generatedAt": "2026-11-25T17:16:52.254Z"
+    },
+    {
+      "slug": "lake-island-vs-ocean-island",
+      "type": "short",
+      "date": "2026-11-26",
+      "title": "Lake island vs ocean island: simplicity, cost and logistics compared",
+      "words": 1248,
+      "images": 0,
+      "category": "Comparisons",
+      "generatedAt": "2026-11-26T16:58:10.063Z"
+    },
+    {
+      "slug": "how-much-does-a-private-island-cost",
+      "type": "long",
+      "date": "2026-11-27",
+      "title": "How Much Does a Private Island Cost – Understanding the Variables Behind the Price",
+      "words": 1853,
+      "images": 0,
+      "category": "Costs & Finance",
+      "generatedAt": "2026-11-27T16:44:13.597Z"
+    }
+  ]
+}

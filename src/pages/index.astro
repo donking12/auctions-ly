@@ -1,0 +1,320 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LotCard from '../components/LotCard.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { getLivePosts, formatDate } from '../lib/posts';
+import { SITE, DEMO_MODE, DEMO_NOTICE } from '../consts';
+
+const lots = (await getCollection('lots')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = lots.filter((lot) => lot.data.featured).slice(0, 3);
+const showcase = (featured.length ? featured : lots).slice(0, 6);
+
+const posts = (await getLivePosts()).slice(0, 3);
+
+const process = [
+  {
+    step: '01',
+    title: 'Enquiry',
+    body: 'Tell us what you are looking for, or what you own. One page is enough to start.',
+  },
+  {
+    step: '02',
+    title: 'Qualification',
+    body: 'We establish budget, timing and proof of funds or proof of ownership before anyone is introduced.',
+  },
+  {
+    step: '03',
+    title: 'Introduction',
+    body: 'We introduce the right parties and share a due-diligence pack under confidentiality where required.',
+  },
+  {
+    step: '04',
+    title: 'Due diligence',
+    body: 'Your local lawyer and surveyor verify title, access, water rights, permits and encumbrances.',
+  },
+  {
+    step: '05',
+    title: 'Completion',
+    body: 'We coordinate with both sides and their advisers through transfer and handover.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${SITE.name} — Lots for Sale and at Auction`}
+  description="AUCTIONS.LY is a lot brokerage. Lots for sale and exclusive-use rentals worldwide, represented discreetly for owners and matched to qualified buyers."
+  transparentHeader={true}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      serviceType: 'Lot brokerage',
+      provider: { '@id': `${SITE.url}/#organization` },
+      areaServed: 'Worldwide',
+      description:
+        'Brokerage of lots for sale and exclusive-use rentals, including off-market and confidential mandates.',
+    },
+  ]}
+>
+  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+  <section class="relative isolate overflow-hidden bg-navy text-ivory">
+    <img src="/images/site/home.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" />
+    <div
+      class="absolute inset-0"
+      style="background-image:radial-gradient(120% 80% at 78% 12%, rgba(255,236,196,0.35) 0%, rgba(255,236,196,0) 55%)"
+    >
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-navy/88 via-navy/62 to-navy/22"></div>
+
+    <div class="relative shell flex min-h-[76vh] flex-col justify-center pb-32 pt-36">
+      <p class="eyebrow text-gold">Lot brokerage — worldwide</p>
+      <h1 class="mt-6 max-w-3xl font-display text-[38px] leading-[1.08] sm:text-[54px] lg:text-[64px]">
+        Lots are not listed.<br class="hidden sm:block" />
+        <span class="italic text-gold">They are placed.</span>
+      </h1>
+      <p class="mt-7 max-w-2xl text-[16px] leading-relaxed text-ivory/85 sm:text-[17px]">
+        We broker the sale and the exclusive rental of lots — on the open market when
+        that serves the owner, and off-market when discretion matters more than exposure. Owners
+        keep control of their identity. Buyers are qualified before they are introduced.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="/lots/" class="btn-gold">View lots for sale</a>
+        <a href="/request-a-lot/" class="btn-outline-light">Tell us what you need</a>
+      </div>
+
+      <dl class="mt-14 grid max-w-3xl gap-x-10 gap-y-6 border-t border-ivory/20 pt-8 sm:grid-cols-3">
+        <div>
+          <dt class="text-[11px] uppercase tracking-[0.18em] text-gold">Owners</dt>
+          <dd class="mt-2 text-[14px] leading-relaxed text-ivory/80">
+            Discreet representation, controlled disclosure, no public price until you agree.
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[11px] uppercase tracking-[0.18em] text-gold">Buyers</dt>
+          <dd class="mt-2 text-[14px] leading-relaxed text-ivory/80">
+            Access to lots that never reach a property portal, matched to a written brief.
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[11px] uppercase tracking-[0.18em] text-gold">Buyers</dt>
+          <dd class="mt-2 text-[14px] leading-relaxed text-ivory/80">
+            Whole-lot exclusive use, with the logistics handled end to end.
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Layered horizon -->
+    <svg class="absolute inset-x-0 bottom-0 h-[120px] w-full" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 78 L120 64 L215 76 L330 52 L430 70 L560 58 L700 74 L820 60 L960 78 L1090 62 L1220 76 L1320 66 L1440 78 V120 H0Z" fill="#0b1b2b" opacity="0.55" />
+      <path d="M0 96 L140 88 L260 98 L400 84 L540 96 L690 86 L840 98 L980 88 L1130 98 L1280 90 L1440 98 V120 H0Z" fill="#0b1b2b" opacity="0.85" />
+    </svg>
+  </section>
+
+  {
+    DEMO_MODE && (
+      <div class="border-b border-gold-dark/25 bg-gold/[0.08]">
+        <p class="shell py-3 text-[13px] leading-relaxed text-navy">
+          <strong class="font-medium">Demonstration notice.</strong> {DEMO_NOTICE}
+        </p>
+      </div>
+    )
+  }
+
+  <!-- ── Showcase ─────────────────────────────────────────────────────── -->
+  <section class="shell py-20">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <span class="eyebrow">Current opportunities</span>
+        <h2 class="mt-3 font-display text-[30px] leading-tight text-navy sm:text-[38px]">
+          Lots we are working on
+        </h2>
+      </div>
+      <a href="/lots/" class="btn-outline">All lots</a>
+    </div>
+
+    {
+      showcase.length > 0 ? (
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {showcase.map((lot) => (
+            <LotCard lot={lot} />
+          ))}
+        </div>
+      ) : (
+        <div class="mt-10 border border-line bg-white p-10 text-center">
+          <p class="font-display text-[22px] text-navy">No lots are published yet.</p>
+          <p class="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
+            The first verified listings will appear here. If you own a lot, or you are looking
+            for one, this is the moment to tell us — early enquiries get our full attention.
+          </p>
+          <div class="mt-6 flex flex-wrap justify-center gap-4">
+            <a href="/consign-a-lot/" class="btn-gold">List your lot</a>
+            <a href="/request-a-lot/" class="btn-outline">Send a brief</a>
+          </div>
+        </div>
+      )
+    }
+  </section>
+
+  <!-- ── What we do ───────────────────────────────────────────────────── -->
+  <section class="border-y border-line bg-white py-20">
+    <div class="shell">
+      <span class="eyebrow">What we do</span>
+      <h2 class="mt-3 max-w-2xl font-display text-[30px] leading-tight text-navy sm:text-[38px]">
+        A brokerage built around three conversations
+      </h2>
+
+      <div class="mt-12 grid gap-10 md:grid-cols-3">
+        <article>
+          <p class="font-display text-[15px] uppercase tracking-[0.18em] text-gold-dark">01 — Owners</p>
+          <h3 class="mt-4 font-display text-[22px] text-navy">We represent your lot</h3>
+          <p class="mt-3 text-[15px] leading-relaxed text-muted">
+            You send the facts. We prepare the presentation, approach qualified parties directly, and
+            report every contact back to you. Your name and the exact location stay private until
+            you decide otherwise.
+          </p>
+          <a href="/consign-a-lot/" class="mt-5 inline-block text-[13px] font-medium uppercase tracking-[0.12em] text-navy underline decoration-gold decoration-2 underline-offset-4">
+            List a lot
+          </a>
+        </article>
+
+        <article>
+          <p class="font-display text-[15px] uppercase tracking-[0.18em] text-gold-dark">02 — Buyers</p>
+          <h3 class="mt-4 font-display text-[22px] text-navy">We find the lot that fits</h3>
+          <p class="mt-3 text-[15px] leading-relaxed text-muted">
+            Write your brief once: region, budget, access, what you intend to build. We search the
+            open market and the owners we already speak to, then hand you only the lots that
+            survive scrutiny.
+          </p>
+          <a href="/request-a-lot/" class="mt-5 inline-block text-[13px] font-medium uppercase tracking-[0.12em] text-navy underline decoration-gold decoration-2 underline-offset-4">
+            Send a brief
+          </a>
+        </article>
+
+        <article>
+          <p class="font-display text-[15px] uppercase tracking-[0.18em] text-gold-dark">03 — Rentals</p>
+          <h3 class="mt-4 font-display text-[22px] text-navy">Exclusive use, fully arranged</h3>
+          <p class="mt-3 text-[15px] leading-relaxed text-muted">
+            Whole-lot rentals for families, retreats and events — staff, transfers, boats and
+            provisioning agreed before you arrive, with one point of contact throughout.
+          </p>
+          <a href="/lots/" class="mt-5 inline-block text-[13px] font-medium uppercase tracking-[0.12em] text-navy underline decoration-gold decoration-2 underline-offset-4">
+            See rentals
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Process ──────────────────────────────────────────────────────── -->
+  <section class="shell py-20">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.4fr]">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2 class="mt-3 font-display text-[30px] leading-tight text-navy sm:text-[38px]">
+          Five steps, no surprises
+        </h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-muted">
+          Buying a lot is slower and more document-heavy than buying a house. We make the path
+          explicit before anyone spends money on lawyers.
+        </p>
+        <a href="/how-it-works/" class="btn-outline mt-7">Read the full process</a>
+      </div>
+
+      <ol class="grid gap-px bg-line sm:grid-cols-2">
+        {
+          process.map((item) => (
+            <li class="bg-ivory p-6">
+              <span class="font-display text-[26px] text-gold">{item.step}</span>
+              <h3 class="mt-3 font-display text-[19px] text-navy">{item.title}</h3>
+              <p class="mt-2 text-[14px] leading-relaxed text-muted">{item.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Owner band ───────────────────────────────────────────────────── -->
+  <section class="bg-navy py-20 text-ivory">
+    <div class="shell grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow text-gold">For lot owners</span>
+        <h2 class="mt-3 font-display text-[30px] leading-tight sm:text-[38px]">
+          A lot that sits on a portal for two years is not being sold.
+        </h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-ivory/80">
+          Lot sales are decided by a small number of people. We approach them directly, with a
+          properly prepared file, and we tell you honestly what your lot is worth in the current
+          market rather than what you hope it is worth.
+        </p>
+        <ul class="mt-7 flex flex-col gap-3 text-[15px] text-ivory/85">
+          <li class="flex gap-3"><span class="text-gold">—</span> Confidential and off-market mandates</li>
+          <li class="flex gap-3"><span class="text-gold">—</span> Buyer qualification before any introduction</li>
+          <li class="flex gap-3"><span class="text-gold">—</span> You approve every release of information</li>
+        </ul>
+        <a href="/consign-a-lot/" class="btn-gold mt-9">List your lot</a>
+      </div>
+
+      <div class="border border-ivory/15 p-8 lg:p-10">
+        <h3 class="font-display text-[22px]">What we need to begin</h3>
+        <ol class="mt-6 flex flex-col gap-5 text-[15px] leading-relaxed text-ivory/80">
+          <li><strong class="text-ivory">1.</strong> Country and general location, with lot size.</li>
+          <li><strong class="text-ivory">2.</strong> Ownership structure — freehold, leasehold or concession.</li>
+          <li><strong class="text-ivory">3.</strong> Access: airstrip, dock, distance to the mainland.</li>
+          <li><strong class="text-ivory">4.</strong> Buildings, water, power and what is included in the sale.</li>
+          <li><strong class="text-ivory">5.</strong> Your price expectation and your timeline.</li>
+        </ol>
+        <p class="mt-7 text-[13px] leading-relaxed text-ivory/60">
+          Send what you have — documents can follow later. Nothing is published without your written
+          approval.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Journal ──────────────────────────────────────────────────────── -->
+  {
+    posts.length > 0 && (
+      <section class="shell py-20">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <span class="eyebrow">The Journal</span>
+            <h2 class="mt-3 font-display text-[30px] leading-tight text-navy sm:text-[38px]">
+              Guidance before you commit
+            </h2>
+          </div>
+          <a href="/blog/" class="btn-outline">All articles</a>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          {posts.map((post) => (
+            <article class="card flex flex-col p-6">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-gold-dark">{post.data.category}</p>
+              <h3 class="mt-3 font-display text-[20px] leading-snug text-navy">
+                <a href={`/blog/${post.id}/`} class="hover:text-navy-600">{post.data.title}</a>
+              </h3>
+              <p class="mt-3 line-clamp-3 text-[14px] leading-relaxed text-muted">{post.data.description}</p>
+              <p class="mt-auto pt-5 text-[12px] uppercase tracking-[0.12em] text-muted">
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                {' · '}
+                {post.data.readingTime} min read
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <LeadForm
+    kind="request"
+    title="Tell us what you are looking for"
+    intro="One clear brief is worth more than twenty viewings. Region, budget, access and timeline are enough to start — we will come back with what genuinely fits."
+    submitLabel="Send my brief"
+  />
+</BaseLayout>

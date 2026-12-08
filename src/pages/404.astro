@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NAV } from '../consts';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you were looking for does not exist. Explore lots for sale, lot rentals, or send us a brief."
+  noindex={true}
+>
+  <section class="seascape relative isolate overflow-hidden tone-mist text-ivory">
+    <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/65 to-navy/40"></div>
+    <div class="relative shell flex min-h-[70vh] flex-col justify-center py-32">
+      <p class="eyebrow text-gold">Error 404</p>
+      <h1 class="mt-5 max-w-2xl font-display text-[34px] leading-tight sm:text-[46px]">
+        This page has drifted off the chart.
+      </h1>
+      <p class="mt-5 max-w-xl text-[16px] leading-relaxed text-ivory/85">
+        The link may be old, or the lot it pointed to may have been withdrawn. Either way, the rest
+        of the site is still here.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href="/lots/" class="btn-gold">Lots for sale</a>
+        <a href="/" class="btn-outline-light">Return home</a>
+        <a href={`/feedback/?from=${Astro.url.pathname}`} class="btn-outline-light">Report this page</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell py-14">
+    <h2 class="eyebrow">Where to go next</h2>
+    <ul class="mt-6 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
+      {
+        NAV.map((item) => (
+          <li class="bg-ivory p-6">
+            <a href={item.href} class="font-display text-[19px] text-navy underline decoration-gold decoration-2 underline-offset-4">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="bg-ivory p-6">
+        <a href="/contact/" class="font-display text-[19px] text-navy underline decoration-gold decoration-2 underline-offset-4">
+          Contact us
+        </a>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

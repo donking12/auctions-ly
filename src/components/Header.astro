@@ -1,0 +1,90 @@
+---
+import { SITE, NAV } from '../consts';
+
+interface Props {
+  transparent?: boolean;
+}
+const { transparent = false } = Astro.props;
+const current = Astro.url.pathname;
+
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current.startsWith(href.replace(/\/$/, ''));
+---
+
+<header
+  class:list={[
+    'z-40 w-full',
+    transparent
+      ? 'absolute inset-x-0 top-0 border-b border-ivory/15 text-ivory'
+      : 'sticky top-0 border-b border-line bg-ivory/95 text-navy backdrop-blur',
+  ]}
+>
+  <div class="shell flex h-[72px] items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3" aria-label={`${SITE.name} home`}>
+      <svg class="h-9 w-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="0.75" y="0.75" width="38.5" height="38.5" stroke="currentColor" stroke-opacity="0.35" />
+        <path d="M6 26.5L15 13l6.5 9L26 15l8 11.5" stroke="#c5a059" stroke-width="1.6" fill="none" />
+        <path d="M4 31.5h32" stroke="#c5a059" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M9 35.5h22" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-[19px] tracking-[0.14em]">AUCTIONS.LY</span>
+        <span class="mt-1 text-[9px] uppercase tracking-[0.24em] opacity-60">{SITE.tagline}</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Main">
+      {
+        NAV.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'text-[13px] tracking-[0.06em] transition-opacity hover:opacity-100',
+              isActive(item.href) ? 'opacity-100 font-medium' : 'opacity-70',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="/sell-your-lot/"
+        class:list={[
+          'hidden text-[12px] font-medium uppercase tracking-[0.12em] sm:inline-flex',
+          transparent ? 'btn-gold' : 'btn-gold',
+        ]}
+      >
+        List a lot
+      </a>
+      <button
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+        class="inline-flex h-10 w-10 items-center justify-center border border-current/25 lg:hidden"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div data-nav-menu class="hidden border-t border-line bg-ivory text-navy lg:hidden">
+    <nav class="shell flex flex-col py-2" aria-label="Mobile">
+      {
+        [...NAV, { label: 'Contact', href: '/contact/' }].map((item) => (
+          <a
+            href={item.href}
+            class="border-b border-line/70 py-3.5 text-[15px] last:border-0"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

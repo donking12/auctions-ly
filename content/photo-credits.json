@@ -1,0 +1,103 @@
+{
+  "note": "General illustrative photography. Not a photograph of any property offered for sale.",
+  "images": {
+    "/images/site/home.jpg": {
+      "kind": "section hero",
+      "area": "home",
+      "alt": "Stunning aerial shot of Bacalar Lagoon showcasing vibrant turquoise waters in Quintana Roo, Mexico.",
+      "credit": "Carlos Bedoy",
+      "creditUrl": "https://www.pexels.com/photo/aerial-view-of-bacalar-s-turquoise-waters-33990233/"
+    },
+    "/images/site/islands.jpg": {
+      "kind": "section hero",
+      "area": "islands",
+      "alt": "Stunning aerial view of a rocky island surrounded by calm, deep blue ocean waters.",
+      "credit": "Deimantas Viburys",
+      "creditUrl": "https://www.pexels.com/photo/aerial-view-of-rugged-island-in-vast-ocean-38658954/"
+    },
+    "/images/site/rentals.jpg": {
+      "kind": "section hero",
+      "area": "rentals",
+      "alt": "Stunning aerial view of an empty sandy beach meeting turquoise ocean waters, surrounded by coastal vegetation.",
+      "credit": "Francesco Ungaro",
+      "creditUrl": "https://www.pexels.com/photo/aerial-view-of-tranquil-beach-and-turquoise-water-33484499/"
+    },
+    "/images/site/journal.jpg": {
+      "kind": "section hero",
+      "area": "journal",
+      "alt": "A stunning aerial view of an island at sunset, surrounded by ocean with dramatic clouds and reflections.",
+      "credit": "Josh Sorenson",
+      "creditUrl": "https://www.pexels.com/photo/island-between-ocean-2077515/"
+    },
+    "/images/islands/bay-of-islands-new-zealand/hero.jpg": {
+      "kind": "sample island hero",
+      "area": "bay-of-islands-new-zealand",
+      "alt": "Stunning aerial shot of a turquoise lagoon and coast in Santo Domingo, Dominican Republic.",
+      "credit": "Arlin Raf",
+      "creditUrl": "https://www.pexels.com/photo/aerial-view-of-blue-laguna-in-santo-domingo-37131291/"
+    },
+    "/images/islands/bay-of-islands-new-zealand/img-2.jpg": {
+      "kind": "sample island gallery",
+      "area": "bay-of-islands-new-zealand",
+      "alt": "Captivating aerial panorama of Espiritu Santo Island's coastline and turquoise waters in La Paz, Mexico.",
+      "credit": "Josh Withers",
+      "creditUrl": "https://www.pexels.com/photo/island-on-sea-coast-16083285/"
+    },
+    "/images/islands/west-cork-ireland/hero.jpg": {
+      "kind": "sample island hero",
+      "area": "west-cork-ireland",
+      "alt": "Stunning aerial capture of the Cliffs of Moher and the Atlantic Ocean in Ireland.",
+      "credit": "Jackson  Jacob",
+      "creditUrl": "https://www.pexels.com/photo/moher-cliffs-in-ireland-19821917/"
+    },
+    "/images/islands/west-cork-ireland/img-2.jpg": {
+      "kind": "sample island gallery",
+      "area": "west-cork-ireland",
+      "alt": "A stunning aerial view of the Cliffs of Moher in Ireland on a clear day.",
+      "credit": "Donovan Kelly",
+      "creditUrl": "https://www.pexels.com/photo/breathtaking-view-of-cliffs-of-moher-in-ireland-36709094/"
+    },
+    "/images/islands/palawan-philippines/hero.jpg": {
+      "kind": "sample island hero",
+      "area": "palawan-philippines",
+      "alt": "Stunning aerial shot of a vibrant blue lagoon surrounded by lush greenery in Caraga, Philippines.",
+      "credit": "Ariel Raz",
+      "creditUrl": "https://www.pexels.com/photo/aerial-view-of-blue-lagoon-in-caraga-philippines-38370401/"
+    },
+    "/images/islands/palawan-philippines/img-2.jpg": {
+      "kind": "sample island gallery",
+      "area": "palawan-philippines",
+      "alt": "Stunning aerial view over Bacalar Lagoon, Quintana Roo, Mexico, featuring a wooden pier extending into turquoise waters.",
+      "credit": "Carlos Bedoy",
+      "creditUrl": "https://www.pexels.com/photo/aerial-view-of-bacalar-lagoon-with-wooden-pier-33990238/"
+    },
+    "/images/islands/stockholm-archipelago-sweden/hero.jpg": {
+      "kind": "sample island hero",
+      "area": "stockholm-archipelago-sweden",
+      "alt": "A stunning aerial view of the Swedish archipelago with small islands and coastal houses under a clear blue sky.",
+      "credit": "Zsolt B",
+      "creditUrl": "https://www.pexels.com/photo/scenic-aerial-view-of-archipelago-in-sweden-38329108/"
+    },
+    "/images/islands/stockholm-archipelago-sweden/img-2.jpg": {
+      "kind": "sample island gallery",
+      "area": "stockholm-archipelago-sweden",
+      "alt": "Breathtaking view of Turku Archipelago with lush trees and clear blue water.",
+      "credit": "Raul Ling",
+      "creditUrl": "https://www.pexels.com/photo/archipelago-7-28190261/"
+    },
+    "/images/islands/fiji-south-pacific/hero.jpg": {
+      "kind": "sample island hero",
+      "area": "fiji-south-pacific",
+      "alt": "Stunning aerial photo of Liloan's pristine island coastline with lush greenery.",
+      "credit": "Ariel Raz",
+      "creditUrl": "https://www.pexels.com/photo/aerial-view-of-liloan-island-philippines-38554939/"
+    },
+    "/images/islands/fiji-south-pacific/img-2.jpg": {
+      "kind": "sample island gallery",
+      "area": "fiji-south-pacific",
+      "alt": "A stunning aerial view of a small, lush tropical island surrounded by the clear blue sea in the Philippines.",
+      "credit": "Ariel Raz",
+      "creditUrl": "https://www.pexels.com/photo/aerial-view-of-tropical-island-in-the-philippines-38554943/"
+    }
+  }
+}

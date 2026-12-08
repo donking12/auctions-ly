@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const lastUpdated = 'February 2026';
+---
+
+<BaseLayout
+  title="Privacy policy"
+  description="How AUCTIONS.LY collects, uses, stores and protects the information you send us, and the rights you have over it."
+>
+  <section class="border-b border-line bg-navy py-14 text-ivory">
+    <div class="shell max-w-[820px]">
+      <h1 class="font-display text-[32px] leading-tight sm:text-[42px]">Privacy policy</h1>
+      <p class="mt-4 text-[13px] uppercase tracking-[0.12em] text-ivory/60">Last updated: {lastUpdated}</p>
+    </div>
+  </section>
+
+  <section class="shell max-w-[820px] py-14">
+    <div class="article-body">
+      <p>
+        This policy explains what happens to the information you send to AUCTIONS.LY ("we", "us"). It
+        applies to this website and to enquiries made by email, WhatsApp or telephone.
+      </p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>Enquiry details</strong> you submit through our forms: your name, email address, telephone or WhatsApp number, and the information you provide about a lot you own or a lot you are looking for.</li>
+        <li><strong>Correspondence</strong>: emails, messages and documents exchanged with us during an enquiry or mandate.</li>
+        <li><strong>Technical data</strong> necessary to serve the website securely, such as IP address and browser type, processed by our hosting and security providers.</li>
+        <li><strong>Aggregate analytics</strong>: privacy-respecting, cookie-free visit statistics. We do not use advertising cookies or cross-site tracking pixels.</li>
+      </ul>
+
+      <h2>Why we use it</h2>
+      <ul>
+        <li>To answer your enquiry and to match owners with buyers or buyers.</li>
+        <li>To prepare a listing or a search on your instruction.</li>
+        <li>To keep a record of who was contacted about which lot, which is a standard part of brokerage work.</li>
+        <li>To comply with legal obligations if a transaction proceeds.</li>
+      </ul>
+
+      <h2>What we do not do</h2>
+      <ul>
+        <li>We do not sell, rent or trade your information.</li>
+        <li>We do not publish an owner's identity, exact location or photographs without written approval.</li>
+        <li>We do not send marketing email to people who did not ask for it.</li>
+      </ul>
+
+      <h2>Who may see your information</h2>
+      <p>
+        Information is shared only where it is necessary to progress your enquiry: with the owner or
+        buyer you have agreed we may approach, with professional advisers (lawyers, surveyors,
+        notaries) once a transaction is underway, or with service providers who host our website and
+        store our correspondence. Where information is shared with a counterparty, we do so under
+        confidentiality, and we tell you what we intend to share before we share it.
+      </p>
+
+      <h2>International transfers</h2>
+      <p>
+        Lot transactions are international by nature and our service providers may store data in
+        countries other than your own. We choose providers that offer contractual protections for
+        personal data, and we keep the amount of data transferred to the minimum needed.
+      </p>
+
+      <h2>How long we keep it</h2>
+      <p>
+        Enquiries that do not lead to a mandate are kept for up to 24 months so that we can recognise
+        you if you return. Files relating to an active or completed transaction are kept for as long
+        as is necessary for the transaction and for any legal, accounting or dispute-resolution
+        requirement.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Depending on where you live, you may have the right to ask for a copy of your personal data,
+        to have it corrected or erased, to restrict or object to certain processing, and to withdraw
+        consent. Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will respond within
+        the period required by applicable law.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        This website works without advertising or tracking cookies. Any cookie that is strictly
+        necessary for security, or that is set by our hosting provider at the network level, is used
+        only to serve the site and protect it from abuse.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        We use reputable hosting with encrypted connections and access controls. No system is
+        perfect. Please do not send highly sensitive documents such as passports or bank statements
+        before a transaction is underway and you have confirmed with us how to send them securely.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+
+      <hr />
+      <p>
+        This policy is a working document and should be reviewed by a qualified adviser for the
+        jurisdictions in which we operate before being relied upon.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

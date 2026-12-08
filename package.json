@@ -1,0 +1,35 @@
+{
+  "name": "auctions-ly",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AUCTIONS.LY - vintage and antique industrial brokerage platform",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build && node scripts/apply-base.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "monitor": "node scripts/monitor-live.mjs",
+    "preflight": "npm run check && npm run build && npm run check:site",
+    "preview": "astro preview --port 4322",
+    "check": "astro check",
+    "content": "node scripts/generate-article.mjs",
+    "content:plan": "node scripts/generate-article.mjs --mode=auto --dry-run",
+    "content:bootstrap": "node scripts/generate-article.mjs --mode=bootstrap",
+    "content:daily": "node scripts/generate-article.mjs --mode=daily",
+    "content:repair": "node scripts/normalise-posts.mjs",
+    "images:optimise": "node scripts/optimise-images.mjs",
+    "content:models": "node scripts/generate-article.mjs --list-models"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.3.5",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
+  }
+}
