@@ -6,7 +6,7 @@ const ownerSteps = [
   {
     n: '01',
     title: 'First conversation',
-    body: 'You describe the lot: country, size, ownership, access, buildings, water and power, and what you want to achieve. We tell you immediately whether we can help and what we would need.',
+    body: 'You describe the lot: category, maker, era, quantity, condition, provenance and where it is stored. We tell you immediately whether there is a route to market and what we would need to represent it.',
   },
   {
     n: '02',
@@ -16,22 +16,22 @@ const ownerSteps = [
   {
     n: '03',
     title: 'Preparation of the file',
-    body: 'We assemble a factual presentation: location at the level of precision you allow, size, tenure, access, utilities, what is included, and any known constraints. Where documents exist — title, survey, permits — they go into a data room.',
+    body: 'We assemble a factual presentation: what the lot is, how it was made and used, condition, quantities, what is included, and any known faults. Where documents exist — purchase records, catalogues, permits — they go into a data room.',
   },
   {
     n: '04',
     title: 'Targeted approach',
-    body: 'We contact named buyers, family offices, existing lot owners and brokers who cover the region. Every approach is logged. You receive a report of who was contacted and the response.',
+    body: 'We contact named dealers, auction houses, museums, collectors and brokers who cover the category. Every approach is logged. You receive a report of who was contacted and the response.',
   },
   {
     n: '05',
-    title: 'Qualification and viewing',
-    body: 'Interested parties provide proof of funds and, where relevant, an NDA before receiving the full file. Serious viewings are arranged with the logistics planned in advance.',
+    title: 'Qualification and inspection',
+    body: 'Interested parties provide proof of funds and, where relevant, an NDA before receiving the full file. Serious inspections are arranged with the logistics planned in advance.',
   },
   {
     n: '06',
-    title: 'Heads of terms, due diligence, completion',
-    body: 'We stay in the middle of the negotiation and coordinate with the buyer\'s and your own lawyer, surveyor and notary until the transfer is registered.',
+    title: 'Terms, due diligence, completion',
+    body: 'We stay in the middle of the negotiation and coordinate with the buyer, the freight forwarder and, where needed, a customs broker until the goods are shipped and payment is settled.',
   },
 ];
 
@@ -39,7 +39,7 @@ const buyerSteps = [
   {
     n: '01',
     title: 'Brief',
-    body: 'Purpose, region, budget, access requirements, development intent, timeline and constraints. One page, sent through the form or by email.',
+    body: 'Category, maker, era, condition, quantity, budget, delivery country and timeline. One page, sent through the form or by email.',
   },
   {
     n: '02',
@@ -49,34 +49,34 @@ const buyerSteps = [
   {
     n: '03',
     title: 'Shortlist and validation',
-    body: 'We ask the awkward questions first: title quality, access rights, water, environmental restrictions, foreign-buyer rules, real running costs. Options that fail are dropped before you spend money.',
+    body: 'We ask the awkward questions first: authenticity, completeness, condition, provenance, export classification and the real cost of freight. Options that fail are dropped before you spend money.',
   },
   {
     n: '04',
     title: 'Introduction and due diligence',
-    body: 'Documents are released under confidentiality, and you appoint a local lawyer and surveyor. We coordinate the introductions and the timetable.',
+    body: 'Photographs and documents are released under confidentiality, and you appoint an inspector or specialist where the value justifies it. We coordinate the introductions and the timetable.',
   },
   {
     n: '05',
     title: 'Negotiation and completion',
-    body: 'We negotiate commercial terms and coordinate through to registration and handover, including staff, utilities and any transition arrangements.',
+    body: 'We negotiate commercial terms and coordinate through to packing, export documents, shipping and settlement, including insurance and delivery to your address.',
   },
 ];
 
 const documents = [
-  'Title deed or lease agreement, and confirmation of how the lot is registered',
-  'Survey or plan showing boundaries, and whether adjacent seabed or foreshore is included',
-  'Legal right of access: airstrip, dock, mooring, easements and any shared infrastructure',
-  'Environmental or planning reports, permits and any restrictions on construction',
-  'Utility arrangements: power generation, water source or desalination, waste treatment, connectivity',
-  'Any encumbrances: mortgages, charges, boundary disputes, third-party rights over the lot',
-  'Inventory of what is included, plus staff arrangements if they are to continue',
+  'Proof of ownership: purchase records, invoices, or an inheritance or company record',
+  'Evidence of age and maker: packaging, catalogues, manuals, stamps or serial numbers',
+  'A condition report: what is complete, what is missing, what has been restored or damaged',
+  'An inventory and count, with weights and packed dimensions for freight quotes',
+  'Photographs of the actual lot: overall views, markings, labels and any faults',
+  'Export classification and documents: commercial invoice, packing list, certificate of origin',
+  'Buyer and settlement arrangements: who pays freight, duties, insurance and how funds move',
 ];
 ---
 
 <BaseLayout
   title="How buying and selling a lot works"
-  description="The full process on both sides of a lot transaction: preparation, confidentiality, qualification, due diligence, negotiation and completion — plus the documents that decide whether a sale succeeds."
+  description="The full process on both sides of a vintage lot transaction: preparation, confidentiality, qualification, inspection, due diligence, export documents, shipping and settlement."
   jsonLd={[
     {
       '@context': 'https://schema.org',
@@ -101,16 +101,16 @@ const documents = [
         How a lot transaction actually runs
       </h1>
       <p class="mt-6 text-[16px] leading-relaxed text-ivory/85">
-        Lots are not hard to sell because they are unattractive. They are hard to sell because
-        access, water, title and permitted use are separate problems that all have to be solved
-        before a buyer will commit. This page sets out the process on both sides.
+        Vintage lots are not hard to sell because nobody wants them. They are hard to sell because
+        authenticity, condition, provenance, export paperwork and freight are separate problems that
+        all have to be solved before a buyer will commit. This page sets out the process on both sides.
       </p>
     </div>
   </section>
 
   <section class="shell py-16">
     <span class="eyebrow">For owners</span>
-    <h2 class="mt-3 font-display text-[30px] text-navy">Selling or letting a lot</h2>
+    <h2 class="mt-3 font-display text-[30px] text-navy">Selling or consigning a lot</h2>
     <ol class="mt-10 grid gap-px bg-line md:grid-cols-2 lg:grid-cols-3">
       {
         ownerSteps.map((step) => (
@@ -177,19 +177,19 @@ const documents = [
           <h2 class="font-display text-[21px] text-navy">Fees and who pays what</h2>
           <p class="mt-3 text-[15px] leading-relaxed text-muted">
             Listing is free for owners: our commission is success-based and agreed in writing before
-            marketing. Buyers using us to search pay us nothing. In cross-border
-            transactions, each side's legal, notarial and registration costs are their own, and local
-            transfer taxes may apply — your lawyer will confirm the amounts.
+            marketing. Buyers using us to search pay us nothing. In cross-border transactions, each
+            side's inspection, freight, insurance and customs costs are their own, and import duties
+            and taxes in the buyer's country may apply — your forwarder will confirm the amounts.
           </p>
         </div>
 
         <div class="border border-line bg-white p-7">
           <h2 class="font-display text-[21px] text-navy">How long it takes</h2>
           <p class="mt-3 text-[15px] leading-relaxed text-muted">
-            Preparation and the first approaches take weeks. Finding the right buyer can take months,
-            and occasionally years for unusual lots. Once terms are agreed, legal completion
-            typically takes one to several months depending on the jurisdiction and how complete the
-            title documents are. Anyone promising a fast sale of a remote lot is guessing.
+            Preparation and the first approaches take days to weeks. Finding the right buyer can take
+            longer for unusual lots, and occasionally months. Once terms are agreed, packing, export
+            documents and settlement typically take days to a few weeks for light goods sent by air,
+            and longer for sea freight. Anyone promising a fast sale of an undocumented lot is guessing.
           </p>
         </div>
 

@@ -4,9 +4,9 @@ import LeadForm from '../components/LeadForm.astro';
 import { SITE } from '../consts';
 
 const brief = [
-  { label: 'Purpose', hint: 'Family retreat, rental investment, private residence, retreat or research use.' },
+  { label: 'Purpose', hint: 'Private collection, museum acquisition, resale, or a specific project.' },
   { label: 'Region', hint: 'Countries or regions you will consider — and any you will not.' },
-  { label: 'Budget', hint: 'Purchase budget, or per-night budget for rentals. A range is fine.' },
+  { label: 'Budget', hint: 'Purchase budget. A range is fine.' },
   { label: 'Access', hint: 'Airstrip, helicopter, boat only, or must be within an hour of an international airport.' },
   { label: 'Development', hint: 'Buy as-is, or willing to build. If building, what you intend to construct.' },
   { label: 'Timeline', hint: 'When you want to complete, and whether you are ready to move now.' },
@@ -31,14 +31,14 @@ const reasons = [
 
 const good = [
   'You are prepared to prove funds or financing when a lot is worth pursuing — owners expect it before releasing documents.',
-  'You understand that lots are sold with rights: seabed, foreshore, water and access are separate questions from the land itself.',
-  'You will appoint a local lawyer. Anyone offering to handle title paperwork without independent local counsel is a risk to you.',
+  'You understand that a lot is sold as described: condition, completeness and provenance are what you are buying.',
+  'You will inspect the lot, or appoint a specialist inspector, before money moves. Anyone offering to skip verification is a risk to you.',
   'You are willing to wait for the right lot rather than force a purchase.',
 ];
 ---
 
 <BaseLayout
-  title="Looking to buy or rent a lot"
+  title="Looking to buy a lot"
   description="Send a written brief and we will search both the open market and the off-market lots we are appointed on. No fee, no obligation, and a reply within two business days."
   jsonLd={[
     {

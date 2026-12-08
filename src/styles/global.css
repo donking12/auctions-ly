@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* ── ISLAND.LY design tokens ─────────────────────────────────────────────── */
+/* ── AUCTIONS.LY design tokens ─────────────────────────────────────────────── */
 @theme {
   --color-navy: #0b1b2b;
   --color-navy-800: #0f2436;
@@ -93,7 +93,7 @@ body {
   }
 }
 
-/* ── Island artwork: CSS-only seascapes (no stock photos required) ───────── */
+/* ── Artwork: CSS-only textures (no stock photos required) ───────── */
 .seascape {
   position: relative;
   overflow: hidden;

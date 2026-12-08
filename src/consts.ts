@@ -68,7 +68,7 @@ export const DEVELOPMENT_OPTIONS = [
 ] as const;
 
 /** True while the repository only contains illustrative sample listings. */
-export const DEMO_MODE = true;
+export const DEMO_MODE = false;
 
 export const DEMO_NOTICE =
   'Sample listings are shown for demonstration only and are not real offers. Real listings submitted by owners appear here once verified.';
