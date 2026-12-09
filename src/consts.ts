@@ -10,7 +10,7 @@ export const SITE = {
   url: 'https://auctions.ly',
   locale: 'en',
   defaultDescription:
-    'AUCTIONS.LY is a worldwide intermediary for the sale and brokerage of vintage and antique industrial goods — bulk lots, tooling, machines and collectibles — represented discreetly and matched to qualified buyers.',
+    'AUCTIONS.LY is a worldwide intermediary for the sale and brokerage of vintage and antique industrial goods — bulk lots, tooling, machines and collectibles — prepared properly and matched to serious buyers.',
   // Contact — replace with the real mailbox once available (e.g. auctions@inbox.com.ly,
   // or publish auctions@auctions.ly and forward with Cloudflare Email Routing).
   email: 'auctions@inbox.com.ly',
@@ -45,10 +45,10 @@ export const LEGAL_NAV = [
 /**
  * Business policy: AUCTIONS.LY never publishes a price.
  *
- * Lot transactions are private and negotiated after a buyer is qualified. Publishing a figure
- * attracts spectators rather than buyers, anchors the negotiation before due diligence and
- * misrepresents owners who never authorised a number. Prices are collected privately on
- * submission and discussed only with qualified parties.
+ * Lot transactions are infrequent and negotiated case by case. Publishing a figure attracts
+ * onlookers rather than buyers and anchors the conversation before provenance and condition are
+ * confirmed. Prices are collected privately on submission and discussed directly with interested
+ * buyers.
  */
 export const SHOW_PRICES = false;
 
@@ -57,14 +57,14 @@ export const SHOW_TELEGRAM_BOT = true;
 export const PRICE_ON_REQUEST = 'Price on request';
 
 export const PRICE_POLICY_NOTE =
-  'Prices are not published. Figures are discussed directly with qualified buyers once provenance, condition and title have been established.';
+  'Prices are not published. Figures are discussed directly with interested buyers once provenance, condition and ownership have been established.';
 
 /** The lots page filters on facts that are public, never on price. */
-export const DEVELOPMENT_OPTIONS = [
+export const CONDITION_OPTIONS = [
   { label: 'Any condition', value: 'any' },
-  { label: 'Complete / intact', value: 'developed' },
-  { label: 'Partially complete', value: 'partially developed' },
-  { label: 'Loose / incomplete', value: 'undeveloped' },
+  { label: 'Complete / intact', value: 'complete' },
+  { label: 'Partially complete', value: 'partial' },
+  { label: 'Loose / incomplete', value: 'loose' },
 ] as const;
 
 /** True while the repository only contains illustrative sample listings. */

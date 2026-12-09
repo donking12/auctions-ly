@@ -9,8 +9,8 @@ const steps = [
     body: 'Category, maker, era, quantity, condition, provenance, and where the goods are stored. Anything you do not know yet can follow.',
   },
   {
-    title: 'We agree the approach in writing',
-    body: 'Open market, discreet, or fully off-market. Who may be contacted. What may be published, and what never leaves your file.',
+    title: 'We agree how it will be presented',
+    body: 'Sold quietly to known buyers, offered more widely, or placed at auction. What may be published, who may be contacted, and what stays in your file.',
   },
   {
     title: 'We prepare the file',
@@ -28,8 +28,8 @@ const steps = [
 
 const deliverables = [
   'A written price opinion based on comparable sales of similar lots, not guesswork',
-  'A confidentiality position you control — anonymous listing, NDA-gated access, or full publication',
-  'Qualification of every interested party before your identity or exact location is released',
+  'A written description and condition summary prepared for specialist buyers',
+  'Photographs and documents shared with serious buyers only, on your approval',
   'A monthly written report of who was approached and what they said',
   'Coordination with your inspector, freight forwarder and customs broker through to shipment',
 ];
@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: 'Will my lot be published publicly?',
-    a: 'Only if you approve it in writing. Many owners prefer an anonymous entry — region and size visible, name, exact location and photographs released only to qualified parties under confidentiality.',
+    a: 'Only if you agree. Many owners prefer a quiet approach to known buyers; others are happy to be listed publicly. We agree the wording and the photographs with you before anything goes out.',
   },
   {
     q: 'How long does a lot sale take?',
@@ -64,7 +64,7 @@ const faqs = [
 
 <BaseLayout
   title="Sell or consign your lot"
-  description="List your lot with a brokerage that approaches qualified buyers directly instead of leaving it on a portal. Free to list, success-based fee, confidentiality controlled by you."
+  description="List your lot with a brokerage that approaches serious buyers directly instead of leaving it on a marketplace. Free to list, success-based fee, and you approve everything published."
   jsonLd={[
     {
       '@context': 'https://schema.org',
@@ -85,12 +85,12 @@ const faqs = [
           <span class="text-ivory/80">Sell your lot</span>
         </nav>
         <h1 class="mt-6 font-display text-[34px] leading-tight sm:text-[46px]">
-          Selling a lot is a private process, not an advertisement.
+          A good lot deserves better than a listing.
         </h1>
         <p class="mt-6 max-w-2xl text-[16px] leading-relaxed text-ivory/85">
           There may be only a handful of people on earth who can buy your lot. We identify them,
-          approach them properly, and keep your identity and exact location confidential until you
-          decide otherwise. Listing with AUCTIONS.LY costs nothing unless the lot is sold.
+          approach them properly, and present it with the facts they need. Listing with AUCTIONS.LY
+          costs nothing unless the lot is sold.
         </p>
         <ul class="mt-8 flex flex-col gap-3 text-[15px] text-ivory/85">
           {deliverables.map((item) => (
@@ -137,9 +137,9 @@ const faqs = [
         <h2 class="font-display text-[26px] text-navy">Why lots fail to sell</h2>
         <ul class="mt-5 flex flex-col gap-4 text-[15px] leading-relaxed text-muted">
           <li><strong class="text-ink">The price was set from emotion.</strong> Owners anchor on what they paid or what they were once offered. Buyers compare with what else their money can buy today.</li>
-          <li><strong class="text-ink">Access was never solved.</strong> A lot without reliable access is a liability, not a trophy — and buyers price it that way.</li>
+          <li><strong class="text-ink">The lot was never properly described.</strong> Buyers cannot value what the file does not show: maker, era, count, completeness and known faults.</li>
           <li><strong class="text-ink">The paperwork was not ready.</strong> Missing provenance, incomplete counts and unclear condition end negotiations late, after everyone has spent money.</li>
-          <li><strong class="text-ink">It was shown to the world instead of the right five people.</strong> Discretion usually produces a better price than exposure.</li>
+          <li><strong class="text-ink">It was offered to the wrong audience.</strong> A specialist buyer pays more than a general marketplace ever will.</li>
         </ul>
       </div>
 
@@ -147,7 +147,7 @@ const faqs = [
         <h2 class="font-display text-[26px] text-navy">What we will not do</h2>
         <ul class="mt-5 flex flex-col gap-4 text-[15px] leading-relaxed text-muted">
           <li>We will not advertise your lot to unqualified traffic to look busy.</li>
-          <li>We will not release your name, photographs or coordinates without written approval.</li>
+          <li>We will not publish your name or photographs without your written approval.</li>
           <li>We will not promise a sale date we cannot support.</li>
           <li>We will not present your lot as something it is not — the buyer's lawyer will find out anyway.</li>
         </ul>

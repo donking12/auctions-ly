@@ -254,3 +254,51 @@ body {
   font-size: 0.7rem;
   opacity: 0.85;
 }
+
+
+/* ── Arabic / RTL ───────────────────────────────────────────────────────── */
+.font-arabic {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] body {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+}
+
+html[lang='ar'] .font-display {
+  font-family: 'Amiri', 'Playfair Display', Georgia, serif;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+html[lang='ar'] .eyebrow,
+html[lang='ar'] .label {
+  letter-spacing: 0.02em;
+}
+
+html[dir='rtl'] .article-body {
+  line-height: 1.95;
+}
+html[dir='rtl'] .article-body h2,
+html[dir='rtl'] .article-body h3 {
+  letter-spacing: 0;
+}
+html[dir='rtl'] .article-body ul,
+html[dir='rtl'] .article-body ol {
+  padding-left: 0;
+  padding-right: 1.35rem;
+}
+html[dir='rtl'] .article-body th,
+html[dir='rtl'] .article-body td {
+  text-align: right;
+}
+html[dir='rtl'] .article-body blockquote {
+  border-left: 0;
+  border-right: 3px solid var(--color-gold);
+  padding-left: 0;
+  padding-right: 1rem;
+}
+html[dir='rtl'] .article-credit {
+  letter-spacing: 0;
+}

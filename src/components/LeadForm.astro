@@ -1,16 +1,16 @@
 ---
 import { SITE } from '../consts';
+import type { Lang } from '../i18n';
 
 interface Props {
-  /** offer = an owner listing a lot, request = a buyer/buyer brief, contact = general message */
   kind: 'offer' | 'request' | 'contact';
   title: string;
   intro?: string;
-  /** Pre-fills the reference when the form is embedded in a lot page. */
   lotRef?: string;
   lotName?: string;
   compact?: boolean;
   submitLabel?: string;
+  lang?: Lang;
 }
 
 const {
@@ -20,21 +20,42 @@ const {
   lotRef = '',
   lotName = '',
   compact = false,
-  submitLabel = kind === 'offer' ? 'Submit lot' : kind === 'request' ? 'Send my brief' : 'Send message',
+  submitLabel,
+  lang = 'en',
 } = Astro.props;
 
-// On a static host (GitHub Pages) the /api functions do not exist. Unless a third-party form
-// endpoint is configured, skip the doomed request and send the visitor straight to WhatsApp.
+const ar = lang === 'ar';
+const label =
+  submitLabel ?? (ar ? (kind === 'offer' ? 'أرسل تفاصيل القطعة' : kind === 'request' ? 'أرسل طلبك' : 'أرسل الرسالة') : kind === 'offer' ? 'Submit lot' : kind === 'request' ? 'Send my brief' : 'Send message');
+
+const privacyHref = ar ? '/ar/privacy/' : '/privacy/';
+
 const directWhatsapp =
   import.meta.env.PUBLIC_STATIC_HOST === 'true' && !import.meta.env.PUBLIC_FORM_ENDPOINT;
 
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || `/api/${kind === 'offer' ? 'offers' : kind === 'request' ? 'requests' : 'contact'}`;
 const uid = Math.random().toString(36).slice(2, 8);
+
+const eyebrow = ar
+  ? kind === 'offer'
+    ? 'للمالكين'
+    : kind === 'request'
+      ? 'للمشترين'
+      : 'تواصل'
+  : kind === 'offer'
+    ? 'For owners'
+    : kind === 'request'
+      ? 'For buyers'
+      : 'Contact';
+
+const categories = ar
+  ? ['أدوات كتابة ومقتنيات ورقية', 'أدوات قياس ودقة', 'عدد وأدوات ورشة', 'معدات وآلات صناعية', 'قطع غيار ومخزون', 'أخرى']
+  : ['Writing instruments & paper', 'Measuring & precision tools', 'Workshop hand tools', 'Industrial machinery', 'Spare parts & surplus stock', 'Other'];
 ---
 
 <section class:list={['bg-white', compact ? 'border border-line p-6' : 'border-y border-line py-16']}>
   <div class:list={[compact ? '' : 'shell']}>
-    <span class="eyebrow">{kind === 'offer' ? 'For owners' : kind === 'request' ? 'For buyers & buyers' : 'Contact'}</span>
+    <span class="eyebrow">{eyebrow}</span>
     <h2 class="mt-3 font-display text-[26px] leading-tight text-navy sm:text-[32px]">{title}</h2>
     {intro && <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{intro}</p>}
 
@@ -42,6 +63,7 @@ const uid = Math.random().toString(36).slice(2, 8);
       class="mt-8 grid gap-5 md:grid-cols-2"
       data-lead-form
       data-kind={kind}
+      data-lang={lang}
       data-endpoint={endpoint}
       data-whatsapp={SITE.whatsapp}
       data-direct-whatsapp={directWhatsapp ? 'true' : 'false'}
@@ -50,7 +72,6 @@ const uid = Math.random().toString(36).slice(2, 8);
       {lotRef && <input type="hidden" name="lotRef" value={lotRef} />}
       {lotName && <input type="hidden" name="lotName" value={lotName} />}
 
-      <!-- Spam trap: real people never see or fill this -->
       <div class="hidden" aria-hidden="true">
         <label for={`website-${uid}`}>Website</label>
         <input id={`website-${uid}`} type="text" name="website" tabindex="-1" autocomplete="off" />
@@ -60,37 +81,43 @@ const uid = Math.random().toString(36).slice(2, 8);
         kind === 'offer' && (
           <>
             <div class="md:col-span-1">
-              <label class="label" for={`lot-${uid}`}>Lot name or reference *</label>
-              <input class="field" id={`lot-${uid}`} name="lotName" required placeholder="e.g. Exuma cay, Bahamas" />
+              <label class="label" for={`lot-${uid}`}>{ar ? 'اسم القطعة أو مرجعها *' : 'Lot name or reference *'}</label>
+              <input class="field" id={`lot-${uid}`} name="lotName" required placeholder={ar ? 'مثال: مجموعة أقلام حرارية ألمانية' : 'e.g. German thermochrom crayon lot'} />
             </div>
             <div class="md:col-span-1">
-              <label class="label" for={`country-${uid}`}>Country *</label>
-              <input class="field" id={`country-${uid}`} name="country" required />
-            </div>
-            <div class="md:col-span-1">
-              <label class="label" for={`lt-${uid}`}>You are offering it for *</label>
-              <select class="field" id={`lt-${uid}`} name="listingType" required>
-                <option value="">Select…</option>
-                <option value="sale">Sale</option>
-                <option value="rent">Rent / exclusive use</option>
-                <option value="both">Both</option>
+              <label class="label" for={`cat-${uid}`}>{ar ? 'الفئة *' : 'Category *'}</label>
+              <select class="field" id={`cat-${uid}`} name="category" required>
+                <option value="">{ar ? 'اختر…' : 'Select…'}</option>
+                {categories.map((c) => <option value={c}>{c}</option>)}
               </select>
             </div>
             <div class="md:col-span-1">
-              <label class="label" for={`price-${uid}`}>Asking price (USD) — kept private, never published</label>
-              <input class="field" id={`price-${uid}`} name="askingPrice" inputmode="numeric" placeholder="Leave empty for 'price on request'" />
+              <label class="label" for={`maker-${uid}`}>{ar ? 'الصانع أو العلامة' : 'Maker / brand'}</label>
+              <input class="field" id={`maker-${uid}`} name="maker" placeholder={ar ? 'مثال: Faber-Castell' : 'e.g. Faber-Castell'} />
             </div>
             <div class="md:col-span-1">
-              <label class="label" for={`size-${uid}`}>Lot size</label>
-              <input class="field" id={`size-${uid}`} name="size" placeholder="e.g. 42 acres / 17 ha" />
+              <label class="label" for={`era-${uid}`}>{ar ? 'الحقبة أو السنة التقريبية' : 'Era / approximate year'}</label>
+              <input class="field" id={`era-${uid}`} name="era" placeholder={ar ? 'مثال: خمسينيات القرن الماضي' : 'e.g. 1950s'} />
             </div>
             <div class="md:col-span-1">
-              <label class="label" for={`owner-${uid}`}>Title / ownership type</label>
-              <input class="field" id={`owner-${uid}`} name="ownership" placeholder="Freehold, leasehold, concession…" />
+              <label class="label" for={`country-${uid}`}>{ar ? 'بلد التخزين *' : 'Country where stored *'}</label>
+              <input class="field" id={`country-${uid}`} name="country" required />
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`qty-${uid}`}>{ar ? 'الكمية أو العدد' : 'Quantity / count'}</label>
+              <input class="field" id={`qty-${uid}`} name="quantity" placeholder={ar ? 'مثال: أكثر من 50 علبة' : 'e.g. 50+ boxes'} />
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`price-${uid}`}>{ar ? 'السعر المطلوب (دولار) — يبقى خاصاً ولا يُنشر' : 'Asking price (USD) — kept private, never published'}</label>
+              <input class="field" id={`price-${uid}`} name="askingPrice" inputmode="numeric" placeholder={ar ? 'اتركه فارغاً للسعر عند الطلب' : 'Leave empty for "price on request"'} />
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`owner-${uid}`}>{ar ? 'إثبات الملكية المتاح' : 'Proof of ownership available'}</label>
+              <input class="field" id={`owner-${uid}`} name="ownership" placeholder={ar ? 'فواتير، سجلات شراء، إرث…' : 'Invoices, purchase records, inheritance…'} />
             </div>
             <div class="md:col-span-2">
-              <label class="label" for={`about-${uid}`}>Describe the lot *</label>
-              <textarea class="field min-h-[130px]" id={`about-${uid}`} name="description" required placeholder="Location and access, buildings, water and power, dock, beach, vegetation, any restrictions, why you are selling or renting."></textarea>
+              <label class="label" for={`about-${uid}`}>{ar ? 'صف القطعة *' : 'Describe the lot *'}</label>
+              <textarea class="field min-h-[130px]" id={`about-${uid}`} name="description" required placeholder={ar ? 'ما هي القطعة، حالتها، ما يشمله البيع، أين تُخزَّن، وأي عيوب أو نواقص معروفة.' : 'What it is, its condition, what is included, where it is stored, and any known faults or missing parts.'}></textarea>
             </div>
           </>
         )
@@ -100,25 +127,27 @@ const uid = Math.random().toString(36).slice(2, 8);
         kind === 'request' && (
           <>
             <div class="md:col-span-1">
-              <label class="label" for={`req-type-${uid}`}>I am looking to *</label>
-              <select class="field" id={`req-type-${uid}`} name="intent" required>
-                <option value="">Select…</option>
-                <option value="buy">Buy</option>
-                <option value="rent">Rent / exclusive use</option>
-                <option value="both">Either</option>
+              <label class="label" for={`req-cat-${uid}`}>{ar ? 'الفئة المطلوبة *' : 'Category wanted *'}</label>
+              <select class="field" id={`req-cat-${uid}`} name="category" required>
+                <option value="">{ar ? 'اختر…' : 'Select…'}</option>
+                {categories.map((c) => <option value={c}>{c}</option>)}
               </select>
             </div>
             <div class="md:col-span-1">
-              <label class="label" for={`budget-${uid}`}>Budget / budget range</label>
-              <input class="field" id={`budget-${uid}`} name="budget" placeholder="e.g. USD 2,000–5,000" />
+              <label class="label" for={`era-${uid}`}>{ar ? 'الحقبة المفضلة' : 'Preferred era'}</label>
+              <input class="field" id={`era-${uid}`} name="era" placeholder={ar ? 'مثال: ما قبل 1960' : 'e.g. pre-1960'} />
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`budget-${uid}`}>{ar ? 'الميزانية (دولار)' : 'Budget (USD)'}</label>
+              <input class="field" id={`budget-${uid}`} name="budget" placeholder={ar ? 'مثال: 2000–5000' : 'e.g. 2,000–5,000'} />
+            </div>
+            <div class="md:col-span-1">
+              <label class="label" for={`deliver-${uid}`}>{ar ? 'بلد التسليم *' : 'Delivery country *'}</label>
+              <input class="field" id={`deliver-${uid}`} name="deliveryCountry" required />
             </div>
             <div class="md:col-span-2">
-              <label class="label" for={`regions-${uid}`}>Preferred regions or countries *</label>
-              <input class="field" id={`regions-${uid}`} name="regions" required placeholder="e.g. Caribbean, Bahamas, Mediterranean, South-East Asia" />
-            </div>
-            <div class="md:col-span-2">
-              <label class="label" for={`req-about-${uid}`}>What matters to you *</label>
-              <textarea class="field min-h-[130px]" id={`req-about-${uid}`} name="requirements" required placeholder="Private beach, airstrip, deep-water access, existing villa, staff, off-grid capability, timeline, how you intend to use the lot."></textarea>
+              <label class="label" for={`req-about-${uid}`}>{ar ? 'ما الذي يهمك *' : 'What matters to you *'}</label>
+              <textarea class="field min-h-[130px]" id={`req-about-${uid}`} name="requirements" required placeholder={ar ? 'الغرض من الاقتناء، الحالة المطلوبة، الكمية، المهلة الزمنية، وأي متطلبات أخرى.' : 'Intended use, condition required, quantity, timeline and any other requirements.'}></textarea>
             </div>
           </>
         )
@@ -128,11 +157,11 @@ const uid = Math.random().toString(36).slice(2, 8);
         kind === 'contact' && (
           <>
             <div class="md:col-span-2">
-              <label class="label" for={`subject-${uid}`}>Subject *</label>
-              <input class="field" id={`subject-${uid}`} name="subject" required placeholder="e.g. Availability of a specific lot, partnership, press" />
+              <label class="label" for={`subject-${uid}`}>{ar ? 'الموضوع *' : 'Subject *'}</label>
+              <input class="field" id={`subject-${uid}`} name="subject" required placeholder={ar ? 'مثال: استفسار عن قطعة، شراكة، صحافة' : 'e.g. Availability of a lot, partnership, press'} />
             </div>
             <div class="md:col-span-2">
-              <label class="label" for={`message-${uid}`}>Message *</label>
+              <label class="label" for={`message-${uid}`}>{ar ? 'الرسالة *' : 'Message *'}</label>
               <textarea class="field min-h-[150px]" id={`message-${uid}`} name="message" required></textarea>
             </div>
           </>
@@ -140,34 +169,34 @@ const uid = Math.random().toString(36).slice(2, 8);
       }
 
       <div class="md:col-span-1">
-        <label class="label" for={`name-${uid}`}>{kind === 'offer' ? 'Owner / representative name *' : 'Full name *'}</label>
+        <label class="label" for={`name-${uid}`}>{ar ? 'الاسم الكامل *' : kind === 'offer' ? 'Owner / representative name *' : 'Full name *'}</label>
         <input class="field" id={`name-${uid}`} name="name" required autocomplete="name" />
       </div>
       <div class="md:col-span-1">
-        <label class="label" for={`email-${uid}`}>Email *</label>
+        <label class="label" for={`email-${uid}`}>{ar ? 'البريد الإلكتروني *' : 'Email *'}</label>
         <input class="field" id={`email-${uid}`} name="email" type="email" required autocomplete="email" />
       </div>
       <div class="md:col-span-1">
-        <label class="label" for={`phone-${uid}`}>Phone / WhatsApp (with country code)</label>
-        <input class="field" id={`phone-${uid}`} name="phone" autocomplete="tel" placeholder="+1 555 000 0000" />
+        <label class="label" for={`phone-${uid}`}>{ar ? 'الهاتف / واتساب (مع رمز الدولة)' : 'Phone / WhatsApp (with country code)'}</label>
+        <input class="field" id={`phone-${uid}`} name="phone" autocomplete="tel" placeholder="+218 91 000 0000" dir="ltr" />
       </div>
       <div class="md:col-span-1">
-        <label class="label" for={`timeline-${uid}`}>Timeline</label>
-        <input class="field" id={`timeline-${uid}`} name="timeline" placeholder="e.g. within 3 months" />
+        <label class="label" for={`timeline-${uid}`}>{ar ? 'المهلة الزمنية' : 'Timeline'}</label>
+        <input class="field" id={`timeline-${uid}`} name="timeline" placeholder={ar ? 'مثال: خلال ثلاثة أشهر' : 'e.g. within 3 months'} />
       </div>
 
       <div class="md:col-span-2 flex items-start gap-3">
         <input id={`consent-${uid}`} name="consent" type="checkbox" required class="mt-1 h-4 w-4 shrink-0 border border-line" />
         <label for={`consent-${uid}`} class="text-[13px] leading-relaxed text-muted">
-          I agree that AUCTIONS.LY may store and use these details to respond to my enquiry, as
-          described in the <a class="underline underline-offset-2" href="/privacy/">privacy policy</a>. *
+          {ar ? 'أوافق على أن تحفظ AUCTIONS.LY هذه البيانات وتستخدمها للرد على استفساري، وفقاً لـ' : 'I agree that AUCTIONS.LY may store and use these details to respond to my enquiry, as described in the'}
+          <a class="underline underline-offset-2" href={privacyHref}>{ar ? 'سياسة الخصوصية' : 'privacy policy'}</a>. *
         </label>
       </div>
 
       <div class="md:col-span-2 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-        <button type="submit" class="btn-gold w-full sm:w-auto">{submitLabel}</button>
+        <button type="submit" class="btn-gold w-full sm:w-auto">{label}</button>
         <p class="text-[12px] leading-relaxed text-muted">
-          We reply to every serious enquiry. Nothing is published without your written approval.
+          {ar ? 'نرد على كل استفسار جدي. لا يُنشر شيء دون موافقتك الكتابية.' : 'We reply to every serious enquiry. Nothing is published without your written approval.'}
         </p>
       </div>
 
@@ -178,8 +207,6 @@ const uid = Math.random().toString(36).slice(2, 8);
 
 <script>
   type LeadForm = HTMLFormElement & { dataset: DOMStringMap };
-
-  const failureEmail = 'lot@inbox.com.ly';
 
   function buildSummary(form: LeadForm): string {
     const lines: string[] = [];
@@ -193,11 +220,12 @@ const uid = Math.random().toString(36).slice(2, 8);
   function showPanel(form: LeadForm, ok: boolean, message: string, summary: string, kind: string) {
     const box = form.querySelector<HTMLElement>('[data-form-status]');
     if (!box) return;
+    const ar = form.dataset.lang === 'ar';
     box.classList.remove('hidden');
 
     if (ok) {
       box.className = 'md:col-span-2 border border-navy-600/30 bg-navy/[0.04] p-5';
-      box.innerHTML = `<p class="font-display text-[20px] text-navy">Received — thank you.</p>
+      box.innerHTML = `<p class="font-display text-[20px] text-navy">${ar ? 'وصلنا طلبك — شكراً لك.' : 'Received — thank you.'}</p>
         <p class="mt-2 text-[14px] leading-relaxed text-muted">${message}</p>`;
       form.querySelectorAll('input, select, textarea, button').forEach((el) => {
         (el as HTMLInputElement).disabled = true;
@@ -213,12 +241,12 @@ const uid = Math.random().toString(36).slice(2, 8);
       ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(summary.slice(0, 1200))}`
       : '';
     box.className = 'md:col-span-2 border border-gold-dark/40 bg-gold/[0.07] p-5';
-    box.innerHTML = `<p class="font-display text-[20px] text-navy">Your message was not sent automatically.</p>
-      <p class="mt-2 text-[14px] leading-relaxed text-muted">${message} Send it directly — your details are below and will not be lost. WhatsApp is usually the fastest way to reach us.</p>
+    box.innerHTML = `<p class="font-display text-[20px] text-navy">${ar ? 'لم تُرسل رسالتك تلقائياً.' : 'Your message was not sent automatically.'}</p>
+      <p class="mt-2 text-[14px] leading-relaxed text-muted">${message} ${ar ? 'أرسلها مباشرة — بياناتك أدناه ولن تضيع. واتساب أسرع وسيلة للوصول إلينا.' : 'Send it directly — your details are below and will not be lost. WhatsApp is usually the fastest way to reach us.'}</p>
       <div class="mt-4 flex flex-wrap gap-3">
-        ${whatsappHref ? `<a class="btn-gold" target="_blank" rel="noopener noreferrer" href="${whatsappHref}">Send on WhatsApp</a>` : ''}
-        <a class="btn-outline" href="mailto:${failureEmail}?subject=${subject}&body=${body}">Send by email instead</a>
-        <button type="button" class="btn-outline" data-copy-summary>Copy my details</button>
+        ${whatsappHref ? `<a class="btn-gold" target="_blank" rel="noopener noreferrer" href="${whatsappHref}">${ar ? 'أرسل عبر واتساب' : 'Send on WhatsApp'}</a>` : ''}
+        <a class="btn-outline" href="mailto:${'auctions@inbox.com.ly'}?subject=${subject}&body=${body}">${ar ? 'أرسل بالبريد الإلكتروني' : 'Send by email instead'}</a>
+        <button type="button" class="btn-outline" data-copy-summary>${ar ? 'انسخ بياناتي' : 'Copy my details'}</button>
       </div>
       <pre class="mt-4 max-h-56 overflow-auto border border-line bg-white p-3 text-[12px] leading-relaxed text-muted" data-summary-preview></pre>`;
     const pre = box.querySelector('[data-summary-preview]');
@@ -227,9 +255,9 @@ const uid = Math.random().toString(36).slice(2, 8);
       const button = event.currentTarget as HTMLButtonElement;
       try {
         await navigator.clipboard.writeText(summary);
-        button.textContent = 'Copied';
+        button.textContent = ar ? 'تم النسخ' : 'Copied';
       } catch {
-        button.textContent = 'Select the text below to copy';
+        button.textContent = ar ? 'حدّد النص أدناه لنسخه' : 'Select the text below to copy';
       }
     });
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -240,6 +268,7 @@ const uid = Math.random().toString(36).slice(2, 8);
       event.preventDefault();
       if (!form.reportValidity()) return;
 
+      const ar = form.dataset.lang === 'ar';
       const kind = form.dataset.kind || 'enquiry';
       const endpoint = form.dataset.endpoint || '/api/contact';
       const payload: Record<string, string> = {};
@@ -254,7 +283,7 @@ const uid = Math.random().toString(36).slice(2, 8);
       const original = button?.textContent ?? '';
       if (button) {
         button.disabled = true;
-        button.textContent = 'Sending…';
+        button.textContent = ar ? 'جارٍ الإرسال…' : 'Sending…';
       }
 
       const summary = buildSummary(form);
@@ -263,7 +292,7 @@ const uid = Math.random().toString(36).slice(2, 8);
         showPanel(
           form,
           false,
-          'This site sends enquiries straight to WhatsApp or email rather than storing them online.',
+          ar ? 'هذا الموقع يرسل الطلبات مباشرة إلى واتساب أو البريد بدل تخزينها.' : 'This site sends enquiries straight to WhatsApp or email rather than storing them online.',
           summary,
           kind,
         );
@@ -277,8 +306,6 @@ const uid = Math.random().toString(36).slice(2, 8);
           body: JSON.stringify(payload),
         });
         const result = await response.json().catch(() => ({}));
-        // Works with our own /api endpoints and with third-party form services
-        // (FormSubmit and similar answer with { success: true }).
         const accepted =
           response.ok && (result?.ok === true || result?.success === true || result?.success === 'true');
         if (accepted) {
@@ -286,7 +313,9 @@ const uid = Math.random().toString(36).slice(2, 8);
             form,
             true,
             result.message ||
-              'We have your details in our inbox and will come back to you within two business days.',
+              (ar
+                ? 'وصلت بياناتك إلى صندوقنا وسنعود إليك خلال يومي عمل.'
+                : 'We have your details in our inbox and will come back to you within two business days.'),
             summary,
             kind,
           );
@@ -297,12 +326,20 @@ const uid = Math.random().toString(36).slice(2, 8);
           false,
           result?.error
             ? String(result.error)
-            : `The submission service replied with an error (${response.status}).`,
+            : ar
+              ? `أعادت خدمة الإرسال خطأ (${response.status}).`
+              : `The submission service replied with an error (${response.status}).`,
           summary,
           kind,
         );
       } catch {
-        showPanel(form, false, 'The submission service is not reachable right now.', summary, kind);
+        showPanel(
+          form,
+          false,
+          ar ? 'خدمة الإرسال غير متاحة الآن.' : 'The submission service is not reachable right now.',
+          summary,
+          kind,
+        );
       } finally {
         if (button) {
           button.disabled = false;

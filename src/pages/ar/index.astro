@@ -1,0 +1,266 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LotCard from '../../components/LotCard.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { getLivePostsAr, formatDate } from '../../lib/posts';
+import { SITE } from '../../consts';
+
+const lots = (await getCollection('lotsAr')).sort((a, b) => a.data.order - b.data.order);
+const featured = lots.filter((lot) => lot.data.featured).slice(0, 3);
+const showcase = (featured.length ? featured : lots).slice(0, 6);
+const posts = (await getLivePostsAr()).slice(0, 3);
+
+const process = [
+  { step: '٠١', title: 'الاستفسار', body: 'أخبرنا بما تبحث عنه أو بما تملك. صفحة واحدة تكفي للبدء.' },
+  { step: '٠٢', title: 'التأهيل', body: 'نتثبّت من الميزانية والتوقيت وإثبات القدرة المالية أو إثبات الملكية قبل أي تعريف.' },
+  { step: '٠٣', title: 'التعريف', body: 'نعرّف الأطراف المناسبة ببعضها ونشارك ملف الفحص الكامل مع من يُبدي جدية.' },
+  { step: '٠٤', title: 'الفحص النافي للجهالة', body: 'يتحقق محاميك ومتخصص من المصدر والحالة والملكية وتصاريح التصدير التي تحتاجها القطعة.' },
+  { step: '٠٥', title: 'الإتمام', body: 'ننسّق مع الطرفين ومستشاريهما حتى نقل الملكية والتسليم.' },
+];
+---
+
+<BaseLayout
+  title="قطع عتيقة وصناعية للبيع — وساطة عالمية"
+  description="AUCTIONS.LY وساطة في بيع القطع العتيقة والصناعية: مجموعات موثّقة، أدوات، معدات ومقتنيات — نجهّزها بإتقان ونطابقها مع مشترين جديين حول العالم."
+  lang="ar"
+  noindex={true}
+  transparentHeader={true}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      serviceType: 'وساطة في بيع القطع العتيقة والصناعية',
+      provider: { '@id': `${SITE.url}/#organization` },
+      areaServed: 'Worldwide',
+      description: 'وساطة في القطع العتيقة والصناعية، بما فيها تفريغ المجموعات والمخزون الفائض.',
+    },
+  ]}
+>
+  <section class="relative isolate overflow-hidden bg-navy text-ivory">
+    <img src="/images/site/home.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-l from-navy/88 via-navy/62 to-navy/22"></div>
+
+    <div class="relative shell flex min-h-[76vh] flex-col justify-center pb-32 pt-36">
+      <p class="eyebrow text-gold">وساطة القطع — عالمياً</p>
+      <h1 class="mt-6 max-w-3xl font-display text-[40px] leading-[1.25] sm:text-[56px] lg:text-[66px]">
+        القطع لا تُدرَج.<br class="hidden sm:block" />
+        <span class="italic text-gold">بل تُوضَع.</span>
+      </h1>
+      <p class="mt-7 max-w-2xl text-[16px] leading-relaxed text-ivory/85 sm:text-[17px]">
+        نتوسّط في بيع القطع العتيقة والصناعية — في السوق المفتوح حين يخدم ذلك المالك، وبهدوء مع
+        مشترين معروفين حين تكون المجموعة أفضل حالاً بهذه الطريقة. نجهّز الوقائع، ونخاطب الأشخاص
+        المناسبين، ونُبقي المالك على اطلاع في كل خطوة.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="/ar/lots/" class="btn-gold">تصفّح القطع المعروضة</a>
+        <a href="/ar/request-a-lot/" class="btn-outline-light">أخبرنا بما تحتاجه</a>
+      </div>
+
+      <dl class="mt-14 grid max-w-3xl gap-x-10 gap-y-6 border-t border-ivory/20 pt-8 sm:grid-cols-3">
+        <div>
+          <dt class="text-[11px] text-gold">المالكون</dt>
+          <dd class="mt-2 text-[14px] leading-relaxed text-ivory/80">
+            تحضير دقيق، وتقدير صادق للسعر، وتقرير واضح بكل مشترٍ تمت مخاطبته.
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[11px] text-gold">المشترون</dt>
+          <dd class="mt-2 text-[14px] leading-relaxed text-ivory/80">
+            وصول إلى قطع لا تُدرج علناً، مطابقةً مع طلب مكتوب.
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[11px] text-gold">المؤسسات</dt>
+          <dd class="mt-2 text-[14px] leading-relaxed text-ivory/80">
+            متاحف وتجار ومجموعات خاصة تبني أرشيفاً صناعياً موثّقاً.
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <svg class="absolute inset-x-0 bottom-0 h-[120px] w-full" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 78 L120 64 L215 76 L330 52 L430 70 L560 58 L700 74 L820 60 L960 78 L1090 62 L1220 76 L1320 66 L1440 78 V120 H0Z" fill="#0b1b2b" opacity="0.55" />
+      <path d="M0 96 L140 88 L260 98 L400 84 L540 96 L690 86 L840 98 L980 88 L1130 98 L1280 90 L1440 98 V120 H0Z" fill="#0b1b2b" opacity="0.85" />
+    </svg>
+  </section>
+
+  <section class="shell py-20">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <span class="eyebrow">الفرص الحالية</span>
+        <h2 class="mt-3 font-display text-[32px] leading-tight text-navy sm:text-[40px]">
+          قطع نعمل عليها الآن
+        </h2>
+      </div>
+      <a href="/ar/lots/" class="btn-outline">كل القطع</a>
+    </div>
+
+    {
+      showcase.length > 0 ? (
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {showcase.map((lot) => <LotCard lot={lot} lang="ar" />)}
+        </div>
+      ) : (
+        <div class="mt-10 border border-line bg-white p-10 text-center">
+          <p class="font-display text-[22px] text-navy">لا توجد قطع منشورة بعد.</p>
+          <p class="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
+            ستظهر أول القطع المتحققة هنا. إن كنت تملك قطعة أو تبحث عن واحدة، فهذه لحظة التواصل —
+            الاستفسارات المبكرة تحظى باهتمامنا الكامل.
+          </p>
+        </div>
+      )
+    }
+  </section>
+
+  <section class="border-y border-line bg-white py-20">
+    <div class="shell">
+      <span class="eyebrow">ما نفعله</span>
+      <h2 class="mt-3 max-w-2xl font-display text-[32px] leading-tight text-navy sm:text-[40px]">
+        وساطة تقوم على ثلاث محادثات
+      </h2>
+
+      <div class="mt-12 grid gap-10 md:grid-cols-3">
+        <article>
+          <p class="font-display text-[16px] text-gold-dark">٠١ — المالكون</p>
+          <h3 class="mt-4 font-display text-[23px] text-navy">نمثّل قطعتك</h3>
+          <p class="mt-3 text-[15px] leading-relaxed text-muted">
+            ترسل الوقائع، ونجهّز العرض، ونخاطب الأطراف المؤهلة مباشرة، ونرفع لك تقريراً بكل تواصل.
+            يبقى اسمك والموقع الدقيق طيّ الكتمان حتى تقرر غير ذلك.
+          </p>
+          <a href="/ar/consign-a-lot/" class="mt-5 inline-block text-[13px] font-medium text-navy underline decoration-gold decoration-2 underline-offset-4">
+            اعرض قطعتك
+          </a>
+        </article>
+
+        <article>
+          <p class="font-display text-[16px] text-gold-dark">٠٢ — المشترون</p>
+          <h3 class="mt-4 font-display text-[23px] text-navy">نجد القطعة المناسبة</h3>
+          <p class="mt-3 text-[15px] leading-relaxed text-muted">
+            اكتب طلبك مرة واحدة: الفئة والحقبة والحالة والميزانية. نبحث في السوق المفتوح وفي
+            المالكين الذين نعرفهم، ثم نعرض عليك ما يصمد أمام الفحص فقط.
+          </p>
+          <a href="/ar/request-a-lot/" class="mt-5 inline-block text-[13px] font-medium text-navy underline decoration-gold decoration-2 underline-offset-4">
+            أرسل طلبك
+          </a>
+        </article>
+
+        <article>
+          <p class="font-display text-[16px] text-gold-dark">٠٣ — المؤسسات</p>
+          <h3 class="mt-4 font-display text-[23px] text-navy">المجموعات والمتاحف</h3>
+          <p class="mt-3 text-[15px] leading-relaxed text-muted">
+            قطع موثّقة للمتاحف والتجار المتخصصين والمجموعات الخاصة — تقارير حالة ومصدر وأوراق
+            تصدير تُجهَّز قبل المحادثة الأولى.
+          </p>
+          <a href="/ar/lots/" class="mt-5 inline-block text-[13px] font-medium text-navy underline decoration-gold decoration-2 underline-offset-4">
+            تصفّح القطع
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell py-20">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.4fr]">
+      <div>
+        <span class="eyebrow">كيف نعمل</span>
+        <h2 class="mt-3 font-display text-[32px] leading-tight text-navy sm:text-[40px]">
+          خمس خطوات، بلا مفاجآت
+        </h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-muted">
+          بيع القطع أو شراؤها أبطأ وأثقل بالمستندات من التجارة العادية. نوضّح المسار قبل أن يصرف
+          أحدٌ مالاً على المحامين أو الشحن.
+        </p>
+        <a href="/ar/how-it-works/" class="btn-outline mt-7">اقرأ العملية كاملة</a>
+      </div>
+
+      <ol class="grid gap-px bg-line sm:grid-cols-2">
+        {
+          process.map((item) => (
+            <li class="bg-ivory p-6">
+              <span class="font-display text-[26px] text-gold">{item.step}</span>
+              <h3 class="mt-3 font-display text-[20px] text-navy">{item.title}</h3>
+              <p class="mt-2 text-[14px] leading-relaxed text-muted">{item.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-navy py-20 text-ivory">
+    <div class="shell grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow text-gold">لمالكي القطع</span>
+        <h2 class="mt-3 font-display text-[32px] leading-tight sm:text-[40px]">
+          قطعة تبقى على منصة سنتين ليست قطعة تُباع.
+        </h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-ivory/80">
+          يقرر بيع القطع عددٌ قليل من الناس. نخاطبهم مباشرة بملف مُعدّ إعداداً صحيحاً، ونقول لك
+          بصراحة قيمة قطعتك في السوق الحالي، لا القيمة التي تتمناها.
+        </p>
+        <ul class="mt-7 flex flex-col gap-3 text-[15px] text-ivory/85">
+          <li class="flex gap-3"><span class="text-gold">—</span> قطع فردية وتفريغ مجموعات كاملة</li>
+          <li class="flex gap-3"><span class="text-gold">—</span> مشترون جديون، تُخاطَبهم بأسمائهم مباشرة</li>
+          <li class="flex gap-3"><span class="text-gold">—</span> أنت توافق على الصياغة قبل أي نشر</li>
+        </ul>
+        <a href="/ar/consign-a-lot/" class="btn-gold mt-9">اعرض قطعتك</a>
+      </div>
+
+      <div class="border border-ivory/15 p-8 lg:p-10">
+        <h3 class="font-display text-[23px]">ما نحتاجه للبدء</h3>
+        <ol class="mt-6 flex flex-col gap-5 text-[15px] leading-relaxed text-ivory/80">
+          <li><strong class="text-ivory">١.</strong> الفئة والصانع والحقبة.</li>
+          <li><strong class="text-ivory">٢.</strong> الكمية والحالة وما يشمله البيع.</li>
+          <li><strong class="text-ivory">٣.</strong> أين تُخزَّن البضاعة وكيف يمكن تعبئتها.</li>
+          <li><strong class="text-ivory">٤.</strong> إثبات الملكية أو الكتالوجات أو التغليف الذي يثبت العمر.</li>
+          <li><strong class="text-ivory">٥.</strong> صور للقطعة نفسها، والمهلة التي تريدها.</li>
+        </ol>
+        <p class="mt-7 text-[13px] leading-relaxed text-ivory/60">
+          أرسل ما لديك — والمستندات تأتي لاحقاً. لا يُنشر شيء دون موافقتك الكتابية.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="shell py-20">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <span class="eyebrow">المجلة</span>
+            <h2 class="mt-3 font-display text-[32px] leading-tight text-navy sm:text-[40px]">
+              ما يستحق القراءة قبل الالتزام
+            </h2>
+          </div>
+          <a href="/ar/blog/" class="btn-outline">كل المقالات</a>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          {posts.map((post) => (
+            <article class="card flex flex-col p-6">
+              <p class="text-[11px] text-gold-dark">{post.data.category}</p>
+              <h3 class="mt-3 font-display text-[21px] leading-snug text-navy">
+                <a href={`/ar/blog/${post.id}/`} class="hover:text-navy-600">{post.data.title}</a>
+              </h3>
+              <p class="mt-3 line-clamp-3 text-[14px] leading-relaxed text-muted">{post.data.description}</p>
+              <p class="mt-auto pt-5 text-[12px] text-muted">
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, 'ar-LY-u-nu-latn')}</time>
+                {' · '}
+                {post.data.readingTime} دقائق قراءة
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <LeadForm
+    kind="request"
+    lang="ar"
+    title="أخبرنا بما تبحث عنه"
+    intro="طلب واحد واضح أثمن من عشرين معاينة. الفئة والميزانية وبلد التسليم والمهلة تكفي للبدء — ونعود إليك بما يناسب فعلاً."
+  />
+</BaseLayout>

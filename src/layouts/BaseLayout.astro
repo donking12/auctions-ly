@@ -3,6 +3,7 @@ import { SITE } from '../consts';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { counterpart, SHOW_LANGUAGE_SWITCHER, type Lang } from '../i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -18,6 +19,7 @@ interface Props {
   bodyClass?: string;
   /** Hide the floating WhatsApp button (used by the internal inbox). */
   noWhatsApp?: boolean;
+  lang?: Lang;
 }
 
 const {
@@ -30,7 +32,11 @@ const {
   transparentHeader = false,
   bodyClass = '',
   noWhatsApp = false,
+  lang = 'en',
 } = Astro.props;
+
+const dir = lang === 'ar' ? 'rtl' : 'ltr';
+const other = counterpart(path);
 
 const canonical = new URL(path, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
@@ -49,7 +55,7 @@ const organization = {
   knowsAbout: [
     'vintage industrial lots',
     'collectible tooling',
-    'off-market lot brokerage',
+    'collection and single lot sales',
     'export documentation',
   ],
   contactPoint: [
@@ -57,7 +63,7 @@ const organization = {
       '@type': 'ContactPoint',
       contactType: 'sales',
       email: SITE.email,
-      availableLanguage: ['en'],
+      availableLanguage: ['en', 'ar'],
     },
   ],
 };
@@ -73,7 +79,7 @@ const website = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={dir}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -89,7 +95,16 @@ const website = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content="en" />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_LY' : 'en'} />
+    {
+      SHOW_LANGUAGE_SWITCHER && (
+        <>
+          <link rel="alternate" hreflang="en" href={new URL(other.lang === 'en' ? other.href : path, SITE.url).href} />
+          <link rel="alternate" hreflang="ar" href={new URL(other.lang === 'ar' ? other.href : path, SITE.url).href} />
+          <link rel="alternate" hreflang="x-default" href={new URL(other.lang === 'en' ? other.href : path, SITE.url).href} />
+        </>
+      )
+    }
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -117,7 +132,7 @@ const website = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap"
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(organization)} />
@@ -132,18 +147,18 @@ const website = {
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-navy focus:px-4 focus:py-2 focus:text-ivory"
-      >Skip to content</a
+      >{lang === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a
     >
 
-    <Header transparent={transparentHeader} />
+    <Header transparent={transparentHeader} lang={lang} />
 
     <main id="main">
       <slot />
     </main>
 
-    <Footer />
+    <Footer lang={lang} />
 
-    {!noWhatsApp && <WhatsAppButton />}
+    {!noWhatsApp && <WhatsAppButton lang={lang} label={lang === 'ar' ? 'تحدّث معنا على واتساب' : 'Chat on WhatsApp'} />}
 
     <script>
       // Mobile navigation toggle — progressive enhancement only.

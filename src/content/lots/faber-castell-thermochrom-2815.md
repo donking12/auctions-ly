@@ -6,7 +6,7 @@ status: 'available'
 refCode: 'LOT-001'
 country: 'Libya'
 region: 'Middle East & North Africa'
-location: 'Tripoli, Libya — exact location released to qualified buyers'
+location: 'Tripoli, Libya — viewing by appointment'
 priceUsd: null
 quantityLabel: '50+ boxes / 500+ crayons'
 condition: 'Vintage (1950s) — remarkable for age'
@@ -36,7 +36,7 @@ Over 50 boxes (500+ crayons) with original packaging and complete sets. The prod
 
 ## Provenance and export
 
-The lot is located in Tripoli, Libya. High-resolution photographs, logistics/shipping and wholesale pricing can be provided on request. The exact address is released only to qualified buyers.
+The lot is located in Tripoli, Libya. High-resolution photographs, logistics/shipping and wholesale pricing can be provided on request. Viewing is arranged by appointment.
 
 ## Our view
 

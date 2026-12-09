@@ -8,7 +8,7 @@ readingTime: 6
 featured: false
 draft: false
 articleType: 'short'
-answer: 'The market for vintage industrial collectibles is global but fragmented; buyers are collectors, museums, engineering enthusiasts and specialist dealers, and bulk lots are usually placed through intermediaries rather than sold on open portals.'
+answer: 'The market for vintage industrial collectibles is global but fragmented; buyers are collectors, museums, engineering enthusiasts and specialist dealers, and bulk lots are usually placed through intermediaries rather than sold on open marketplaces.'
 heroImage: '/images/blog/global-market-vintage-industrial/hero.jpg'
 heroAlt: 'Early twentieth-century feeler gauge, a precision measuring tool'
 images:
@@ -31,7 +31,7 @@ Vintage industrial collectibles — old tools, drafting instruments, precision m
 
 ## How bulk lots move
 
-A bulk lot rarely sells on an open portal. Public listings attract spectators, anchor negotiations before due diligence, and misrepresent owners who never authorised a number. Instead, the serious route is:
+A bulk lot rarely sells well on an open marketplace. Public listings attract onlookers rather than buyers, and a public price is hard to defend before provenance and condition are confirmed. Instead, the serious route is:
 
 1. **Presentation.** A proper file: description, condition, provenance, photographs.
 2. **Qualification.** Buyers are vetted before they are introduced.
@@ -39,7 +39,7 @@ A bulk lot rarely sells on an open portal. Public listings attract spectators, a
 
 ## The role of the intermediary
 
-The intermediary's job is discretion and matching, not just exposure. "Lots are not listed — they are placed" is not marketing language; it describes how the serious end of this market actually works. The same principle applies to a bulk lot of 1950s Faber-Castell crayons as to a private island.
+The intermediary's job is preparation and matching, not just exposure. "Lots are not listed — they are placed" is not marketing language; it describes how the serious end of this market actually works. The same principle applies to a bulk lot of 1950s Faber-Castell crayons as to a single precision instrument.
 
 ## Why the timing matters
 

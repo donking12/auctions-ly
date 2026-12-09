@@ -1,26 +1,43 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { SHOW_PRICES, PRICE_ON_REQUEST } from '../consts';
+import type { Lang } from '../i18n';
 
 interface Props {
-  lot: CollectionEntry<'lots'>;
+  lot: CollectionEntry<'lots'> | CollectionEntry<'lotsAr'>;
+  lang?: Lang;
 }
 
-const { lot } = Astro.props;
+const { lot, lang = 'en' } = Astro.props;
 const { data, id } = lot;
+const ar = lang === 'ar';
+const base = ar ? '/ar/lots' : '/lots';
 
 const priceLabel = !SHOW_PRICES
-  ? PRICE_ON_REQUEST
+  ? ar
+    ? 'السعر عند الطلب'
+    : PRICE_ON_REQUEST
   : data.priceUsd
     ? `USD ${data.priceUsd.toLocaleString('en-US')}`
-    : PRICE_ON_REQUEST;
+    : ar
+      ? 'السعر عند الطلب'
+      : PRICE_ON_REQUEST;
 
-const typeLabel =
-  data.listingType === 'sale' ? 'For sale' : data.listingType === 'auction' ? 'At auction' : 'Sale or auction';
+const typeLabel = ar
+  ? data.listingType === 'sale'
+    ? 'للبيع'
+    : data.listingType === 'auction'
+      ? 'في مزاد'
+      : 'بيع أو مزاد'
+  : data.listingType === 'sale'
+    ? 'For sale'
+    : data.listingType === 'auction'
+      ? 'At auction'
+      : 'Sale or auction';
 ---
 
 <article class="card group flex flex-col">
-  <a href={`/lots/${id}/`} class="block focus-visible:outline-offset-0">
+  <a href={`${base}/${id}/`} class="block focus-visible:outline-offset-0">
     <div class:list={['seascape relative aspect-[4/3] w-full overflow-hidden', !data.heroImage && `tone-${data.heroTone}`]}>
       {
         data.heroImage && (
@@ -28,14 +45,15 @@ const typeLabel =
         )
       }
       <div class="absolute inset-0 z-10 opacity-70" style="background-image:linear-gradient(to bottom, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,0.34) 100%)"></div>
-      <div class="absolute left-4 top-4 z-20 flex flex-wrap gap-2">
+      <div class:list={['absolute top-4 z-20 flex flex-wrap gap-2', ar ? 'right-4' : 'left-4']}>
         <span class="bg-ivory/92 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-navy">{typeLabel}</span>
-        {data.sample && <span class="bg-navy/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-ivory">Sample</span>}
-        {data.status === 'under-offer' && <span class="bg-gold px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-navy">Under offer</span>}
+        {data.status === 'under-offer' && (
+          <span class="bg-gold px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-navy">{ar ? 'تحت العرض' : 'Under offer'}</span>
+        )}
       </div>
       <div class="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-3 p-4">
         <p class="font-display text-[19px] leading-tight text-white drop-shadow">{priceLabel}</p>
-        <p class="text-[11px] uppercase tracking-[0.14em] text-white/85">{data.refCode}</p>
+        <p class="text-[11px] tracking-[0.14em] text-white/85" dir="ltr">{data.refCode}</p>
       </div>
     </div>
   </a>
@@ -43,27 +61,27 @@ const typeLabel =
   <div class="flex flex-1 flex-col p-5">
     <p class="text-[11px] uppercase tracking-[0.16em] text-muted">{data.region} · {data.country}</p>
     <h3 class="mt-2 font-display text-[20px] leading-snug text-navy">
-      <a href={`/lots/${id}/`} class="hover:text-navy-600">{data.title}</a>
+      <a href={`${base}/${id}/`} class="hover:text-navy-600">{data.title}</a>
     </h3>
     <p class="mt-2 line-clamp-3 text-[14px] leading-relaxed text-muted">{data.description}</p>
 
     <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-[13px]">
       {data.quantityLabel && (
         <>
-          <dt class="text-muted">Quantity</dt>
+          <dt class="text-muted">{ar ? 'الكمية' : 'Quantity'}</dt>
           <dd class="text-right font-medium text-ink">{data.quantityLabel}</dd>
         </>
       )}
       {data.condition && (
         <>
-          <dt class="text-muted">Condition</dt>
+          <dt class="text-muted">{ar ? 'الحالة' : 'Condition'}</dt>
           <dd class="text-right font-medium text-ink">{data.condition}</dd>
         </>
       )}
     </dl>
 
     <div class="mt-auto pt-5">
-      <a href={`/lots/${id}/`} class="btn-outline w-full">View details</a>
+      <a href={`${base}/${id}/`} class="btn-outline w-full">{ar ? 'التفاصيل' : 'View details'}</a>
     </div>
   </div>
 </article>

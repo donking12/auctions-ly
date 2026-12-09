@@ -1,52 +1,68 @@
 ---
 /**
- * Floating WhatsApp launcher.
- *
- * Compact and in the site's own palette (navy + gold, not WhatsApp green). Clicking it opens a
- * small panel of ready-made opening messages — selling, buying, renting, or a question about a
- * listing — plus a free-text option. The visitor picks one, WhatsApp opens with the message
- * already written, and they can edit it before sending.
+ * Floating WhatsApp launcher — bilingual.
  */
 import { SITE } from '../consts';
+import type { Lang } from '../i18n';
 
 interface Props {
   label?: string;
+  lang?: Lang;
 }
 
-const { label = 'Chat on WhatsApp' } = Astro.props;
+const { label = 'Chat on WhatsApp', lang = 'en' } = Astro.props;
+const ar = lang === 'ar';
 const uid = Math.random().toString(36).slice(2, 7);
 
-const options = [
-  {
-    id: 'sell',
-    title: 'I own a lot and want to sell it',
-    hint: 'Sale or letting',
-    message: 'Hello AUCTIONS.LY, I own a lot and would like to discuss selling or letting it. Country and size: ',
-  },
-  {
-    id: 'buy',
-    title: 'I am looking to buy a lot',
-    hint: 'Buyer enquiry',
-    message: 'Hello AUCTIONS.LY, I am looking for a lot to buy. Region and budget: ',
-  },
-  {
-    id: 'rent',
-    title: 'I want to rent a lot',
-    hint: 'Exclusive use',
-    message: 'Hello AUCTIONS.LY, I am interested in renting a lot for exclusive use. Dates and group size: ',
-  },
-  {
-    id: 'listing',
-    title: 'I have a question about a listing',
-    hint: 'Quote the reference',
-    message: 'Hello AUCTIONS.LY, I would like to ask about one of your lots. The reference is: ',
-  },
-];
+const options = ar
+  ? [
+      {
+        id: 'sell',
+        title: 'أملك قطعة وأريد بيعها',
+        hint: 'بيع أو عرض',
+        message: 'مرحباً AUCTIONS.LY، أملك قطعة وأودّ مناقشة بيعها. النوع والبلد: ',
+      },
+      {
+        id: 'buy',
+        title: 'أبحث عن قطعة للشراء',
+        hint: 'طلب مشترٍ',
+        message: 'مرحباً AUCTIONS.LY، أبحث عن قطعة للشراء. الفئة والميزانية: ',
+      },
+      {
+        id: 'listing',
+        title: 'لدي سؤال عن قطعة معروضة',
+        hint: 'اذكر المرجع',
+        message: 'مرحباً AUCTIONS.LY، لدي سؤال عن إحدى القطع المعروضة. المرجع هو: ',
+      },
+    ]
+  : [
+      {
+        id: 'sell',
+        title: 'I own a lot and want to sell it',
+        hint: 'Sale or consignment',
+        message: 'Hello AUCTIONS.LY, I own a lot and would like to discuss selling it. Category and country: ',
+      },
+      {
+        id: 'buy',
+        title: 'I am looking to buy a lot',
+        hint: 'Buyer enquiry',
+        message: 'Hello AUCTIONS.LY, I am looking for a lot to buy. Category and budget: ',
+      },
+      {
+        id: 'listing',
+        title: 'I have a question about a listing',
+        hint: 'Quote the reference',
+        message: 'Hello AUCTIONS.LY, I would like to ask about one of your lots. The reference is: ',
+      },
+    ];
 
 const waBase = `https://wa.me/${SITE.whatsapp}`;
 ---
 
-<div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-7 sm:right-7" data-wa-root>
+<div
+  class:list={['fixed bottom-5 z-50 flex flex-col gap-3 sm:bottom-7', ar ? 'left-5 items-start sm:left-7' : 'right-5 items-end sm:right-7']}
+  data-wa-root
+>
   <div
     id={`wa-panel-${uid}`}
     data-wa-panel
@@ -59,13 +75,13 @@ const waBase = `https://wa.me/${SITE.whatsapp}`;
       <div>
         <p class="text-[13px] font-medium tracking-[0.04em]">{label}</p>
         <p class="mt-0.5 text-[11px] leading-snug text-ivory/60">
-          Pick a message — you can edit it before sending
+          {ar ? 'اختر رسالة جاهزة — يمكنك تعديلها قبل الإرسال' : 'Pick a message — you can edit it before sending'}
         </p>
       </div>
       <button
         type="button"
         data-wa-close
-        aria-label="Close"
+        aria-label={ar ? 'إغلاق' : 'Close'}
         class="-mr-1 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center text-ivory/70 transition-colors hover:text-ivory"
       >
         <svg class="h-3 w-3" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -88,9 +104,7 @@ const waBase = `https://wa.me/${SITE.whatsapp}`;
               <span class="mt-[5px] h-1.5 w-1.5 shrink-0 bg-gold" aria-hidden="true" />
               <span>
                 <span class="block text-[13.5px] leading-snug text-navy">{option.title}</span>
-                <span class="mt-0.5 block text-[11px] uppercase tracking-[0.08em] text-muted">
-                  {option.hint}
-                </span>
+                <span class="mt-0.5 block text-[11px] text-muted">{option.hint}</span>
               </span>
             </a>
           </li>
@@ -99,18 +113,18 @@ const waBase = `https://wa.me/${SITE.whatsapp}`;
     </ul>
 
     <div class="border-t border-line bg-ivory px-4 py-3">
-      <label class="label" for={`wa-custom-${uid}`}>Or write your own message</label>
+      <label class="label" for={`wa-custom-${uid}`}>{ar ? 'أو اكتب رسالتك' : 'Or write your own message'}</label>
       <textarea
         id={`wa-custom-${uid}`}
         data-wa-custom
         rows="2"
-        placeholder="Type here, then open WhatsApp…"
+        placeholder={ar ? 'اكتب هنا ثم افتح واتساب…' : 'Type here, then open WhatsApp…'}
         class="w-full border border-line bg-white px-3 py-2 text-[13px] text-ink placeholder:text-muted/60 focus:border-navy-500 focus:outline-none"></textarea>
       <button type="button" data-wa-send class="btn-gold mt-2 w-full !py-2.5 !text-[12px]">
-        Open WhatsApp
+        {ar ? 'افتح واتساب' : 'Open WhatsApp'}
       </button>
       <p class="mt-2 text-[11px] leading-relaxed text-muted">
-        Nothing is stored on this website — the message opens in your own WhatsApp.
+        {ar ? 'لا يُخزَّن شيء على الموقع — تُفتح الرسالة في واتساب الخاص بك.' : 'Nothing is stored on this website — the message opens in your own WhatsApp.'}
       </p>
     </div>
   </div>
@@ -142,12 +156,10 @@ const waBase = `https://wa.me/${SITE.whatsapp}`;
   const custom = root?.querySelector<HTMLTextAreaElement>('[data-wa-custom]');
   const send = root?.querySelector<HTMLButtonElement>('[data-wa-send]');
 
-  // Same number as the preset links, reused for the free-text option.
   const presets = root ? [...root.querySelectorAll<HTMLAnchorElement>('[data-wa-option]')] : [];
   const number = presets[0]?.href.split('?')[0] ?? '';
 
   if (root && toggle && panel) {
-
     const setOpen = (open: boolean) => {
       if (!panel || !toggle) return;
       panel.hidden = !open;
@@ -157,7 +169,6 @@ const waBase = `https://wa.me/${SITE.whatsapp}`;
 
     toggle.addEventListener('click', () => setOpen(Boolean(panel.hidden)));
     closeButton?.addEventListener('click', () => setOpen(false));
-
     presets.forEach((preset) => preset.addEventListener('click', () => setOpen(false)));
 
     send?.addEventListener('click', () => {

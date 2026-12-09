@@ -80,7 +80,7 @@ const jsonLd = [
       data.heroImage && (
         <img
           src={data.heroImage}
-          alt={data.heroAlt ?? `Aerial view of ${data.title}`}
+          alt={data.heroAlt ?? data.title}
           class="absolute inset-0 h-full w-full object-cover"
           width="1600"
           height="900"
@@ -198,7 +198,7 @@ const jsonLd = [
       <LeadForm
         kind="contact"
         title="Enquire about this lot"
-        intro={`Reference ${data.refCode}. Tell us briefly who you are and what you need — we will send the full file where the owner permits it.`}
+        intro={`Reference ${data.refCode}. Tell us briefly who you are and what you need — we will send the full file and photographs.`}
         lotRef={data.refCode}
         lotName={data.title}
         compact={true}

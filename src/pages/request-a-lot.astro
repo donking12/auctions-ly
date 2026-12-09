@@ -5,19 +5,19 @@ import { SITE } from '../consts';
 
 const brief = [
   { label: 'Purpose', hint: 'Private collection, museum acquisition, resale, or a specific project.' },
-  { label: 'Region', hint: 'Countries or regions you will consider — and any you will not.' },
-  { label: 'Budget', hint: 'Purchase budget. A range is fine.' },
-  { label: 'Access', hint: 'Airstrip, helicopter, boat only, or must be within an hour of an international airport.' },
-  { label: 'Development', hint: 'Buy as-is, or willing to build. If building, what you intend to construct.' },
-  { label: 'Timeline', hint: 'When you want to complete, and whether you are ready to move now.' },
-  { label: 'Constraints', hint: 'Nationality and ownership restrictions, financing, environmental sensitivities.' },
-  { label: 'Who decides', hint: 'Sole decision-maker, family, or board — and who must approve.' },
+  { label: 'Category', hint: 'Writing instruments, measuring tools, workshop tools, machinery, spare parts, or another category.' },
+  { label: 'Maker / era', hint: 'Brands, manufacturers or periods you collect — and any you avoid.' },
+  { label: 'Condition', hint: 'Complete sets, original packaging, working order, or as-found.' },
+  { label: 'Quantity', hint: 'A single piece, a small group, or a bulk lot.' },
+  { label: 'Delivery', hint: 'Where the goods should be sent, and any countries you will not buy from.' },
+  { label: 'Budget', hint: 'Purchase budget, plus what you expect freight to cost. A range is fine.' },
+  { label: 'Timeline', hint: 'When you want delivery, and whether you are ready to move now.' },
 ];
 
 const reasons = [
   {
-    title: 'Most lots are never publicly advertised',
-    body: 'Owners with a valuable lot rarely want it searchable, photographed and gossiped about. A brief is how you reach inventory that does not appear on any portal.',
+    title: 'The best lots rarely reach a marketplace',
+    body: 'Owners with a serious lot often prefer a quiet approach to known buyers. A brief is how you reach material that never appears on a public marketplace.',
   },
   {
     title: 'A brief filters you in, not out',
@@ -39,7 +39,7 @@ const good = [
 
 <BaseLayout
   title="Looking to buy a lot"
-  description="Send a written brief and we will search both the open market and the off-market lots we are appointed on. No fee, no obligation, and a reply within two business days."
+  description="Send a written brief and we will search both the open market and the lots we are appointed on privately. No fee, no obligation, and a reply within two business days."
   jsonLd={[
     {
       '@context': 'https://schema.org',
@@ -62,9 +62,9 @@ const good = [
         Write your brief once. We search the rest.
       </h1>
       <p class="mt-6 max-w-2xl text-[16px] leading-relaxed text-ivory/85">
-        Tell us what you are looking for and we will search both the public market and the
-        confidential lots we have been instructed on. Where nothing matches yet, we keep your
-        brief on file and come back when something does.
+        Tell us what you are looking for and we will search both the public market and the lots
+        we have been appointed on privately. Where nothing matches yet, we keep your brief on file
+        and come back when something does.
       </p>
       <a href="#buyer-brief" class="btn-gold mt-9">Send your brief</a>
     </div>
@@ -134,15 +134,15 @@ const good = [
       <div class="bg-ivory p-6">
         <h2 class="font-display text-[19px] text-navy">2. We come back with options</h2>
         <p class="mt-2 text-[14px] leading-relaxed text-muted">
-          Matches from the open market and, where confidentiality allows, anonymous entries with
-          region, size and access described before the owner's identity.
+          Matches from the open market and from lots we hold privately, described by maker,
+          era, quantity and condition before the owner is named.
         </p>
       </div>
       <div class="bg-ivory p-6">
         <h2 class="font-display text-[19px] text-navy">3. We arrange the introductions</h2>
         <p class="mt-2 text-[14px] leading-relaxed text-muted">
-          Once you confirm interest, we arrange access to documents under confidentiality and stay in
-          the middle of the conversation until completion.
+          Once you confirm interest, we share the documents and photographs and stay in the middle
+          of the conversation until completion.
         </p>
       </div>
     </div>
@@ -152,7 +152,7 @@ const good = [
     <LeadForm
       kind="request"
       title="Your lot brief"
-      intro="Everything you write here stays confidential and is used only to match you with lots. No fee, no obligation."
+      intro="Everything you write here is used only to match you with lots. No fee, no obligation."
       submitLabel="Send my brief"
     />
   </div>

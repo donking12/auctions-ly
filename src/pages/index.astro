@@ -28,7 +28,7 @@ const process = [
   {
     step: '03',
     title: 'Introduction',
-    body: 'We introduce the right parties and share a due-diligence pack under confidentiality where required.',
+    body: 'We introduce the right parties and share a due-diligence pack once interest is confirmed.',
   },
   {
     step: '04',
@@ -45,7 +45,7 @@ const process = [
 
 <BaseLayout
   title={`${SITE.name} — Lots for Sale and at Auction`}
-  description="AUCTIONS.LY is a vintage and industrial lot brokerage. Documented lots represented discreetly for owners and matched to qualified buyers worldwide."
+  description="AUCTIONS.LY is a vintage and industrial lot brokerage. Documented lots prepared for owners and matched to serious buyers worldwide."
   transparentHeader={true}
   jsonLd={[
     {
@@ -55,7 +55,7 @@ const process = [
       provider: { '@id': `${SITE.url}/#organization` },
       areaServed: 'Worldwide',
       description:
-        'Brokerage of vintage and industrial lots, including off-market and confidential mandates.',
+        'Brokerage of vintage and industrial lots, including collection dispersals and surplus stock.',
     },
   ]}
 >
@@ -77,8 +77,8 @@ const process = [
       </h1>
       <p class="mt-7 max-w-2xl text-[16px] leading-relaxed text-ivory/85 sm:text-[17px]">
         We broker the sale of vintage and industrial lots — on the open market when
-        that serves the owner, and off-market when discretion matters more than exposure. Owners
-        keep control of their identity. Buyers are qualified before they are introduced.
+        that serves the owner, and quietly to known buyers when a collection is better placed that
+        way. We prepare the facts, approach the right people, and keep the owner informed at every step.
       </p>
 
       <div class="mt-10 flex flex-wrap gap-4">
@@ -90,13 +90,13 @@ const process = [
         <div>
           <dt class="text-[11px] uppercase tracking-[0.18em] text-gold">Owners</dt>
           <dd class="mt-2 text-[14px] leading-relaxed text-ivory/80">
-            Discreet representation, controlled disclosure, no public price until you agree.
+            Careful preparation, an honest price view, and a clear report of every buyer approached.
           </dd>
         </div>
         <div>
           <dt class="text-[11px] uppercase tracking-[0.18em] text-gold">Buyers</dt>
           <dd class="mt-2 text-[14px] leading-relaxed text-ivory/80">
-            Access to lots that never reach a property portal, matched to a written brief.
+            Access to lots that never reach a public marketplace, matched to a written brief.
           </dd>
         </div>
         <div>
@@ -173,9 +173,9 @@ const process = [
           <p class="font-display text-[15px] uppercase tracking-[0.18em] text-gold-dark">01 — Owners</p>
           <h3 class="mt-4 font-display text-[22px] text-navy">We represent your lot</h3>
           <p class="mt-3 text-[15px] leading-relaxed text-muted">
-            You send the facts. We prepare the presentation, approach qualified parties directly, and
-            report every contact back to you. Your name and the exact location stay private until
-            you decide otherwise.
+            You send the facts. We prepare the presentation, approach serious buyers directly, and
+            report every contact back to you. Nothing about your lot is published without your
+            approval.
           </p>
           <a href="/consign-a-lot/" class="mt-5 inline-block text-[13px] font-medium uppercase tracking-[0.12em] text-navy underline decoration-gold decoration-2 underline-offset-4">
             List a lot
@@ -253,9 +253,9 @@ const process = [
           market rather than what you hope it is worth.
         </p>
         <ul class="mt-7 flex flex-col gap-3 text-[15px] text-ivory/85">
-          <li class="flex gap-3"><span class="text-gold">—</span> Confidential and off-market mandates</li>
-          <li class="flex gap-3"><span class="text-gold">—</span> Buyer qualification before any introduction</li>
-          <li class="flex gap-3"><span class="text-gold">—</span> You approve every release of information</li>
+          <li class="flex gap-3"><span class="text-gold">—</span> Single lots and full collection dispersals</li>
+          <li class="flex gap-3"><span class="text-gold">—</span> Serious buyers, approached directly by name</li>
+          <li class="flex gap-3"><span class="text-gold">—</span> You approve the wording before anything is published</li>
         </ul>
         <a href="/consign-a-lot/" class="btn-gold mt-9">List your lot</a>
       </div>
@@ -314,7 +314,7 @@ const process = [
   <LeadForm
     kind="request"
     title="Tell us what you are looking for"
-    intro="One clear brief is worth more than twenty viewings. Region, budget, access and timeline are enough to start — we will come back with what genuinely fits."
+    intro="One clear brief is worth more than twenty viewings. Category, condition, budget and delivery country are enough to start — we will come back with what genuinely fits."
     submitLabel="Send my brief"
   />
 </BaseLayout>

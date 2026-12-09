@@ -1,0 +1,67 @@
+---
+/**
+ * The AUCTIONS.LY mark.
+ *
+ * Idea: a stamped assay seal (authenticity) cut open at one corner (modernity), holding an
+ * "A" whose left leg is a measured rule and whose right leg is a clean geometric stroke.
+ * Gold is used only for the crossbar and the apex, the two elements that read as "auction".
+ */
+interface Props {
+  class?: string;
+  tone?: 'ink' | 'ivory';
+  /** Hide the wordmark and show only the square mark. */
+  markOnly?: boolean;
+  lang?: 'en' | 'ar';
+}
+
+const { class: className = 'h-10 w-10', tone = 'ink', markOnly = false, lang = 'en' } = Astro.props;
+const line = tone === 'ivory' ? '#f7f5f0' : 'currentColor';
+const gold = '#c5a059';
+---
+
+<span class:list={['inline-flex items-center gap-3', className]}>
+  <svg
+    class="h-full w-auto shrink-0"
+    viewBox="0 0 48 48"
+    fill="none"
+    aria-hidden="true"
+    style={`color:${tone === 'ivory' ? line : 'inherit'}`}
+  >
+    <!-- seal: square, one corner cut -->
+    <path
+      d="M6.5 6.5H33.5L41.5 14.5V41.5H6.5Z"
+      stroke={line}
+      stroke-opacity="0.38"
+      stroke-width="1.1"
+    />
+    <path d="M33.5 6.5V14.5H41.5" stroke={gold} stroke-opacity="0.85" stroke-width="1.1" />
+
+    <!-- A: measured left leg, geometric right leg -->
+    <path d="M23.8 13.2 14.6 34.2" stroke={line} stroke-width="1.9" stroke-linecap="square" />
+    <path d="M23.8 13.2 33.2 34.2" stroke={line} stroke-width="1.9" stroke-linecap="square" />
+    <path d="M18.4 26.9H29.6" stroke={gold} stroke-width="1.7" stroke-linecap="square" />
+
+    <!-- rule ticks on the left leg -->
+    <path d="M17.1 21.4H20.1M15.8 24.3H18.8M14.6 27.2H17.6" stroke={gold} stroke-width="0.9" stroke-opacity="0.9" />
+
+    <!-- apex diamond = the auction lot -->
+    <path d="M23.8 9.2 26 11.4 23.8 13.6 21.6 11.4Z" fill={gold} />
+
+    <!-- catalogue rule -->
+    <path d="M13 37.4H34" stroke={line} stroke-opacity="0.45" stroke-width="0.9" />
+    <circle cx="23.8" cy="37.4" r="1" fill={gold} />
+  </svg>
+
+  {
+    !markOnly && (
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-[19px] tracking-[0.14em]">
+          AUCTIONS<span class="text-gold">.</span>LY
+        </span>
+        <span class="mt-1 text-[9px] uppercase tracking-[0.2em] opacity-60">
+          {lang === 'ar' ? 'وساطة القطع العتيقة والصناعية' : 'Vintage & industrial brokerage'}
+        </span>
+      </span>
+    )
+  }
+</span>

@@ -7,9 +7,7 @@ import { glob } from 'astro/loaders';
  * Everything a lot page needs lives in the frontmatter so pages stay
  * comparable, filterable and structured-data ready.
  */
-const lots = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/lots' }),
-  schema: z.object({
+const lotSchema = z.object({
     title: z.string(),
     description: z.string().max(300),
     // sale | auction | both
@@ -47,15 +45,22 @@ const lots = defineCollection({
     /** true = illustrative content, not a real offer. Rendered with a clear badge. */
     sample: z.boolean().default(false),
     order: z.number().default(100),
-  }),
+});
+
+const lots = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/lots' }),
+  schema: lotSchema,
+});
+
+const lotsAr = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/ar/lots' }),
+  schema: lotSchema,
 });
 
 /**
  * Journal — the organic-traffic engine. One markdown file per article.
  */
-const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
-  schema: z.object({
+const blogSchema = z.object({
     title: z.string(),
     description: z.string().max(300),
     pubDate: z.coerce.date(),
@@ -85,7 +90,16 @@ const blog = defineCollection({
     internalLinks: z.array(z.string()).default([]),
     generatedBy: z.string().optional(),
     generatedAt: z.string().optional(),
-  }),
 });
 
-export const collections = { lots, blog };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: blogSchema,
+});
+
+const blogAr = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/ar/blog' }),
+  schema: blogSchema,
+});
+
+export const collections = { lots, lotsAr, blog, blogAr };
