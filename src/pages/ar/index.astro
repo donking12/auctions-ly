@@ -24,7 +24,6 @@ const process = [
   title="قطع عتيقة وصناعية للبيع — وساطة عالمية"
   description="AUCTIONS.LY وساطة في بيع القطع العتيقة والصناعية: مجموعات موثّقة، أدوات، معدات ومقتنيات — نجهّزها بإتقان ونطابقها مع مشترين جديين حول العالم."
   lang="ar"
-  noindex={true}
   transparentHeader={true}
   jsonLd={[
     {
@@ -81,8 +80,15 @@ const process = [
     </div>
 
     <svg class="absolute inset-x-0 bottom-0 h-[120px] w-full" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 78 L120 64 L215 76 L330 52 L430 70 L560 58 L700 74 L820 60 L960 78 L1090 62 L1220 76 L1320 66 L1440 78 V120 H0Z" fill="#0b1b2b" opacity="0.55" />
-      <path d="M0 96 L140 88 L260 98 L400 84 L540 96 L690 86 L840 98 L980 88 L1130 98 L1280 90 L1440 98 V120 H0Z" fill="#0b1b2b" opacity="0.85" />
+      <path d="M0 76H1440" stroke="#c5a059" stroke-opacity="0.4" />
+      {Array.from({ length: 25 }).map((_, i) => (
+        <path
+          d={`M${i * 60} 76 V${i % 4 === 0 ? 98 : 87}`}
+          stroke="#c5a059"
+          stroke-opacity={i % 4 === 0 ? '0.5' : '0.28'}
+        />
+      ))}
+      <rect y="102" width="1440" height="18" fill="#0b1b2b" opacity="0.9" />
     </svg>
   </section>
 
@@ -127,7 +133,7 @@ const process = [
           <h3 class="mt-4 font-display text-[23px] text-navy">نمثّل قطعتك</h3>
           <p class="mt-3 text-[15px] leading-relaxed text-muted">
             ترسل الوقائع، ونجهّز العرض، ونخاطب الأطراف المؤهلة مباشرة، ونرفع لك تقريراً بكل تواصل.
-            يبقى اسمك والموقع الدقيق طيّ الكتمان حتى تقرر غير ذلك.
+            ولا يُنشر اسمك أو صورك دون موافقتك.
           </p>
           <a href="/ar/consign-a-lot/" class="mt-5 inline-block text-[13px] font-medium text-navy underline decoration-gold decoration-2 underline-offset-4">
             اعرض قطعتك

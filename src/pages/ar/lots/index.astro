@@ -1,0 +1,192 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LotCard from '../../../components/LotCard.astro';
+import { DEMO_MODE, DEMO_NOTICE, SITE } from '../../../consts';
+
+const lots = (await getCollection('lotsAr'))
+  .filter((lot) => ['available', 'under-offer'].includes(lot.data.status))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const countries = [...new Set(lots.map((i) => i.data.country))].sort();
+const regions = [...new Set(lots.map((i) => i.data.region))].sort();
+---
+
+<BaseLayout
+  title="قطع عتيقة وصناعية للبيع"
+  description="تصفّح قطعاً عتيقة وصناعية معروضة للبيع: مجموعات بالجملة وأدوات ومعدات ومقتنيات، بوصف الصانع والحقبة والكمية والحالة قبل التواصل."
+  lang="ar"
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'قطع للبيع',
+      numberOfItems: lots.length,
+      itemListElement: lots.map((lot, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: `${SITE.url}/ar/lots/${lot.id}/`,
+        name: lot.data.title,
+      })),
+    },
+  ]}
+>
+  <section class="relative isolate overflow-hidden border-b border-line bg-navy py-16 text-ivory">
+    <img src="/images/site/lots.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-l from-navy/88 via-navy/62 to-navy/22"></div>
+    <div class="shell">
+      <nav class="text-[12px] uppercase tracking-[0.14em] text-ivory/50" aria-label="مسار التصفح">
+        <a href="/ar/" class="hover:text-ivory">الرئيسية</a> <span class="mx-2">/</span>
+        <span class="text-ivory/80">قطع للبيع</span>
+      </nav>
+      <h1 class="mt-6 max-w-3xl font-display text-[34px] leading-tight sm:text-[46px]">
+        قطع للبيع
+      </h1>
+      <p class="mt-5 max-w-2xl text-[16px] leading-relaxed text-ivory/80">
+        كل قطعة هنا معروضة بالوقائع التي يحتاجها المشتري فعلاً: الصانع والحقبة والكمية والاكتمال
+        والحالة. وحين لا تكون القطعة مُدرجة علناً، نصفها عند الطلب.
+      </p>
+    </div>
+  </section>
+
+  {
+    DEMO_MODE && (
+      <div class="border-b border-gold-dark/25 bg-gold/[0.08]">
+        <p class="shell py-3 text-[13px] leading-relaxed text-navy">
+          <strong class="font-medium">تنبيه توضيحي.</strong> {DEMO_NOTICE}
+        </p>
+      </div>
+    )
+  }
+
+  <section class="shell py-14" data-lot-browser>
+    <form class="grid gap-4 border border-line bg-white p-5 sm:grid-cols-2 lg:grid-cols-4" data-filters>
+      <div>
+        <label class="label" for="f-type">نوع العرض</label>
+        <select class="field" id="f-type" data-filter="type">
+          <option value="all">بيع ومزاد</option>
+          <option value="sale">للبيع</option>
+          <option value="auction">في مزاد</option>
+        </select>
+      </div>
+      <div>
+        <label class="label" for="f-region">المنطقة</label>
+        <select class="field" id="f-region" data-filter="region">
+          <option value="all">كل المناطق</option>
+          {regions.map((region) => <option value={region}>{region}</option>)}
+        </select>
+      </div>
+      <div>
+        <label class="label" for="f-country">البلد</label>
+        <select class="field" id="f-country" data-filter="country">
+          <option value="all">كل البلدان</option>
+          {countries.map((country) => <option value={country}>{country}</option>)}
+        </select>
+      </div>
+      <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center gap-4">
+        <button type="reset" class="btn-outline" data-reset>إعادة ضبط الفلاتر</button>
+        <p class="text-[13px] text-muted" data-result-count>
+          {lots.length} {lots.length === 1 ? 'قطعة' : 'قطع'}
+        </p>
+      </div>
+    </form>
+
+    {
+      lots.length > 0 ? (
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-grid>
+          {lots.map((lot) => (
+            <div
+              data-item
+              data-type={lot.data.listingType}
+              data-region={lot.data.region}
+              data-country={lot.data.country}
+            >
+              <LotCard lot={lot} lang="ar" />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="mt-8 border border-line bg-white p-10 text-center">
+          <p class="font-display text-[22px] text-navy">لا توجد قطع منشورة بعد.</p>
+          <p class="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
+            نستقبل أول المالكين الآن. أرسل طلبك وسنعود إليك فور ظهور ما يطابقه — أو اعرض قطعتك
+            اليوم.
+          </p>
+          <div class="mt-6 flex flex-wrap justify-center gap-4">
+            <a href="/ar/request-a-lot/" class="btn-gold">أرسل طلبك</a>
+            <a href="/ar/consign-a-lot/" class="btn-outline">اعرض قطعتك</a>
+          </div>
+        </div>
+      )
+    }
+
+    <p class="mt-8 hidden border border-gold-dark/30 bg-gold/[0.07] p-4 text-[14px] text-navy" data-empty-state>
+      لا توجد قطعة تطابق هذه الفلاتر. وسّع البحث، أو أرسل لنا طلباً — كثير من القطع التي نضعها لا
+      تُنشر علناً أبداً.
+    </p>
+  </section>
+
+  <section class="border-t border-line bg-white py-16">
+    <div class="shell grid gap-8 md:grid-cols-3">
+      <div>
+        <h2 class="font-display text-[21px] text-navy">الأسعار لا تُنشر</h2>
+        <p class="mt-3 text-[14px] leading-relaxed text-muted">
+          صفقات القطع نادرة، وكل واحدة تُتفاوض على وقائعها. نناقش الأرقام مباشرة مع المشترين
+          المهتمين بعد تثبيت الملكية والمصدر والحالة، بدل نشر رقم يضلّل الطرفين.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-[21px] text-navy">ليس كل شيء منشوراً</h2>
+        <p class="mt-3 text-[14px] leading-relaxed text-muted">
+          ليست كل قطعة مُدرجة علناً. إن لم تجد ما تريده، فصِفه — فهذه غالباً طريقة العثور على القطعة
+          الصحيحة.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-[21px] text-navy">نحن وسطاء</h2>
+        <p class="mt-3 text-[14px] leading-relaxed text-muted">
+          AUCTIONS.LY لا تملك القطع المعروضة ولا تقدّم استشارات قانونية أو ضريبية أو استثمارية.
+          والرأي المحلي المستقل جزء من كل شراء جدي.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const browser = document.querySelector<HTMLElement>('[data-lot-browser]');
+  if (browser) {
+    const filters = browser.querySelectorAll<HTMLSelectElement>('select[data-filter]');
+    const items = Array.from(browser.querySelectorAll<HTMLElement>('[data-item]'));
+    const count = browser.querySelector<HTMLElement>('[data-result-count]');
+    const empty = browser.querySelector<HTMLElement>('[data-empty-state]');
+
+    const apply = () => {
+      const values: Record<string, string> = {};
+      filters.forEach((select) => {
+        values[select.dataset.filter!] = select.value;
+      });
+
+      let visible = 0;
+      items.forEach((item) => {
+        const matchType =
+          values.type === 'all' ||
+          item.dataset.type === values.type ||
+          item.dataset.type === 'both';
+        const matchRegion = values.region === 'all' || item.dataset.region === values.region;
+        const matchCountry = values.country === 'all' || item.dataset.country === values.country;
+        const show = matchType && matchRegion && matchCountry;
+        item.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      });
+
+      if (count) count.textContent = `${visible} ${visible === 1 ? 'قطعة' : 'قطع'}`;
+      empty?.classList.toggle('hidden', visible > 0);
+    };
+
+    filters.forEach((select) => select.addEventListener('change', apply));
+    browser.querySelector('[data-reset]')?.addEventListener('click', () => {
+      setTimeout(apply, 0);
+    });
+  }
+</script>

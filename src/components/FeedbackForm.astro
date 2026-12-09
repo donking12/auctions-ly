@@ -7,22 +7,33 @@
  * to the same inbox as enquiries (Telegram / email / database) and is never published.
  */
 import { SITE } from '../consts';
+import type { Lang } from '../i18n';
 
 interface Props {
   /** Where the visitor is writing from, so the note can be traced back to a page. */
   from?: string;
+  lang?: Lang;
 }
 
-const { from = '' } = Astro.props;
+const { from = '', lang = 'en' } = Astro.props;
+const ar = lang === 'ar';
 const uid = Math.random().toString(36).slice(2, 7);
 
-const categories = [
-  'Something is broken or missing',
-  'A suggestion for the site',
-  'Something I did not like',
-  'A question about a lot',
-  'Something else',
-];
+const categories = ar
+  ? [
+      'شيء معطّل أو ناقص',
+      'اقتراح للموقع',
+      'شيء لم يعجبني',
+      'سؤال عن قطعة',
+      'شيء آخر',
+    ]
+  : [
+      'Something is broken or missing',
+      'A suggestion for the site',
+      'Something I did not like',
+      'A question about a lot',
+      'Something else',
+    ];
 
 const directFallback =
   import.meta.env.PUBLIC_STATIC_HOST === 'true' && !import.meta.env.PUBLIC_FORM_ENDPOINT;
@@ -30,13 +41,17 @@ const directFallback =
 
 <form
   class="border border-line bg-white p-6 sm:p-7"
+  dir={ar ? 'rtl' : 'ltr'}
   data-feedback-form
+  data-lang={lang}
+  data-email={SITE.email}
   data-endpoint={import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/feedback'}
   data-direct-whatsapp={directFallback ? 'true' : 'false'}
   data-whatsapp={`https://wa.me/${SITE.whatsapp}`}
   novalidate
 >
   <input type="hidden" name="kind" value="feedback" />
+  <input type="hidden" name="lang" value={lang} />
   <input type="hidden" name="pageUrl" value={from} data-feedback-page />
   <input type="hidden" name="sentAt" value="" data-feedback-sentat />
   <!-- honeypot -->
@@ -47,51 +62,61 @@ const directFallback =
 
   <div class="grid gap-4">
     <div>
-      <label class="label" for={`fb-category-${uid}`}>What is it about?</label>
+      <label class="label" for={`fb-category-${uid}`}>{ar ? 'ما موضوع الملاحظة؟' : 'What is it about?'}</label>
       <select class="field" id={`fb-category-${uid}`} name="category">
         {categories.map((category) => <option value={category}>{category}</option>)}
       </select>
     </div>
 
     <div>
-      <label class="label" for={`fb-message-${uid}`}>Your note *</label>
+      <label class="label" for={`fb-message-${uid}`}>{ar ? 'ملاحظتك *' : 'Your note *'}</label>
       <textarea
         class="field min-h-[120px]"
         id={`fb-message-${uid}`}
         name="message"
         required
         minlength="10"
-        placeholder="Write it in your own words — even one sentence helps."
+        placeholder={ar ? 'اكتبها بكلماتك — جملة واحدة تكفي.' : 'Write it in your own words — even one sentence helps.'}
       ></textarea>
       <p class="mt-1 text-[12px] text-muted">
-        {from ? `We automatically record that you were on ${from}.` : 'We automatically record the page you were on.'}
+        {from
+          ? ar
+            ? `نسجّل تلقائياً أنك كنت في ${from}.`
+            : `We automatically record that you were on ${from}.`
+          : ar
+            ? 'نسجّل تلقائياً الصفحة التي كنت فيها.'
+            : 'We automatically record the page you were on.'}
       </p>
     </div>
 
     <div>
-      <label class="label" for={`fb-email-${uid}`}>Your email (optional)</label>
+      <label class="label" for={`fb-email-${uid}`}>{ar ? 'بريدك الإلكتروني (اختياري)' : 'Your email (optional)'}</label>
       <input
         class="field"
         id={`fb-email-${uid}`}
         type="email"
         name="email"
         autocomplete="email"
-        placeholder="Leave empty if you do not want a reply"
+        placeholder={ar ? 'اتركه فارغاً إن لم ترغب في رد' : 'Leave empty if you do not want a reply'}
       />
     </div>
 
     <label class="flex items-start gap-3 text-[13px] leading-relaxed text-ink/80">
       <input type="checkbox" name="consent" value="yes" required class="mt-1 accent-[#C6A15B]" />
       <span>
-        I agree that AUCTIONS.LY may use this note to improve the site, in line with the{' '}
-        <a class="link" href="/privacy/">privacy policy</a>.
+        {ar
+          ? 'أوافق على أن تستخدم AUCTIONS.LY هذه الملاحظة لتحسين الموقع، وفقاً لـ'
+          : 'I agree that AUCTIONS.LY may use this note to improve the site, in line with the'}{' '}
+        <a class="link" href={ar ? '/ar/privacy/' : '/privacy/'}>{ar ? 'سياسة الخصوصية' : 'privacy policy'}</a>.
       </span>
     </label>
   </div>
 
   <div class="mt-6 flex flex-wrap items-center gap-4">
-    <button type="submit" class="btn-gold">Send feedback</button>
-    <p class="text-[12px] text-muted">No account needed. Notes are read, never published.</p>
+    <button type="submit" class="btn-gold">{ar ? 'أرسل الملاحظة' : 'Send feedback'}</button>
+    <p class="text-[12px] text-muted">
+      {ar ? 'لا حساب مطلوب. تُقرأ الملاحظات ولا تُنشر أبداً.' : 'No account needed. Notes are read, never published.'}
+    </p>
   </div>
 
   <!-- Status -->
@@ -101,12 +126,13 @@ const directFallback =
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-feedback-form]');
   if (form) {
+    const ar = form.dataset.lang === 'ar';
     const status = form.querySelector<HTMLElement>('[data-feedback-status]');
     const endpoint = form.dataset.endpoint || '/api/feedback';
     const direct = form.dataset.directWhatsapp === 'true';
     const pageField = form.querySelector<HTMLInputElement>('[data-feedback-page]');
     const sentField = form.querySelector<HTMLInputElement>('[data-feedback-sentat]');
-    const email = 'lot@inbox.com.ly';
+    const email = form.dataset.email || '';
     const whatsapp = form.dataset.whatsapp || '';
 
     if (pageField && !pageField.value) {
@@ -125,14 +151,22 @@ const directFallback =
     };
 
     const fallback = (note: string) => {
-      const subject = encodeURIComponent('Website feedback — AUCTIONS.LY');
+      const subject = encodeURIComponent(ar ? 'ملاحظة على الموقع — AUCTIONS.LY' : 'Website feedback — AUCTIONS.LY');
       const body = encodeURIComponent(note);
       show(
-        `<p class="font-medium">We could not send that automatically.</p>
-         <p class="mt-2">Nothing is lost — send the same note one of these ways and we will read it:</p>
+        `<p class="font-medium">${ar ? 'لم نتمكن من إرسالها تلقائياً.' : 'We could not send that automatically.'}</p>
+         <p class="mt-2">${
+           ar
+             ? 'لم يضع شيء — أرسل الملاحظة نفسها بإحدى هذه الطرق وسنقرأها:'
+             : 'Nothing is lost — send the same note one of these ways and we will read it:'
+         }</p>
          <p class="mt-3 flex flex-wrap gap-3">
-           <a class="btn-gold !py-2.5 !text-[12px]" href="mailto:${email}?subject=${subject}&body=${body}">Email it to us</a>
-           <a class="btn-outline !py-2.5 !text-[12px]" href="${whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+           <a class="btn-gold !py-2.5 !text-[12px]" href="mailto:${email}?subject=${subject}&body=${body}">${
+             ar ? 'أرسلها بالبريد' : 'Email it to us'
+           }</a>
+           <a class="btn-outline !py-2.5 !text-[12px]" href="${whatsapp}" target="_blank" rel="noopener noreferrer">${
+             ar ? 'أرسلها عبر واتساب' : 'WhatsApp us'
+           }</a>
          </p>`,
         'error',
       );
@@ -154,7 +188,7 @@ const directFallback =
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (button) {
         button.disabled = true;
-        button.textContent = 'Sending…';
+        button.textContent = ar ? 'جارٍ الإرسال…' : 'Sending…';
       }
 
       try {
@@ -173,8 +207,8 @@ const directFallback =
         if (response.ok && (payload.ok || payload.success)) {
           form.reset();
           show(
-            `<p class="font-medium">Thank you — your note reached us.</p>
-             <p class="mt-2">${payload.message ?? 'We read every note left on this site.'}</p>`,
+            `<p class="font-medium">${ar ? 'شكراً لك — وصلتنا ملاحظتك.' : 'Thank you — your note reached us.'}</p>
+             <p class="mt-2">${payload.message ?? (ar ? 'نقرأ كل ملاحظة تُترك على هذا الموقع.' : 'We read every note left on this site.')}</p>`,
             'ok',
           );
         } else {
@@ -185,7 +219,7 @@ const directFallback =
       } finally {
         if (button) {
           button.disabled = false;
-          button.textContent = 'Send feedback';
+          button.textContent = ar ? 'أرسل الملاحظة' : 'Send feedback';
         }
       }
     });

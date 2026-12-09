@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 
-Sitemap: https://island.ly/sitemap-index.xml
+Sitemap: https://auctions.ly/sitemap-index.xml

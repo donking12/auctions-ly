@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+
+const principles = [
+  {
+    title: 'نحن وسطاء، ونقول ذلك صراحة',
+    body: 'AUCTIONS.LY لا تملك القطع المعروضة على هذا الموقع ولا تعمل كمحامٍ أو مستشار ضريبي أو استشاري استثمار. نعرّف، ونؤهّل، وننسّق — ونقول لك بوضوح متى تكون المسألة من اختصاص مختص في ذلك البلد.',
+  },
+  {
+    title: 'التحضير هو الخدمة',
+    body: 'ملف كامل وصادق — الوصف والحالة والكميات والمصدر والصور — هو ما يجعل المشتري يتحرك. لا ننشر اسم المالك أو صوره دون موافقته، لكن الدقة هي العمل الحقيقي.',
+  },
+  {
+    title: 'لا أرقام منفوخة',
+    body: 'لن نقدّم تقديراً لا نستطيع الدفاع عنه، ولا جدولاً زمنياً لا نضمنه، ولا حكاية «سعر قياسي». صفقات القطع نادرة وتوثيقها قليل، ومن يقدّم إحصاءات سوق دقيقة بثقة فهو يخمّن.',
+  },
+  {
+    title: 'المشترون الجديون فقط',
+    body: 'نتثبّت من القدرة المالية وصلاحية القرار والنية الحقيقية قبل مشاركة المستندات والصور. هذا يحمي المالك ويوفّر على المشتري وقته.',
+  },
+];
+
+const honesty = [
+  'لا ننشر قطعة على أنها «موثّقة» إلا إذا رأينا المستندات المؤيدة.',
+  'لا نعيد نشر صور أو إعلانات وسطاء آخرين على أنها لنا.',
+  'لا نطلب من المالك رسوماً تسويقية مقدماً.',
+  'لا نبيع بيانات الاستفسارات ولا نشاركها مع أطراف ثالثة.',
+];
+---
+
+<BaseLayout
+  title="من نحن"
+  description="AUCTIONS.LY وساطة في القطع العتيقة والصناعية، تعمل مع المالكين والمشترين حول العالم. ما نفعله، وما نرفض فعله، وكيف نتقاضى."
+  lang="ar"
+>
+  <section class="border-b border-line bg-navy py-16 text-ivory">
+    <div class="shell max-w-[860px]">
+      <nav class="text-[12px] uppercase tracking-[0.14em] text-ivory/50" aria-label="مسار التصفح">
+        <a href="/ar/" class="hover:text-ivory">الرئيسية</a> <span class="mx-2">/</span>
+        <span class="text-ivory/80">من نحن</span>
+      </nav>
+      <h1 class="mt-6 font-display text-[34px] leading-tight sm:text-[46px]">
+        وساطة صغيرة لسوق صغير جداً
+      </h1>
+      <p class="mt-6 text-[16px] leading-relaxed text-ivory/85">
+        القطع الجدية تغيّر أيديها نادراً، وعدد من يستطيع شراءها في سنة معينة قليل جداً. هذه ليست
+        سوقاً تنجح فيها إعلانات الحجم الكبير؛ بل سوق تحسمها المحادثة الصحيحة مع الأشخاص العشرين
+        الصحيحين.
+      </p>
+    </div>
+  </section>
+
+  <section class="shell py-16">
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <span class="eyebrow">ما نفعله</span>
+        <h2 class="mt-3 font-display text-[30px] leading-tight text-navy">
+          ثلاث خدمات، ولا شيء غيرها
+        </h2>
+        <div class="mt-8 flex flex-col gap-8">
+          <div>
+            <h3 class="font-display text-[22px] text-navy">١. نمثّل المالكين</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">
+              نجهّز القطعة كما ينبغي، ونضعها بصدق، ونخاطب الأطراف المؤهلة مباشرة، ونرفع للمالك
+              تقريراً بكل تواصل. أجرنا مرتبط بنجاح البيع.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-display text-[22px] text-navy">٢. نمثّل المشترين</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">
+              نأخذ طلباً مكتوباً، ونبحث في السوق المفتوح وفي المجموعات التي نمثّلها، ونفلتر بصرامة،
+              ولا نعرض إلا ما يصمد أمام الفحص.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-display text-[22px] text-navy">٣. نستشير المؤسسات والمجموعات</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">
+              قطع موثّقة للمتاحف والتجار المتخصصين والمجموعات الخاصة — تقارير حالة ومصدر وأوراق
+              تصدير تُجهَّز قبل أي مخاطبة.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-14">
+          <span class="eyebrow">كيف نتقاضى</span>
+          <h2 class="mt-3 font-display text-[26px] text-navy">لا شيء مقدماً</h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-muted">
+            العرض مجاني للمالكين. أجرنا عمولة تُتفق كتابةً قبل بدء أي تسويق، وتستحق عند إتمام البيع.
+            المشترون الذين يأتون إلينا بطلب لا يدفعون شيئاً. وإذا اشترك في الصفقة وسيط آخر، نتفق على
+            التقسيم معه كتابةً مسبقاً، ولا يتغيّر ما يدفعه المالك.
+          </p>
+        </div>
+      </div>
+
+      <aside class="lg:sticky lg:top-24 lg:self-start">
+        <div class="border border-line bg-white p-7">
+          <h2 class="font-display text-[20px] text-navy">مبادئنا</h2>
+          <div class="mt-5 flex flex-col gap-6">
+            {
+              principles.map((item) => (
+                <div>
+                  <h3 class="text-[15px] font-semibold text-ink">{item.title}</h3>
+                  <p class="mt-1.5 text-[14px] leading-relaxed text-muted">{item.body}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="mt-6 border border-line bg-white p-7">
+          <h2 class="font-display text-[20px] text-navy">ما لن نفعله</h2>
+          <ul class="mt-4 flex flex-col gap-3">
+            {honesty.map((item) => (
+              <li class="flex gap-3 text-[14px] leading-relaxed text-muted"><span class="text-gold">—</span> {item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-6 border border-line bg-white p-7">
+          <h2 class="font-display text-[20px] text-navy">تحدّث إلينا</h2>
+          <p class="mt-3 text-[14px] leading-relaxed text-muted">
+            البريد <a class="underline underline-offset-2" href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a><br />
+            واتساب <a class="underline underline-offset-2" href={`https://wa.me/${SITE.whatsapp}`} rel="noopener noreferrer" target="_blank" dir="ltr">{SITE.whatsappDisplay}</a>
+          </p>
+          <a href="/ar/contact/" class="btn-outline mt-5 w-full">صفحة التواصل</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-white py-16">
+    <div class="shell max-w-[860px]">
+      <h2 class="font-display text-[26px] text-navy">ملاحظة عن الأرقام والمصادر والصور</h2>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">
+        صفقات القطع نادرة وتوثيقها قليل، لذا بيانات الأسعار العلنية شحيحة وغالباً غير موثوقة. حين
+        نتحدث عن القيمة فذلك رأي مبني على صفقات مشابهة وعلى موقف المالك نفسه — وليس تقييماً معتمداً.
+        صور القطع الحقيقية لا تظهر إلا بإذن المالك. الأعمال التوضيحية المستخدمة في الموقع من صنعنا
+        ولا تُقدَّم كصورة لقطعة معينة.
+      </p>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">
+        كل ما يُنشر هنا معلومات عامة، وليس نصيحة قانونية أو ضريبية أو مالية أو استثمارية، ولا يغني عن
+        رأي مختص مؤهل في الاختصاص القضائي المعني.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

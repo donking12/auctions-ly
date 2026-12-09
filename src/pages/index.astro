@@ -33,7 +33,7 @@ const process = [
   {
     step: '04',
     title: 'Due diligence',
-    body: 'Your lawyer and a specialist verify provenance, condition, title and the export permits the lot needs.',
+    body: 'Your lawyer and a specialist verify provenance, condition, legal ownership and the export permits the lot needs.',
   },
   {
     step: '05',
@@ -108,10 +108,17 @@ const process = [
       </dl>
     </div>
 
-    <!-- Layered horizon -->
+    <!-- Catalogue rules -->
     <svg class="absolute inset-x-0 bottom-0 h-[120px] w-full" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 78 L120 64 L215 76 L330 52 L430 70 L560 58 L700 74 L820 60 L960 78 L1090 62 L1220 76 L1320 66 L1440 78 V120 H0Z" fill="#0b1b2b" opacity="0.55" />
-      <path d="M0 96 L140 88 L260 98 L400 84 L540 96 L690 86 L840 98 L980 88 L1130 98 L1280 90 L1440 98 V120 H0Z" fill="#0b1b2b" opacity="0.85" />
+      <path d="M0 76H1440" stroke="#c5a059" stroke-opacity="0.4" />
+      {Array.from({ length: 25 }).map((_, i) => (
+        <path
+          d={`M${i * 60} 76 V${i % 4 === 0 ? 98 : 87}`}
+          stroke="#c5a059"
+          stroke-opacity={i % 4 === 0 ? '0.5' : '0.28'}
+        />
+      ))}
+      <rect y="102" width="1440" height="18" fill="#0b1b2b" opacity="0.9" />
     </svg>
   </section>
 
@@ -314,7 +321,7 @@ const process = [
   <LeadForm
     kind="request"
     title="Tell us what you are looking for"
-    intro="One clear brief is worth more than twenty viewings. Category, condition, budget and delivery country are enough to start — we will come back with what genuinely fits."
+    intro="One clear brief is worth more than twenty enquiries. Category, condition, budget and delivery country are enough to start — we will come back with what genuinely fits."
     submitLabel="Send my brief"
   />
 </BaseLayout>

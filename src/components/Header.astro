@@ -12,6 +12,8 @@ const current = Astro.url.pathname;
 const ui = UI[lang];
 const nav = NAV[lang];
 const other = counterpart(current);
+const showSwitcher =
+  SHOW_LANGUAGE_SWITCHER && !current.includes('/admin') && !current.includes('404');
 const consignHref = lang === 'ar' ? '/ar/consign-a-lot/' : '/consign-a-lot/';
 
 const isActive = (href: string) =>
@@ -50,7 +52,7 @@ const isActive = (href: string) =>
     </nav>
 
     <div class="flex items-center gap-3">
-      {SHOW_LANGUAGE_SWITCHER && (
+      {showSwitcher && (
         <a
           href={other.href}
           hreflang={other.lang}
@@ -91,7 +93,7 @@ const isActive = (href: string) =>
           </a>
         ))
       }
-      {SHOW_LANGUAGE_SWITCHER && (
+      {showSwitcher && (
         <a
           href={other.href}
           hreflang={other.lang}

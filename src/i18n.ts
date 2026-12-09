@@ -7,10 +7,10 @@ export type Lang = 'en' | 'ar';
 export const LANGS: Lang[] = ['en', 'ar'];
 
 /**
- * The Arabic page set is still being written. Keep the switch hidden (and skip the
- * hreflang alternates) until every page has an Arabic counterpart, then flip to true.
+ * The Arabic page set is complete. The switcher, hreflang alternates and sitemap entries
+ * are all enabled together.
  */
-export const SHOW_LANGUAGE_SWITCHER = false;
+export const SHOW_LANGUAGE_SWITCHER = true;
 
 export const NAV: Record<Lang, { label: string; href: string }[]> = {
   en: [

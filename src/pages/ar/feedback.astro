@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeedbackForm from '../../components/FeedbackForm.astro';
+import { SITE, SHOW_TELEGRAM_BOT } from '../../consts';
+
+// ?from=/ar/lots/ lets any page point here and keep the reference to itself.
+const from = (Astro.url.searchParams.get('from') ?? '').slice(0, 180).replace(/["'<>]/g, '');
+---
+
+<BaseLayout
+  title="أرسل ملاحظة"
+  description="أخبر AUCTIONS.LY بما هو معطّل أو ناقص أو ببساطة خطأ على هذا الموقع. لا حساب مطلوب، وملاحظتك لا تُنشر أبداً."
+  lang="ar"
+  noindex
+>
+  <section class="border-b border-line bg-navy py-14 text-ivory">
+    <div class="shell max-w-[820px]">
+      <p class="eyebrow text-gold">ملاحظات</p>
+      <h1 class="mt-4 font-display text-[32px] leading-tight sm:text-[42px]">
+        شيء معطّل أو ناقص أو ببساطة خطأ؟
+      </h1>
+      <p class="mt-5 max-w-2xl text-[15px] leading-relaxed text-ivory/80">
+        اكتبها بكلماتك. لا حساب ولا اسم، وبريد إلكتروني فقط إن أردت جواباً. نقرأ كل ملاحظة — بما فيها
+        النقدية — وملاحظتك لا تُنشر أبداً.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="shell grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div class="max-w-[720px]">
+        <FeedbackForm from={from} lang="ar" />
+      </div>
+
+      <aside class="space-y-6 text-[14px] leading-relaxed text-muted">
+        <div class="border border-line bg-ivory p-5">
+          <h2 class="font-display text-[19px] text-navy">القناة المناسبة لكل أمر</h2>
+          <ul class="mt-4 space-y-3">
+            <li>
+              <strong class="text-navy">قطعة تريد بيعها أو عرضها</strong><br />
+              <a class="link" href="/ar/consign-a-lot/">اعرض قطعتك</a> — الوقائع التي نحتاجها للبدء.
+            </li>
+            <li>
+              <strong class="text-navy">طلب كمشترٍ</strong><br />
+              <a class="link" href="/ar/request-a-lot/">أخبرنا بما تحتاجه</a> — نبحث وفق طلبك.
+            </li>
+            <li>
+              <strong class="text-navy">محادثة وصور ومستندات</strong><br />
+              <a class="link" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>
+              — خدمة العملاء على الرقم في تذييل الصفحة.
+            </li>
+            {
+              SHOW_TELEGRAM_BOT && (
+                <li>
+                  <strong class="text-navy">ملاحظة سريعة عبر تيليجرام</strong><br />
+                  <a class="link" href={`https://t.me/${SITE.telegramBotUsername}`} target="_blank" rel="noopener noreferrer">
+                    @{SITE.telegramBotUsername}
+                  </a>{' '}
+                  — اكتب إلى البوت فيصلنا فوراً.
+                </li>
+              )
+            }
+            <li>
+              <strong class="text-navy">أي شيء آخر عن الموقع</strong><br />
+              استخدم النموذج هنا.
+            </li>
+          </ul>
+        </div>
+
+        <div class="border border-line p-5">
+          <h2 class="font-display text-[19px] text-navy">ماذا يحدث لها</h2>
+          <p class="mt-3">
+            تصلنا ملاحظتك لحظة إرسالها، وتُستخدم فقط لإصلاح الموقع أو تحسينه، ولا تُنشر ولا تُباع ولا
+            تُشارك. وإن تركت بريداً إلكترونياً فقد نرد عليه — ولا على شيء آخر.
+          </p>
+          <p class="mt-3">
+            تفضّل البريد؟ اكتب إلى <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

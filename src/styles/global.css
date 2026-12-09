@@ -94,13 +94,13 @@ body {
 }
 
 /* ── Artwork: CSS-only textures (no stock photos required) ───────── */
-.seascape {
+.lot-plate {
   position: relative;
   overflow: hidden;
 }
 
-/* Sun glow */
-.seascape::before {
+/* Warm patina glow */
+.lot-plate::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -110,37 +110,37 @@ body {
     radial-gradient(90% 55% at 72% 6%, rgba(255, 247, 225, 0.5) 0%, rgba(255, 247, 225, 0) 62%);
 }
 
-/* Horizon line + water streaks */
-.seascape::after {
+/* Engraved catalogue rules */
+.lot-plate::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  top: 42%;
+  top: 30%;
   bottom: 0;
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.28) 0 1px, rgba(255, 255, 255, 0) 1px),
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 0 1px, rgba(255, 255, 255, 0) 1px 12px);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.12));
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.12));
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 0 1px, rgba(255, 255, 255, 0) 1px 18px),
+    linear-gradient(to right, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 32%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.2) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.12));
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.12));
 }
 
-.tone-lagoon {
-  background: linear-gradient(175deg, #7fd3d8 0%, #3aa8b8 34%, #176d86 66%, #0d3f56 100%);
+.tone-patina {
+  background: linear-gradient(175deg, #a8c9bb 0%, #5e9784 34%, #2f6a5c 68%, #13352c 100%);
 }
-.tone-reef {
-  background: linear-gradient(175deg, #a8e6cf 0%, #46b8a0 32%, #17756f 64%, #0b3b40 100%);
+.tone-oxide {
+  background: linear-gradient(175deg, #dcae8a 0%, #ad6f46 34%, #713f28 68%, #2d1a12 100%);
 }
-.tone-deep {
-  background: linear-gradient(175deg, #2b6f9e 0%, #17456d 38%, #0d2b45 72%, #071a2c 100%);
+.tone-graphite {
+  background: linear-gradient(175deg, #94a6b2 0%, #4d606d 36%, #263640 70%, #0b1b2b 100%);
 }
-.tone-dusk {
-  background: linear-gradient(175deg, #f3b98a 0%, #c9776a 30%, #6b4a6b 62%, #1d2340 100%);
+.tone-amber {
+  background: linear-gradient(175deg, #f0c987 0%, #c79a4f 34%, #8a6226 68%, #3a2a14 100%);
 }
-.tone-mist {
-  background: linear-gradient(175deg, #dfe8ea 0%, #a9c0c8 36%, #6d8b98 68%, #344b58 100%);
+.tone-steel {
+  background: linear-gradient(175deg, #dfe6e9 0%, #a9bcc4 36%, #6d848e 68%, #344750 100%);
 }
 .tone-sand {
   background: linear-gradient(175deg, #f6ecd7 0%, #e2cf9f 32%, #b99a63 66%, #6d5533 100%);

@@ -37,6 +37,11 @@ const {
 
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
 const other = counterpart(path);
+const showAlternates =
+  SHOW_LANGUAGE_SWITCHER &&
+  !noindex &&
+  !path.includes('404') &&
+  !path.includes('/admin');
 
 const canonical = new URL(path, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
@@ -97,7 +102,7 @@ const website = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={lang === 'ar' ? 'ar_LY' : 'en'} />
     {
-      SHOW_LANGUAGE_SWITCHER && (
+      showAlternates && (
         <>
           <link rel="alternate" hreflang="en" href={new URL(other.lang === 'en' ? other.href : path, SITE.url).href} />
           <link rel="alternate" hreflang="ar" href={new URL(other.lang === 'ar' ? other.href : path, SITE.url).href} />
